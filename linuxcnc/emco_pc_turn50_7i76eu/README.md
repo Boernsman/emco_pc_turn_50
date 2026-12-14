@@ -10,7 +10,8 @@ LinuxCNC **2.9.1 or newer** (first version with 7I76EU support). The card shows 
 | `emco_pc_turn50_7i76eu.ini` | machine: X radius 0..48 mm, Z −228..0 mm, lathe display, 7I76EU at 192.168.1.121 |
 | `emco_pc_turn50_7i76eu.hal` | hostmot2/hm2_eth, stepgens X/Z/spindle, encoder, E-stop monitoring, output modes |
 | `turret.hal` + `emco_turret.comp` | tool turret sequencing (realtime component) |
-| `postgui.hal` | empty, for a status panel |
+| `panel.xml` + `postgui.hal` | pyVCP status panel: E-stop chain, door, limits, references, turret, spindle; spindle belt selector |
+| `sim.ini`, `sim.hal`, `sim_turret.hal`, `emco_turret_sim.comp` | simulation without the card: same machine values, simulated turret decoder and spindle |
 | `tool.tbl` | 6 turret stations |
 | `setup.sh` | PC setup: packages, network port, card check, config install |
 
@@ -38,13 +39,31 @@ linuxcnc ~/linuxcnc/configs/emco_pc_turn50_7i76eu/emco_pc_turn50_7i76eu.ini   # 
 The firmware check should show 5 step generators, 1 encoder and 1 smart-serial channel; otherwise flash the
 standard image from Mesa's `7i76eu.zip` (`mesaflash --device 7i76eu --addr 192.168.1.121 --write <file>.bin`).
 
+## Simulation
+
+`linuxcnc ~/linuxcnc/configs/emco_pc_turn50_7i76eu/sim.ini` runs the same machine configuration without the
+7I76EU: axes and spindle are simulated, homing happens in place, all safety inputs read "OK", and the real
+turret component drives a simulated decoder (one STROBE per station, SYNC at station 1). Use it to try the GUI,
+the status panel, the belt selector and `T`/`M6` tool changes before the card arrives.
+
+## Spindle belt steps
+
+The FRC main drive is speed-controlled by its CLK frequency, so the pulses per spindle revolution depend on the
+belt step. Select the fitted belt on the status panel (belt 1 after start-up); `[SPINDLE_0]BELT1/2/3_SCALE`
+hold the CLK pulses per spindle revolution for each step (placeholders, measure with a tachometer).
+
+## Limit switches
+
+New NC end-of-travel switches, both ends of an axis in series: X on INPUT12, Z on INPUT13 (high = OK). LinuxCNC
+stops the axis when the chain opens; a broken wire looks like a tripped switch.
+
 ## Signal summary (7I76EU → machine)
 
 | 7I76EU | HAL | Machine |
 |---|---|---|
 | TB2 STEP0/DIR0 | stepgen.00 | X stepper board X201 CK X / DIR X (differential) |
 | TB2 STEP1/DIR1 | stepgen.01 | Z X201 CK Z / DIR Z |
-| TB2 STEP2/DIR2 | stepgen.02 (velocity mode) | main drive FRC CLK MD / DIR MD |
+| TB2 STEP2/DIR2 | stepgen.02 (velocity mode) × belt scale (mux-belt, mult-spindle-clk) | main drive FRC CLK MD / DIR MD |
 | TB3 ENCA+/IDX+ | encoder.00 (counter mode) | spindle encoder STROBE / SYNC |
 | INPUT0 / 2 | joint.0/1.home-sw-in | X / Z reference switch |
 | INPUT1 / 3 | x/z-sync-bero (unused) | sync Beros (NPN, pull-ups -R20/-R21) |
@@ -52,6 +71,8 @@ standard image from Mesa's `7i76eu.zip` (`mesaflash --device 7i76eu --addr 192.1
 | INPUT5/6/7 | door-closed, gearcover-closed, estop-s1-aux | status |
 | INPUT8/9 | emco-turret.0.strobe/sync | turret decoder via optocoupler -A11 |
 | INPUT10/11 | drive-ni, drive-ia-md | main drive status via -A11 |
+| INPUT12/13 | joint.0/1 pos/neg-lim-sw-in (via input-NN-not) | X / Z end-of-travel switches (NC chains) |
+| TB3 ENCB+ | encoder.00 count direction | jumper from DIR2+ (spindle direction) |
 | OUTPUT0 (sourcing) | emco-turret.0.fwd | turret relay (motor forward) |
 | OUTPUT1 (sinking + pull-up) | drives-enable | E-Achse X201:16 |
 | OUTPUT2/3 | fixed | SR X / SR Z |
@@ -74,8 +95,9 @@ These came from 30-year-old drawings with undocumented signal semantics. Do them
    1000 steps/mm) with a dial indicator over ≥ 40 mm.
 5. **Velocity/acceleration**: raise until a stall, back off 30 % — 5-phase steppers lose steps silently.
 6. **Homing** direction and the soft limits (X −0.5..48, Z −228..0.5 are placeholders).
-7. **Spindle**: `[SPINDLE_0]SCALE` = CLK pulses per spindle revolution at the fitted belt step (measure with a
-   tachometer per belt step); encoder `ENCODER_SCALE` = STROBE pulses per revolution; index once per rev.
+7. **Spindle**: `[SPINDLE_0]BELT1/2/3_SCALE` = CLK pulses per spindle revolution for each belt step (measure
+   with a tachometer); encoder `ENCODER_SCALE` = STROBE pulses per revolution (negate if revs count down in M3);
+   index once per rev; check that revs count down in M4.
 8. **Turret**: scope STROBE/SYNC while indexing by hand to confirm the assumption in `emco_turret.comp`
    (one STROBE per station, SYNC at station 1), then `STATIONS`, `LOCK_TIME`, `TIMEOUT`.
 

@@ -1,0 +1,63 @@
+# EMCO PC Turn 50 – simulation HAL (no Mesa card). Mirrors emco_pc_turn50_7i76eu.hal with simulated
+# feedback so the GUI, the status panel, the belt selector and the turret logic can be tried on any PC.
+
+loadrt [KINS]KINEMATICS
+loadrt [EMCMOT]EMCMOT servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JOINTS num_spindles=[TRAJ]SPINDLES
+loadrt sim_spindle names=sim-spindle
+loadrt mux4 names=mux-belt
+loadrt mult2 names=mult-spindle-clk
+loadrt abs names=abs-spindle
+loadrt scale names=scale-spindle-rpm
+
+addf motion-command-handler servo-thread
+addf motion-controller      servo-thread
+addf sim-spindle            servo-thread
+addf mux-belt               servo-thread
+addf mult-spindle-clk       servo-thread
+addf abs-spindle            servo-thread
+addf scale-spindle-rpm      servo-thread
+
+# ------------------------------------------------------------------ E-stop: software loop
+net estop-loop iocontrol.0.user-enable-out => iocontrol.0.emc-enable-in
+
+# panel signals that come from machine inputs on the real config: fixed "all OK"
+newsig estop-chain-ok   bit
+newsig estop-s1-aux     bit
+newsig gearcover-closed bit
+newsig door-closed      bit
+newsig x-limit-ok       bit
+newsig z-limit-ok       bit
+newsig x-sync-bero      bit
+newsig z-sync-bero      bit
+newsig drive-ni         bit
+newsig drive-ia-md      bit
+sets estop-chain-ok   1
+sets estop-s1-aux     1
+sets gearcover-closed 1
+sets door-closed      1
+sets x-limit-ok       1
+sets z-limit-ok       1
+
+# ------------------------------------------------------------------ axes: command = feedback
+net x-pos joint.0.motor-pos-cmd => joint.0.motor-pos-fb
+net z-pos joint.1.motor-pos-cmd => joint.1.motor-pos-fb
+# homing in place (sim.ini sets HOME_SEARCH_VEL = 0); the switch signals exist for the panel
+net x-home-sw joint.0.home-sw-in
+net z-home-sw joint.1.home-sw-in
+
+# ------------------------------------------------------------------ spindle
+setp mux-belt.in0 [SPINDLE_0]BELT1_SCALE
+setp mux-belt.in1 [SPINDLE_0]BELT2_SCALE
+setp mux-belt.in2 [SPINDLE_0]BELT3_SCALE
+setp mux-belt.in3 [SPINDLE_0]BELT3_SCALE
+net spindle-pulses-per-rev mux-belt.out => mult-spindle-clk.in1
+net spindle-cmd-rps  spindle.0.speed-out-rps => mult-spindle-clk.in0 sim-spindle.velocity-cmd spindle.0.speed-in abs-spindle.in
+net spindle-clk-rate mult-spindle-clk.out
+net spindle-revs     sim-spindle.position-fb => spindle.0.revs
+net spindle-index-en sim-spindle.index-enable <=> spindle.0.index-enable
+setp scale-spindle-rpm.gain 60
+net spindle-abs-rps  abs-spindle.out => scale-spindle-rpm.in
+net spindle-fb-rpm   scale-spindle-rpm.out
+newsig spindle-at-speed bit
+sets spindle-at-speed 1
+net spindle-at-speed => spindle.0.at-speed

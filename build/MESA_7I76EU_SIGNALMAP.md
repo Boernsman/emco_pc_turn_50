@@ -20,27 +20,49 @@ exactly as the original axis controller did.
 
 New designations: `=1DA0.M1 -A10` = Mesa 7I76EU; `+1DP1 -PC1` = LinuxCNC PC; `-W1` = Ethernet cable;
 `-R10…-R16` = 2.2 kΩ pull-up resistors (see "5 V logic outputs"); `-R20/-R21` = 2.2 kΩ ½ W Bero pull-ups;
-`-A11` = 4-channel optocoupler level converter 5 V → 24 V (see field inputs).
+`-A11` = 4-channel optocoupler level converter 5 V → 24 V (see field inputs);
+`-G10` = regulated 24 VDC DIN-rail power supply (e.g. Mean Well HDR-60-24), `-F10` its 230 VAC input fuse;
+`-X104` = IDC16 ribbon breakout (DIN rail) for cable K1040 to the stepper board X201;
+`-X107` = IDC14 ribbon breakout (DIN rail) for cable K1030 to the main drive X1 (connector type: VERIFY);
+`+1DU1 -S10/-S11` = new X end-of-travel switches, `+1DU1 -S12/-S13` = new Z end-of-travel switches (NC).
 
 ## Power (sheet p12 V2)
 
-| 7I76EU | Signal | From |
-|---|---|---|
-| TB1:1–4 VFIELD | +24 VDC field power | `=.M1 -X2` 24VDC bus via `-F1` 2,5AT (old F1 feed of -A3). Manual: **no switch/relay contact in VFIELD**, fuse only |
-| TB1:6–8 GND | field GND | `=.M1 -X2` GND bus |
-| TB1:5 VIN | — | not wired, W1 left (VIN = VFIELD) |
-| TB3:21/22 UNREG LOGIC PWR+ | +24 VDC logic | 24VDC bus via `-F3` 2,5AT (old feed of -A2) |
-| TB3:23/24 GND | logic GND | GND bus (common with field GND: one 24 V supply, isolation not required — allowed per manual p.2) |
-| frame ground blade | PE | PE rail |
-| `-F2` 2,5AT | spare (old -A3 second feed) | |
+**Why a separate supply:** the machine's "24 VDC" bus (`=.M1 -X2`) is the 18 VAC secondary of -T1, rectified
+(-A2) and smoothed (-C1, 15000 µF), unregulated. Unloaded, with high mains, it can reach ≈ 26–31 V, above the
+7I76EU maximum of 28 V on VFIELD and on the logic input. The 7I76EU, -A11 and all sensors that feed 7I76EU inputs
+are therefore powered from a regulated 24 V supply `-G10`.
 
-Jumpers: W1 left (VIN=VFIELD), W5 up (operate), W6 left (termination on), W7 up (primary flash),
-W13/W14 down (IP 192.168.1.121), W11/W12/W16 **left = single-ended encoder** (EMCO encoder is TTL).
+| Item | Connection |
+|---|---|
+| `-F10` 1 AT | 230 VAC (L after key switch -S2, cross-ref `230VAC/=1DA0.C1/1.5`) → -G10 L |
+| `-G10` N / PE | `N/=1DA0.C1/1.5`, PE rail |
+| `-G10` V+ | net **`24VDC-F`** (field 24 V, regulated) |
+| `-G10` V− | machine GND (`=.M1 -X2` GND bus, X2:6) – common GND is required for the 5 V pull-up outputs |
+| TB1:1–4 VFIELD | `24VDC-F` via `-F1` 2,5AT (no switch/relay contact, manual p.13) |
+| TB3:21/22 UNREG LOGIC PWR+ | `24VDC-F` via `-F3` 2,5AT |
+| TB1:6–8, TB3:23/24 GND | GND bus |
+| TB1:5 VIN | not wired, W1 left (VIN = VFIELD) |
+| frame ground blade | PE rail |
+| `-F2` 2,5AT | spare |
+| -A11 supply, reference switches, sync Beros + pull-ups, limit switches | `24VDC-F` / GND (cross-ref `24VDC-F/=1DA0.M1/1`) |
+
+-F1/-F3 are no longer fed from the X2 24 V bus. The rest of the machine (stepper boards, turret motor, E-stop chain)
+stays on the original X2 bus.
+
+**VERIFY:** the E-stop chain signals on INPUT4–7 (sheet E-stop) come from the unregulated X2 bus. Measure the
+bus at idle with high mains; if it exceeds 28 V, feed the chain's 24VDC1 from `24VDC-F` instead (one wire at X2:1).
 
 ## Host link (sheet p13 V2)
 
 `+1DP1 -PC1` LinuxCNC PC, dedicated NIC 192.168.1.100/24 → `-W1` CAT5e → `-A10` RJ45. Driver `hm2_eth`,
 board IP 192.168.1.121. RS-422 TB3:15–20 free (spare for sserial expansion, e.g. 7I84).
+
+## Ribbon breakouts
+
+The stepper board receives K1040 on its 16-pin ribbon header X201 and the main drive receives K1030 on X1. The
+7I76EU has screw terminals, so each cable ends on a DIN-rail IDC breakout (`-X104`, `-X107`) wired 1:1 to the
+original pin numbers; the 7I76EU wires land on the breakout's screw terminals. Pin lists: `docs/CABLES.md`.
 
 ## Step/dir (5 V differential, RS-422 compatible — drives EMCO's differential receivers directly)
 
@@ -67,7 +89,8 @@ analog spindle output **TB4 stays unused** (note it on the drawings).
 | TB3:9 GND | pin 1 GND (+ shield) |
 | TB3:7 ENCA+ | pin 4 STROBE (ws) |
 | TB3:13 IDX+ | pin 5 SYNC (gn) |
-| TB3:8/10/11/14 | not connected (single-ended) |
+| TB3:10 ENCB+ | jumper from TB2:17 DIR2+ – counter mode: B = count direction, so `spindle.0.revs` counts down in M4 (threading in reverse) |
+| TB3:8/11/14 | not connected (single-ended) |
 Cable K3040 and its shield (cy) as in V1, shield to GND at the 7I76EU end.
 
 ## Field inputs (sinking; TB6)
@@ -98,7 +121,9 @@ Cable K3040 and its shield (cy) as in V1, shield to GND at the 7I76EU end.
 | TB6:10 | INPUT9 | turret SYNC via -A11 K2 | -A3 E0.1 X213:2 | p23 |
 | TB6:11 | INPUT10 | main drive NI (X1:9) via -A11 K3 **— direction to verify** | -A2-X107:9 | p18 |
 | TB6:12 | INPUT11 | main drive IA MD (X1:11) via -A11 K4 **— direction to verify** | -A2-X107:11 | p18 |
-| TB6:13–16, TB5:1–16 | INPUT12–31 | spare | | |
+| TB6:13 | INPUT12 | X end-of-travel, -S10 + -S11 NC in series from 24VDC-F (high = OK) | new | p20 |
+| TB6:14 | INPUT13 | Z end-of-travel, -S12 + -S13 NC in series from 24VDC-F (high = OK) | new | p22 |
+| TB6:15–16, TB5:1–16 | INPUT14–31 | spare | | |
 
 Sensor supply (24VDC / GND for references and Beros, formerly from -A2 X113/X114/X117/X118): from the
 24VDC field bus behind `-F1` and field GND. Turret encoder +5V/GND (formerly -A3 X260 +5VA/GNDA): from

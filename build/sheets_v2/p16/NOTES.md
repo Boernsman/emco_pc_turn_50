@@ -14,3 +14,5 @@ Changes vs V1:
 - Note (DE/EN): chain hardwired, LinuxCNC only monitors it (estop input), never switches it.
 - Legend item 5: Axiscontroller -> Mesa 7I76EU.
 - No "verify" items of the signal map apply to this sheet.
+- Follow-up: PRÜFEN / VERIFY note (DE/EN): INPUT4-7 see the unregulated X2 bus; measure at idle with high mains,
+  above 28 V feed the chain (24VDC1) from 24VDC-F (-G10). ops.json now 246 ops, all succeed.

@@ -98,15 +98,22 @@ for (x1,y1,x2,y2,n) in ((1212,620,1220,700,8),(1212,720,1220,800,8)):      # TB1
     for k in range(1,n): L(x1,y1+(y2-y1)*k/n,x2,y1+(y2-y1)*k/n)
 R(1100,680,1160,740); L(1100,680,1160,740); L(1160,680,1100,740)         # FPGA
 R(1070,650,1090,670); R(1170,650,1195,665); R(1170,760,1195,775)
-# slot 5: DIN rail with level converter -A11 and pull-up resistor module -R10..-R21
-L(1246,600,1328,600); L(1246,612,1328,612)
-R(1252,590,1322,700)                                  # -A11 optocoupler module
-for k in range(4): R(1258+16*k,600,1270+16*k,612,B)
-for k in range(4): C(1264+16*k,650,4)
-L(1246,740,1328,740); L(1246,752,1328,752)
-R(1252,725,1322,790)                                  # pull-up resistor terminal module
-for k in range(9): L(1252+7.8*k,725,1252+7.8*k,790)
-for k in range(8): R(1254+7.8*k,745,1258+7.8*k,770,B)
+# slot 5: DIN rails with -A11 level converter, -G10 24 V supply, pull-up module, -X104/-X107 breakouts
+L(1246,598,1328,598); L(1246,606,1328,606)
+R(1252,588,1322,650)                                  # -A11 optocoupler module
+for k in range(4): R(1258+16*k,594,1270+16*k,602,B)
+for k in range(4): C(1264+16*k,630,4)
+L(1246,676,1328,676); L(1246,684,1328,684)
+R(1256,660,1318,730,T)                                # -G10 24 V DIN-rail supply
+for k in range(6): L(1262+8*k,668,1262+8*k,676)
+L(1268,700,1306,700); L(1268,706,1306,706)
+L(1246,752,1328,752); L(1246,760,1328,760)
+R(1252,742,1322,780)                                  # pull-up resistor terminal module
+for k in range(9): L(1252+7.8*k,742,1252+7.8*k,780)
+for k in range(8): R(1254+7.8*k,752,1258+7.8*k,770,B)
+L(1246,804,1328,804); L(1246,812,1328,812)
+R(1250,790,1284,830); R(1258,800,1276,820)            # -X104 IDC16 breakout
+R(1288,790,1322,830); R(1296,800,1314,820)            # -X107 IDC14 breakout
 xml=(f'<definition version="0.100.0" type="element" link_type="simple" width="600" height="240" hotspot_x="0" hotspot_y="0"><uuid uuid="{U()}"/>'
  '<names><name lang="en">Mounting panel PC Turn 50 V2 (Mesa 7I76EU)</name><name lang="de">Montageplatte PC Turn 50 V2 (Mesa 7I76EU)</name><name lang="fr">Mounting panel PC Turn 50 V2 (Mesa 7I76EU)</name></names>'
  '<kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>\n'

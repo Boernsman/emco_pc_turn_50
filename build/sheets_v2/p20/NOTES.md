@@ -9,3 +9,6 @@ Elements: pin.elmt, xref.elmt, p20_bero.elmt, p20_refswitch.elmt (V1), common re
 - K1040 kept as cable name, marked "neu / new". K3070/K3060 unchanged.
 - -A1 box stays dashed (as V1); 7I76EU box dash-dot.
 - -R20 2k2 ½W NPN pull-up: SYXS (Bero sw, TB6:2) to +24VDC, taken via a junction on the -S1 24VDC branch (xref 24VDC/=1DA0.M1/1); PRÜFEN / VERIFY Bero NPN/PNP note.
+- Rev 3: K1040 now X201 → DIN-rail IDC16 breakout =1DA0.M1 -X104 (1:1, dashed strip) → 7I76EU. New NC limit switches
+  +1DU1 -S10 (X-) / -S11 (X+) (common fin_course_nc.elmt) in series 24VDC-F → TB6:13 INPUT12. All sensor supply xrefs now
+  `24VDC-F/=1DA0.M1/1` (shared junction above -S1). Signal pitch reduced to 40 px. Note "X201 Pins 11-15 messen" added.

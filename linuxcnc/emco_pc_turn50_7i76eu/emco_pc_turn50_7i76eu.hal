@@ -12,6 +12,8 @@ loadrt and2 names=and2-enable
 loadrt near names=near-spindle
 loadrt scale names=scale-spindle-cmd,scale-spindle-fb
 loadrt abs names=abs-spindle-fb
+loadrt mux4 names=mux-belt
+loadrt mult2 names=mult-spindle-clk
 
 addf [HOSTMOT2](BOARD).read          servo-thread
 addf motion-command-handler        servo-thread
@@ -21,6 +23,8 @@ addf and2-enable                   servo-thread
 addf scale-spindle-cmd             servo-thread
 addf scale-spindle-fb              servo-thread
 addf abs-spindle-fb                servo-thread
+addf mux-belt                      servo-thread
+addf mult-spindle-clk              servo-thread
 addf near-spindle                  servo-thread
 addf [HOSTMOT2](BOARD).write         servo-thread
 
@@ -107,20 +111,39 @@ net z-enable   joint.1.amp-enable-out => [HOSTMOT2](BOARD).stepgen.01.enable
 net z-home-sw  [HOSTMOT2](BOARD).7i76.0.0.input-02 => joint.1.home-sw-in
 net z-sync-bero [HOSTMOT2](BOARD).7i76.0.0.input-03
 
+# ------------------------------------------------------------------ end-of-travel switches (new)
+# X: -S10/-S11 NC in series -> INPUT12 (TB6:13); Z: -S12/-S13 -> INPUT13 (TB6:14).
+# Input high = chain closed = OK; a tripped switch or a broken wire opens it.
+# One input per axis, so it is wired to both ends (LinuxCNC still knows the direction of travel).
+net x-limit-ok   [HOSTMOT2](BOARD).7i76.0.0.input-12
+net x-limit-hit  [HOSTMOT2](BOARD).7i76.0.0.input-12-not => joint.0.neg-lim-sw-in joint.0.pos-lim-sw-in
+net z-limit-ok   [HOSTMOT2](BOARD).7i76.0.0.input-13
+net z-limit-hit  [HOSTMOT2](BOARD).7i76.0.0.input-13-not => joint.1.neg-lim-sw-in joint.1.pos-lim-sw-in
+
 # ------------------------------------------------------------------ spindle (stepgen 02, velocity mode)
-# CLK MD / DIR MD of the FRC main drive on TB2:14-17. Direction follows the sign of the command.
+# CLK MD / DIR MD of the FRC main drive on TB2:14-17. position-scale 1: the stepgen velocity is the
+# CLK rate in pulses/s = spindle rps x pulses per spindle revolution of the fitted belt step.
+# Direction follows the sign of the command (M3 +, M4 -).
 setp [HOSTMOT2](BOARD).stepgen.02.step_type      0
 setp [HOSTMOT2](BOARD).stepgen.02.control-type   1
 setp [HOSTMOT2](BOARD).stepgen.02.steplen        [STEPGEN]STEPLEN
 setp [HOSTMOT2](BOARD).stepgen.02.stepspace      [STEPGEN]STEPSPACE
 setp [HOSTMOT2](BOARD).stepgen.02.dirsetup       [STEPGEN]DIRSETUP
 setp [HOSTMOT2](BOARD).stepgen.02.dirhold        [STEPGEN]DIRHOLD
-setp [HOSTMOT2](BOARD).stepgen.02.position-scale [SPINDLE_0]SCALE
-setp [HOSTMOT2](BOARD).stepgen.02.maxaccel       [SPINDLE_0]MAX_ACCELERATION
+setp [HOSTMOT2](BOARD).stepgen.02.position-scale 1
+setp [HOSTMOT2](BOARD).stepgen.02.maxaccel       [SPINDLE_0]CLK_MAXACCEL
 setp [HOSTMOT2](BOARD).stepgen.02.maxvel         0
 
-# spindle.0.speed-out-rps is signed (M3 +, M4 -); stepgen velocity is in revolutions/s
-net spindle-cmd-rps  spindle.0.speed-out-rps => [HOSTMOT2](BOARD).stepgen.02.velocity-cmd
+# belt step 1..3 -> pulses per spindle revolution; mux-belt.sel0/sel1 come from the status panel
+# (postgui.hal: belt 2 -> sel0, belt 3 -> sel1; both false = belt 1)
+setp mux-belt.in0 [SPINDLE_0]BELT1_SCALE
+setp mux-belt.in1 [SPINDLE_0]BELT2_SCALE
+setp mux-belt.in2 [SPINDLE_0]BELT3_SCALE
+setp mux-belt.in3 [SPINDLE_0]BELT3_SCALE
+net spindle-pulses-per-rev mux-belt.out => mult-spindle-clk.in1
+
+net spindle-cmd-rps  spindle.0.speed-out-rps => mult-spindle-clk.in0
+net spindle-clk-rate mult-spindle-clk.out => [HOSTMOT2](BOARD).stepgen.02.velocity-cmd
 net spindle-on       spindle.0.on => [HOSTMOT2](BOARD).stepgen.02.enable
 
 # E/AMD (enable main drive) as a complementary pair on OUTPUT4 / OUTPUT5   VERIFY level
@@ -139,7 +162,9 @@ net drive-ia-md  [HOSTMOT2](BOARD).7i76.0.0.input-11
 
 # ------------------------------------------------------------------ spindle encoder (TB3)
 # +1DU1 -B1: STROBE -> ENCA+ (TB3:7), SYNC -> IDX+ (TB3:13), single ended (W11/W12/W16 left).
-# Only one count channel -> counter mode (counts up, direction from the command).
+# Only one count channel -> counter (up/down) mode: A = count, B = direction. ENCB+ (TB3:10) is
+# jumpered to DIR2+ (TB2:17), so the count direction follows the commanded spindle direction and
+# spindle.0.revs runs backwards in M4 (needed for threading in reverse). Wrong sign: negate the scale.
 setp [HOSTMOT2](BOARD).encoder.00.counter-mode 1
 setp [HOSTMOT2](BOARD).encoder.00.filter       1
 setp [HOSTMOT2](BOARD).encoder.00.scale        [SPINDLE_0]ENCODER_SCALE

@@ -10,9 +10,9 @@ DATA = [  # row, von, Querverweis, Klemmen-Nr., nach
     (3, "24VDC2", "=1DA0.R1/1.6", "1", "=1DA0.R1+1DU1-S1:11"),
     (4, "=1DA0.C1-C1", "=1DA0.C1/1.4", "2", "=1DA0.C1-A2:4"),
     (5, "", "=1DA0.C1/1.4", "2", "=1DA0.M1-F4:2"),
-    (6, "", "=1DA0.M1/1.3", "3", "=1DA0.M1-F3:1"),
+    (6, "", "=1DA0.M1/1.3", "3", ""),  # V1: =1DA0.M1-F3:1, V2: -F3 fed from -G10 (24VDC-F)
     (7, "", "=1DA0.M1/1.6", "3", "=1DA0.M1-F2:1"),
-    (8, "", "=1DA0.M1/1.6", "3", "=1DA0.M1-F1:1"),  # V1: "--F1:1" as printed
+    (8, "", "=1DA0.M1/1.6", "3", ""),  # V1: =1DA0.M1--F1:1, V2: -F1 fed from -G10 (24VDC-F)
     (9, "", "=1DA0.R1/1.2", "4", "=1DA0.R1-K1:A2"),
     (10, "", "=1DA0.R1/1.3", "4", "=1DA0.R1-K2:A2"),
     (11, "", "=1DA0.R1/1.5", "4", ""),  # V1: =1DA0.M1-A2-X111:2, no V2 equivalent
@@ -41,6 +41,9 @@ DATA = [  # row, von, Querverweis, Klemmen-Nr., nach
 JUMPERS = [(0, 8), (9, 18), (19, 20), (21, 22), (23, 24)]
 # V2 remarks in the Bemerkung column (row -> text)
 REMARKS = [
+    (6, "V2: -F1/-F3 aus -G10 (24VDC-F)"),
+    (7, "-F2: unverändert / unchanged (spare)"),
+    (8, "V2: -F1/-F3 fed from -G10"),
     (11, "V2: frei / free (war -A2-X111:2)"),
     (14, "V2: frei / free (war -A2-X118:2)"),
     (16, "logic GND 7I76EU (war -A2-X100:2)"),
@@ -49,7 +52,11 @@ REMARKS = [
     (25, "INPUT5 Tür/door (V1: -A2-X111:1)"),
     (26, "INPUT7 NOT-AUS/E-stop (war X110:1)"),
 ]
-NOTE = ["V2: -A2 Achssteuerung und -A3 SPS",
+NOTE = ["V2: -F1/-F3 aus -G10 (24VDC-F) /",
+        "fed from -G10, nicht mehr von X2:3",
+        "-G10 V- -> X2:6 (GND)",
+        "",
+        "V2: -A2 Achssteuerung und -A3 SPS",
         "ersetzt durch / replaced by",
         "=1DA0.M1-A10 Mesa 7I76EU",
         "",
@@ -69,5 +76,5 @@ rc = lambda i: form.HDR + (i + 0.5) * form.RH
 for r, t in REMARKS:
     btext(t, rc(r))
 for i, t in enumerate(NOTE):
-    if t: btext(t, rc(30 + i))
+    if t: btext(t, rc(27 + i))
 write(ops, os.path.join(D, "ops.json"))

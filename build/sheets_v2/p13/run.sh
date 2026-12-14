@@ -1,8 +1,8 @@
 #!/bin/bash
 # usage: run.sh  (from anywhere) -> regenerates ops.json, test.qet, png
 set -e
-D="$(cd "$(dirname "$0")" && pwd)"; ROOT="$D/../../.."
-cd "$ROOT"
+D="$(cd "$(dirname "$0")" && pwd)"
+cd "$(git -C "$D" rev-parse --show-toplevel)"
 python3 "$D/gen.py" > "$D/ops.json"
 REL=${D#$(pwd)/}
 python3 - "$REL" <<'PY' > "$D/args.json"
@@ -22,4 +22,4 @@ print("ok",r.get("ok"),"ops",len(ops),"failed",len(bad))
 for o in bad[:10]: print(o)
 if not r.get("ok"): print(r.get("error"), r.get("stderr","")[-1500:])
 PY
-rm -rf "$D/png"; tools/qet qet_export "{\"project\":\"$REL/test.qet\",\"format\":\"png\",\"output\":\"$REL/png\",\"overwrite\":true}" | head -c 600; echo
+rm -rf "$D/png"; tools/qet qet_export "{\"project\":\"$REL/test.qet\",\"format\":\"png\",\"output\":\"$REL/png\",\"overwrite\":true}" | head -c 300; echo

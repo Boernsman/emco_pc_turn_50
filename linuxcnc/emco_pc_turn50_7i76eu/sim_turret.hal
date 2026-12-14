@@ -1,0 +1,25 @@
+# EMCO PC Turn 50 – simulated turret: the real emco_turret logic driving a simulated decoder.
+# Needs both components: sudo halcompile --install emco_turret.comp; sudo halcompile --install emco_turret_sim.comp
+
+loadrt emco_turret
+loadrt emco_turret_sim
+addf emco-turret.0     servo-thread
+addf emco-turret-sim.0 servo-thread
+
+setp emco-turret.0.stations     [TURRET]STATIONS
+setp emco-turret.0.lock-time    [TURRET]LOCK_TIME
+setp emco-turret.0.timeout      [TURRET]TIMEOUT
+setp emco-turret-sim.0.stations [TURRET]STATIONS
+
+net turret-fwd     emco-turret.0.fwd        => emco-turret-sim.0.fwd
+net turret-strobe  emco-turret-sim.0.strobe => emco-turret.0.strobe
+net turret-sync    emco-turret-sim.0.sync   => emco-turret.0.sync
+
+net tool-prep-loop iocontrol.0.tool-prepare     => iocontrol.0.tool-prepared
+net tool-number    iocontrol.0.tool-prep-number => emco-turret.0.tool-number
+net tool-change    iocontrol.0.tool-change      => emco-turret.0.tool-change
+net tool-changed   emco-turret.0.tool-changed   => iocontrol.0.tool-changed
+
+net turret-station    emco-turret.0.station
+net turret-referenced emco-turret.0.referenced
+net turret-fault      emco-turret.0.fault

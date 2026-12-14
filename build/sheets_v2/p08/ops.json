@@ -665,17 +665,74 @@
 "shape": "line",
 "x1": 859.7,
 "y1": 247.2,
-"x2": 784.2,
+"x2": 752.8,
 "y2": 247.2
 },
 {
 "op": "add_shape",
 "folio": "$F",
 "shape": "line",
-"x1": 784.2,
+"x1": 752.8,
 "y1": 247.2,
-"x2": 784.2,
-"y2": 327.3
+"x2": 752.8,
+"y2": 334.0
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 752.8,
+"y1": 334.0,
+"x2": 760.9,
+"y2": 334.0
+},
+{
+"op": "add_text",
+"text": "=1DA0.M1-G10",
+"x": 863,
+"y": 300,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Netzteil 24V geregelt",
+"x": 863,
+"y": 315,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "regulated 24V supply",
+"x": 863,
+"y": 328,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 859.7,
+"y1": 307.3,
+"x2": 833.0,
+"y2": 307.3
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 833.0,
+"y1": 307.3,
+"x2": 833.0,
+"y2": 397.5
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 833.0,
+"y1": 397.5,
+"x2": 804.9,
+"y2": 397.5
 },
 {
 "op": "add_text",
@@ -703,7 +760,7 @@
 "folio": "$F",
 "shape": "line",
 "x1": 786.2,
-"y1": 460.9,
+"y1": 454.2,
 "x2": 786.2,
 "y2": 561.1
 },
@@ -718,23 +775,62 @@
 },
 {
 "op": "add_text",
-"text": "Lage -A10/-A11/-R schematisch,",
+"text": "=1DA0.M1-X104 / -X107",
 "x": 863,
 "y": 614,
 "folio": "$F"
 },
 {
 "op": "add_text",
-"text": "Einbauort vor Ort festlegen /",
+"text": "Flachband-Übergabe IDC16/IDC14",
 "x": 863,
 "y": 629,
 "folio": "$F"
 },
 {
 "op": "add_text",
-"text": "position schematic, fit on site",
+"text": "ribbon breakouts IDC16/IDC14",
 "x": 863,
 "y": 642,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 783.6,
+"y1": 487.6,
+"x2": 783.6,
+"y2": 621.2
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 783.6,
+"y1": 621.2,
+"x2": 859.7,
+"y2": 621.2
+},
+{
+"op": "add_text",
+"text": "Lage -A10/-A11/-G10/-R/-X schematisch,",
+"x": 863,
+"y": 674,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Einbauort vor Ort festlegen /",
+"x": 863,
+"y": 689,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "position schematic, fit on site",
+"x": 863,
+"y": 702,
 "folio": "$F"
 }
 ]

@@ -1,0 +1,17 @@
+<definition version="0.100.0" type="element" link_type="simple" width="100" height="100" hotspot_x="50" hotspot_y="50"><uuid uuid="{3E0B6F52-7C1A-4E7B-9C51-2A6F0D7B1C10}"/><names><name lang="en">DIN-rail power supply AC/DC (L N PE / V+ V-)</name><name lang="de">Hutschienen-Netzteil AC/DC</name><name lang="fr">DIN-rail power supply AC/DC</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation (V2 p12)</informations><description>
+<dynamic_text x="-40" y="-60" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{8A1C2E43-5B6D-4F70-8192-A3B4C5D6E7F8}" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<rect x="-40" y="-40" width="80" height="80" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="-40" y1="40" x2="40" y2="-40" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text x="-34" y="-14" text="~" font="Liberation Sans,12,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="16" y="26" text="=" font="Liberation Sans,12,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="-26" y="-30" text="V-" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="14" y="-30" text="V+" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="-23" y="37" text="L" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="-3" y="37" text="N" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="12" y="37" text="PE" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="-14" y="10" text="24VDC" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{0B1D2E3F-4A5B-4C6D-8E7F-901A2B3C4D51}" name="V-" x="-20" y="-40" orientation="n" type="Generic"/>
+<terminal uuid="{0B1D2E3F-4A5B-4C6D-8E7F-901A2B3C4D52}" name="V+" x="20" y="-40" orientation="n" type="Generic"/>
+<terminal uuid="{0B1D2E3F-4A5B-4C6D-8E7F-901A2B3C4D53}" name="L" x="-20" y="40" orientation="s" type="Generic"/>
+<terminal uuid="{0B1D2E3F-4A5B-4C6D-8E7F-901A2B3C4D54}" name="N" x="0" y="40" orientation="s" type="Generic"/>
+<terminal uuid="{0B1D2E3F-4A5B-4C6D-8E7F-901A2B3C4D55}" name="PE" x="20" y="40" orientation="s" type="Generic"/></description></definition>

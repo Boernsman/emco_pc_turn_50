@@ -109,7 +109,7 @@
 {
 "op": "add_text",
 "id": "t2",
-"text": "ersetzt -A1 (RS485), -A2 (Achsrechner), -A3 (SPS)",
+"text": "ersetzt -A1 (RS485), -A2, -A3",
 "x": 226,
 "y": 31.5,
 "folio": "$F"
@@ -117,7 +117,7 @@
 {
 "op": "add_text",
 "id": "t3",
-"text": "X201 = =1DC0.M1 -A1   X1 = =1DB1.U1 -A1 (FRC)   X3 = =1DD1.U1 -A1   X20 = +1DU1 -B1   WZW = Werkzeugwender",
+"text": "X201 = =1DC0.M1 -A1 über -X104 (IDC16, K1040)   X1 = =1DB1.U1 -A1 (FRC) über -X107 (IDC14, K1030)   X3 = =1DD1.U1 -A1   X20 = +1DU1 -B1   WZW = Werkzeugwender",
 "x": 10,
 "y": 47.5,
 "folio": "$F"
@@ -125,8 +125,8 @@
 {
 "op": "add_text",
 "id": "t4",
-"text": "-A11 = Pegelwandler 5V->24V (Optokoppler)",
-"x": 556,
+"text": "-A11 = Pegelwandler 5V->24V (Optokoppler)   -G10 = Netzteil 24 V geregelt -> Netz 24VDC-F",
+"x": 446,
 "y": 31.5,
 "folio": "$F"
 },
@@ -775,7 +775,7 @@
 "op": "set_info",
 "element": "$r18",
 "key": "comment",
-"value": "X1:3 DIR MD",
+"value": "X1:3 DIR MD + Brücke -> TB3:10",
 "folio": "$F"
 },
 {
@@ -1346,7 +1346,14 @@
 "op": "set_info",
 "element": "$r36",
 "key": "comment",
-"value": "n.c. (single-ended)",
+"value": "Brücke v. TB2:17 DIR2+ (Zählricht.)",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$r36",
+"key": "description",
+"value": "=1DB1.M1/1",
 "folio": "$F"
 },
 {
@@ -1668,7 +1675,7 @@
 "op": "set_info",
 "element": "$r47",
 "key": "comment",
-"value": "+24VDC über -F3 2,5AT",
+"value": "24VDC-F (-G10) über -F3 2,5AT",
 "folio": "$F"
 },
 {
@@ -1703,7 +1710,7 @@
 "op": "set_info",
 "element": "$r48",
 "key": "comment",
-"value": "+24VDC über -F3 2,5AT",
+"value": "24VDC-F (-G10) über -F3 2,5AT",
 "folio": "$F"
 },
 {
@@ -2288,7 +2295,14 @@
 "op": "set_info",
 "element": "$r64",
 "key": "comment",
-"value": "frei / spare",
+"value": "Endschalter X -S10/-S11 (Öffner)",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$r64",
+"key": "description",
+"value": "=1DC1.M1/1",
 "folio": "$F"
 },
 {
@@ -2316,7 +2330,14 @@
 "op": "set_info",
 "element": "$r65",
 "key": "comment",
-"value": "frei / spare",
+"value": "Endschalter Z -S12/-S13 (Öffner)",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$r65",
+"key": "description",
+"value": "=1DC2.M1/1",
 "folio": "$F"
 },
 {
@@ -3472,7 +3493,7 @@
 "op": "set_info",
 "element": "$r102",
 "key": "comment",
-"value": "+24VDC über -F1 2,5AT (kein Schalter!)",
+"value": "24VDC-F (-G10) über -F1 2,5AT",
 "folio": "$F"
 },
 {
@@ -3507,7 +3528,7 @@
 "op": "set_info",
 "element": "$r103",
 "key": "comment",
-"value": "+24VDC über -F1 2,5AT (kein Schalter!)",
+"value": "24VDC-F (-G10) über -F1 2,5AT",
 "folio": "$F"
 },
 {
@@ -3542,7 +3563,7 @@
 "op": "set_info",
 "element": "$r104",
 "key": "comment",
-"value": "+24VDC über -F1 2,5AT (kein Schalter!)",
+"value": "24VDC-F (-G10) über -F1 2,5AT",
 "folio": "$F"
 },
 {
@@ -3577,7 +3598,7 @@
 "op": "set_info",
 "element": "$r105",
 "key": "comment",
-"value": "+24VDC über -F1 2,5AT (kein Schalter!)",
+"value": "24VDC-F (-G10) über -F1 2,5AT",
 "folio": "$F"
 },
 {
@@ -4610,7 +4631,7 @@
 {
 "op": "add_text",
 "id": "t20",
-"text": "*   Pull-ups 2k2 an +5VP (siehe X-/Z-/HA-Blatt):",
+"text": "V6  INPUT4-7 vom ungeregelten X2-Bus: <= 28 V?",
 "x": 798,
 "y": 687.5,
 "folio": "$F"
@@ -4618,9 +4639,17 @@
 {
 "op": "add_text",
 "id": "t21",
-"text": "      5V-Ausgänge nur sinkend, nie source/push-pull!",
+"text": "*   Pull-ups 2k2 an +5VP (siehe X-/Z-/HA-Blatt):",
 "x": 798,
 "y": 701.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t22",
+"text": "      5V-Ausgänge nur sinkend, nie source/push-pull!",
+"x": 798,
+"y": 715.5,
 "folio": "$F"
 }
 ]

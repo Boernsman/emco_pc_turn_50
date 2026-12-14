@@ -61,21 +61,21 @@ TB2 = [("1", "GND", "X201 Signal-GND", XA), ("2", "STEP0-", "X201:5 CK X/NEG", X
        ("11", "DIR1+", "X201:7 DIR Z", ZA), ("12", "+5VP", "Pull-up -R12 (SR Z) *", ZA),
        ("13", "GND", "X1:12 GND", MD), ("14", "STEP2-", "X1:8 CLK MD-NEG", MD),
        ("15", "STEP2+", "X1:7 CLK MD", MD), ("16", "DIR2-", "X1:4 DIR MD-NEG", MD),
-       ("17", "DIR2+", "X1:3 DIR MD", MD), ("18", "+5VP", "Pull-up -R13, -R14 (X1) *", MD),
+       ("17", "DIR2+", "X1:3 DIR MD + Brücke -> TB3:10", MD), ("18", "+5VP", "Pull-up -R13, -R14 (X1) *", MD),
        ("19", "GND", SPARE), ("20", "STEP3-", SPARE), ("21", "STEP3+", SPARE),
        ("22", "DIR3-", SPARE), ("23", "DIR3+", SPARE), ("24", "+5VP", "Pull-up -R10, -R15, -R16 *", MD)]
 TB3 = [("1", "GND", SPARE), ("2", "STEP4-", SPARE), ("3", "STEP4+", SPARE), ("4", "DIR4-", SPARE),
        ("5", "DIR4+", SPARE), ("6", "+5VP", SPARE),
        ("7", "ENCA+", "X20:4 STROBE (ws) Spindelgeber", MD),
        ("8", "ENCA-", "n.c. (single-ended)"), ("9", "GND", "X20:1 GND + Schirm K3040 (cy)", MD),
-       ("10", "ENCB+", "n.c. (single-ended)"), ("11", "ENCB-", "n.c. (single-ended)"),
+       ("10", "ENCB+", "Brücke v. TB2:17 DIR2+ (Zählricht.)", MD), ("11", "ENCB-", "n.c. (single-ended)"),
        ("12", "+5VP", "X20:2 5VDC (br) Spindelgeber", MD), ("13", "IDX+", "X20:5 SYNC (gn)", MD),
        ("14", "IDX-", "n.c. (single-ended)"), ("15", "GND", "frei (Reserve sserial, z.B. 7I84)"),
        ("16", "RS-422 RX+", "frei (Reserve sserial)"), ("17", "RS-422 RX-", "frei (Reserve sserial)"),
        ("18", "RS-422 TX+", "frei (Reserve sserial)"), ("19", "RS-422 TX-", "frei (Reserve sserial)"),
        ("20", "+5VP", SPARE),
-       ("21", "UNREG PWR+ IN", "+24VDC über -F3 2,5AT", PWR),
-       ("22", "UNREG PWR+ IN", "+24VDC über -F3 2,5AT", PWR),
+       ("21", "UNREG PWR+ IN", "24VDC-F (-G10) über -F3 2,5AT", PWR),
+       ("22", "UNREG PWR+ IN", "24VDC-F (-G10) über -F3 2,5AT", PWR),
        ("23", "GND", "GND (Logik / logic)", PWR), ("24", "GND", "GND (Logik / logic)", PWR)]
 TB6 = [("1", "INPUT0 / ANA0", "Referenzschalter X  +1DU1 -S1", XA),
        ("2", "INPUT1 / ANA1", "Sync-Bero X -B1, Pull-up -R20 (V4)", XA),
@@ -89,7 +89,7 @@ TB6 = [("1", "INPUT0 / ANA0", "Referenzschalter X  +1DU1 -S1", XA),
        ("10", "INPUT9", "WZW SYNC über -A11 K2  (V5)", WZW),
        ("11", "INPUT10", "X1:9 NI über -A11 K3  (V2)", MD),
        ("12", "INPUT11", "X1:11 IA MD über -A11 K4  (V2)", MD),
-       ("13", "INPUT12", SPARE), ("14", "INPUT13", SPARE), ("15", "INPUT14", SPARE),
+       ("13", "INPUT12", "Endschalter X -S10/-S11 (Öffner)", XA), ("14", "INPUT13", "Endschalter Z -S12/-S13 (Öffner)", ZA), ("15", "INPUT14", SPARE),
        ("16", "INPUT15", SPARE),
        ("17", "OUTPUT0", "X3:6 WZW Motor vorw. (source 24V)", WZW),
        ("18", "OUTPUT1", "X201:16 E-Achse (sink, -R10) (V1)", ZA),
@@ -102,7 +102,7 @@ TB6 = [("1", "INPUT0 / ANA0", "Referenzschalter X  +1DU1 -S1", XA),
 TB5 = ([(str(n + 1), "INPUT%d / MPG%d%s" % (16 + n, n // 2, "AB"[n % 2]), SPARE) for n in range(4)]
        + [(str(n + 1), "INPUT%d" % (16 + n), SPARE) for n in range(4, 16)]
        + [(str(n + 17), "OUTPUT%d" % (8 + n), SPARE) for n in range(8)])
-TB1 = [(str(n), "VFIELD", "+24VDC über -F1 2,5AT (kein Schalter!)", PWR) for n in (1, 2, 3, 4)]
+TB1 = [(str(n), "VFIELD", "24VDC-F (-G10) über -F1 2,5AT", PWR) for n in (1, 2, 3, 4)]
 TB1 += [("5", "VIN", "nicht belegt (W1 links: VIN = VFIELD)")]
 TB1 += [(str(n), "GND", "GND (Feld / field)", PWR) for n in (6, 7, 8)]
 TB4 = [("1", "SPINDLE-"), ("2", "SPINDLE OUT"), ("3", "SPINDLE+"), ("4", "NC"),
@@ -127,10 +127,10 @@ JMP = [("W1", "links / left", "VIN = VFIELD"),
 BX1, BY1, BX2, BY2 = 6, 28, 1194, 744
 rect(BX1, BY1, BX2, BY2, style="dashdot")
 text("=1DA0.M1 -A10   Mesa 7I76EU", 14, 34)
-text("ersetzt -A1 (RS485), -A2 (Achsrechner), -A3 (SPS)", 230, 34)
-text("X201 = =1DC0.M1 -A1   X1 = =1DB1.U1 -A1 (FRC)   X3 = =1DD1.U1 -A1   X20 = +1DU1 -B1   "
+text("ersetzt -A1 (RS485), -A2, -A3", 230, 34)
+text("X201 = =1DC0.M1 -A1 über -X104 (IDC16, K1040)   X1 = =1DB1.U1 -A1 (FRC) über -X107 (IDC14, K1030)   X3 = =1DD1.U1 -A1   X20 = +1DU1 -B1   "
      "WZW = Werkzeugwender", 14, 50)
-text("-A11 = Pegelwandler 5V->24V (Optokoppler)", 560, 34)
+text("-A11 = Pegelwandler 5V->24V (Optokoppler)   -G10 = Netzteil 24 V geregelt -> Netz 24VDC-F", 450, 34)
 GX = [12, 406, 800]
 Y0 = 70
 y = block(GX[0], Y0, "TB2  STEP/DIR 5V diff. (RS-422)  - PRÜFEN V3", TB2)
@@ -154,6 +154,7 @@ NOTES = ["PRÜFEN / VERIFY:",
          "V3  Polarität aller Diff.-Paare (+/-) mit Oszi prüfen",
          "V4  Sync-Beros NPN angenommen: -R20/-R21 2k2 an +24V",
          "V5  -A11 Optokoppler 5V->24V: Strobe-Frequenz prüfen",
+         "V6  INPUT4-7 vom ungeregelten X2-Bus: <= 28 V?",
          "*   Pull-ups 2k2 an +5VP (siehe X-/Z-/HA-Blatt):",
          "      5V-Ausgänge nur sinkend, nie source/push-pull!"]
 for i, s in enumerate(NOTES):

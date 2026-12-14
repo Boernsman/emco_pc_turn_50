@@ -158,7 +158,7 @@
   "id": "xr24",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/xref.elmt",
-  "x": 940,
+  "x": 950,
   "y": 80
  },
  {
@@ -172,7 +172,7 @@
   "id": "xrg",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/xref.elmt",
-  "x": 940,
+  "x": 950,
   "y": 110
  },
  {
@@ -243,36 +243,6 @@
  },
  {
   "op": "add_element",
-  "id": "t3",
-  "folio": "$F",
-  "path": "custom://emco_pc_turn_50/p12_tap.elmt",
-  "x": 370,
-  "y": 80
- },
- {
-  "op": "set_label",
-  "folio": "$F",
-  "element": "$t3",
-  "label": "3"
- },
- {
-  "op": "set_element_text",
-  "folio": "$F",
-  "element": "$t3",
-  "index": 0,
-  "property": "x",
-  "value": "5"
- },
- {
-  "op": "set_element_text",
-  "folio": "$F",
-  "element": "$t3",
-  "index": 0,
-  "property": "y",
-  "value": "-20"
- },
- {
-  "op": "add_element",
   "id": "t4",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/p12_tap.elmt",
@@ -333,40 +303,10 @@
  },
  {
   "op": "add_element",
-  "id": "t5",
-  "folio": "$F",
-  "path": "custom://emco_pc_turn_50/p12_tap.elmt",
-  "x": 590,
-  "y": 80
- },
- {
-  "op": "set_label",
-  "folio": "$F",
-  "element": "$t5",
-  "label": "3"
- },
- {
-  "op": "set_element_text",
-  "folio": "$F",
-  "element": "$t5",
-  "index": 0,
-  "property": "x",
-  "value": "5"
- },
- {
-  "op": "set_element_text",
-  "folio": "$F",
-  "element": "$t5",
-  "index": 0,
-  "property": "y",
-  "value": "-20"
- },
- {
-  "op": "add_element",
   "id": "t7",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/p12_tap.elmt",
-  "x": 870,
+  "x": 800,
   "y": 110
  },
  {
@@ -392,6 +332,36 @@
   "value": "-20"
  },
  {
+  "op": "add_element",
+  "id": "t8",
+  "folio": "$F",
+  "path": "custom://emco_pc_turn_50/p12_tap.elmt",
+  "x": 920,
+  "y": 110
+ },
+ {
+  "op": "set_label",
+  "folio": "$F",
+  "element": "$t8",
+  "label": "6"
+ },
+ {
+  "op": "set_element_text",
+  "folio": "$F",
+  "element": "$t8",
+  "index": 0,
+  "property": "x",
+  "value": "5"
+ },
+ {
+  "op": "set_element_text",
+  "folio": "$F",
+  "element": "$t8",
+  "index": 0,
+  "property": "y",
+  "value": "-20"
+ },
+ {
   "op": "add_text",
   "folio": "$F",
   "text": "-X2",
@@ -411,14 +381,6 @@
   "folio": "$F",
   "from": "$t1",
   "from_terminal": "{4551DCA9-B89E-4CB9-87D9-B50914D84F39}",
-  "to": "$t3",
-  "to_terminal": "{7ADB61A3-3184-4572-B134-459C2C236575}"
- },
- {
-  "op": "add_conductor",
-  "folio": "$F",
-  "from": "$t3",
-  "from_terminal": "{4551DCA9-B89E-4CB9-87D9-B50914D84F39}",
   "to": "$t6",
   "to_terminal": "{7ADB61A3-3184-4572-B134-459C2C236575}"
  },
@@ -426,14 +388,6 @@
   "op": "add_conductor",
   "folio": "$F",
   "from": "$t6",
-  "from_terminal": "{4551DCA9-B89E-4CB9-87D9-B50914D84F39}",
-  "to": "$t5",
-  "to_terminal": "{7ADB61A3-3184-4572-B134-459C2C236575}"
- },
- {
-  "op": "add_conductor",
-  "folio": "$F",
-  "from": "$t5",
   "from_terminal": "{4551DCA9-B89E-4CB9-87D9-B50914D84F39}",
   "to": "$xr24",
   "to_terminal": "{5ADA90CA-3B86-444B-AAB0-67117076E310}"
@@ -466,6 +420,14 @@
   "op": "add_conductor",
   "folio": "$F",
   "from": "$t7",
+  "from_terminal": "{4551DCA9-B89E-4CB9-87D9-B50914D84F39}",
+  "to": "$t8",
+  "to_terminal": "{7ADB61A3-3184-4572-B134-459C2C236575}"
+ },
+ {
+  "op": "add_conductor",
+  "folio": "$F",
+  "from": "$t8",
   "from_terminal": "{4551DCA9-B89E-4CB9-87D9-B50914D84F39}",
   "to": "$xrg",
   "to_terminal": "{5ADA90CA-3B86-444B-AAB0-67117076E310}"
@@ -647,26 +609,294 @@
  {
   "op": "add_conductor",
   "folio": "$F",
-  "from": "$t3",
-  "from_terminal": "{CC9EA765-D242-404C-8A97-33DCE6DD643B}",
-  "to": "$F3",
-  "to_terminal": "{108e9800-cbc2-4a46-af6f-f0e74436e319}"
- },
- {
-  "op": "add_conductor",
-  "folio": "$F",
   "from": "$t6",
   "from_terminal": "{CC9EA765-D242-404C-8A97-33DCE6DD643B}",
   "to": "$F2",
   "to_terminal": "{108e9800-cbc2-4a46-af6f-f0e74436e319}"
  },
  {
+  "op": "add_element",
+  "id": "G10",
+  "folio": "$F",
+  "path": "custom://emco_pc_turn_50/v2p12_psu.elmt",
+  "x": 940,
+  "y": 250
+ },
+ {
+  "op": "set_label",
+  "folio": "$F",
+  "element": "$G10",
+  "label": "-G10"
+ },
+ {
+  "op": "set_element_text",
+  "folio": "$F",
+  "element": "$G10",
+  "index": 0,
+  "property": "x",
+  "value": "-80"
+ },
+ {
+  "op": "set_element_text",
+  "folio": "$F",
+  "element": "$G10",
+  "index": 0,
+  "property": "y",
+  "value": "-20"
+ },
+ {
+  "op": "add_text",
+  "folio": "$F",
+  "text": "<3>",
+  "x": 986,
+  "y": 190
+ },
+ {
   "op": "add_conductor",
   "folio": "$F",
-  "from": "$t5",
+  "from": "$t8",
   "from_terminal": "{CC9EA765-D242-404C-8A97-33DCE6DD643B}",
+  "to": "$G10",
+  "to_terminal": "{0B1D2E3F-4A5B-4C6D-8E7F-901A2B3C4D51}"
+ },
+ {
+  "op": "add_element",
+  "id": "dfF1",
+  "folio": "$F",
+  "path": "custom://emco_pc_turn_50/p12_dot.elmt",
+  "x": 590,
+  "y": 150
+ },
+ {
+  "op": "add_element",
+  "id": "dfF3",
+  "folio": "$F",
+  "path": "custom://emco_pc_turn_50/p12_dot.elmt",
+  "x": 370,
+  "y": 150
+ },
+ {
+  "op": "add_conductor",
+  "folio": "$F",
+  "from": "$G10",
+  "from_terminal": "{0B1D2E3F-4A5B-4C6D-8E7F-901A2B3C4D52}",
+  "to": "$dfF1",
+  "to_terminal": "{C1E9AC60-2CEF-4212-8542-1A555B2C7A63}"
+ },
+ {
+  "op": "add_conductor",
+  "folio": "$F",
+  "from": "$dfF1",
+  "from_terminal": "{F4CAD78B-8221-456F-867A-3EB5142823EB}",
   "to": "$F1",
   "to_terminal": "{108e9800-cbc2-4a46-af6f-f0e74436e319}"
+ },
+ {
+  "op": "add_conductor",
+  "folio": "$F",
+  "from": "$dfF1",
+  "from_terminal": "{91C8D597-F03D-4CD9-862A-E56B7A3A0E24}",
+  "to": "$dfF3",
+  "to_terminal": "{C1E9AC60-2CEF-4212-8542-1A555B2C7A63}"
+ },
+ {
+  "op": "add_conductor",
+  "folio": "$F",
+  "from": "$dfF3",
+  "from_terminal": "{F4CAD78B-8221-456F-867A-3EB5142823EB}",
+  "to": "$F3",
+  "to_terminal": "{108e9800-cbc2-4a46-af6f-f0e74436e319}"
+ },
+ {
+  "op": "add_element",
+  "id": "xf",
+  "folio": "$F",
+  "path": "custom://emco_pc_turn_50/xref.elmt",
+  "x": 300,
+  "y": 150
+ },
+ {
+  "op": "rotate_element",
+  "folio": "$F",
+  "element": "$xf",
+  "angle": 180
+ },
+ {
+  "op": "set_label",
+  "folio": "$F",
+  "element": "$xf",
+  "label": "24VDC-F/=1DA0.M1/1"
+ },
+ {
+  "op": "set_element_text",
+  "folio": "$F",
+  "element": "$xf",
+  "index": 0,
+  "property": "x",
+  "value": "50"
+ },
+ {
+  "op": "set_element_text",
+  "folio": "$F",
+  "element": "$xf",
+  "index": 0,
+  "property": "y",
+  "value": "22"
+ },
+ {
+  "op": "add_conductor",
+  "folio": "$F",
+  "from": "$dfF3",
+  "from_terminal": "{91C8D597-F03D-4CD9-862A-E56B7A3A0E24}",
+  "to": "$xf",
+  "to_terminal": "{5ADA90CA-3B86-444B-AAB0-67117076E310}"
+ },
+ {
+  "op": "add_text",
+  "folio": "$F",
+  "text": "24VDC-F",
+  "x": 700,
+  "y": 132
+ },
+ {
+  "op": "add_element",
+  "id": "F10",
+  "folio": "$F",
+  "path": "common://10_electric/11_singlepole/200_fuses_protective_gears/10_fuses/fusible.elmt",
+  "x": 920,
+  "y": 330
+ },
+ {
+  "op": "set_label",
+  "folio": "$F",
+  "element": "$F10",
+  "label": "-F10"
+ },
+ {
+  "op": "set_info",
+  "folio": "$F",
+  "element": "$F10",
+  "key": "comment",
+  "value": "1AT"
+ },
+ {
+  "op": "set_element_text",
+  "folio": "$F",
+  "element": "$F10",
+  "index": 0,
+  "property": "x",
+  "value": "-32"
+ },
+ {
+  "op": "set_element_text",
+  "folio": "$F",
+  "element": "$F10",
+  "index": 0,
+  "property": "y",
+  "value": "-16"
+ },
+ {
+  "op": "add_text",
+  "folio": "$F",
+  "text": "1AT",
+  "x": 888,
+  "y": 332
+ },
+ {
+  "op": "add_conductor",
+  "folio": "$F",
+  "from": "$G10",
+  "from_terminal": "{0B1D2E3F-4A5B-4C6D-8E7F-901A2B3C4D53}",
+  "to": "$F10",
+  "to_terminal": "{108e9800-cbc2-4a46-af6f-f0e74436e319}"
+ },
+ {
+  "op": "add_element",
+  "id": "xL",
+  "folio": "$F",
+  "path": "custom://emco_pc_turn_50/xref.elmt",
+  "x": 920,
+  "y": 380
+ },
+ {
+  "op": "rotate_element",
+  "folio": "$F",
+  "element": "$xL",
+  "angle": 90
+ },
+ {
+  "op": "set_label",
+  "folio": "$F",
+  "element": "$xL",
+  "label": "230VAC/=1DA0.C1/1.5"
+ },
+ {
+  "op": "add_element",
+  "id": "xN",
+  "folio": "$F",
+  "path": "custom://emco_pc_turn_50/xref.elmt",
+  "x": 940,
+  "y": 380
+ },
+ {
+  "op": "rotate_element",
+  "folio": "$F",
+  "element": "$xN",
+  "angle": 90
+ },
+ {
+  "op": "set_label",
+  "folio": "$F",
+  "element": "$xN",
+  "label": "N/=1DA0.C1/1.5"
+ },
+ {
+  "op": "set_element_text",
+  "folio": "$F",
+  "element": "$xL",
+  "index": 0,
+  "property": "x",
+  "value": "12"
+ },
+ {
+  "op": "set_element_text",
+  "folio": "$F",
+  "element": "$xL",
+  "index": 0,
+  "property": "y",
+  "value": "90"
+ },
+ {
+  "op": "set_element_text",
+  "folio": "$F",
+  "element": "$xN",
+  "index": 0,
+  "property": "x",
+  "value": "26"
+ },
+ {
+  "op": "set_element_text",
+  "folio": "$F",
+  "element": "$xN",
+  "index": 0,
+  "property": "y",
+  "value": "110"
+ },
+ {
+  "op": "add_conductor",
+  "folio": "$F",
+  "from": "$F10",
+  "from_terminal": "{655cd47e-bd82-45ac-bd14-0341377404af}",
+  "to": "$xL",
+  "to_terminal": "{5ADA90CA-3B86-444B-AAB0-67117076E310}"
+ },
+ {
+  "op": "add_conductor",
+  "folio": "$F",
+  "from": "$G10",
+  "from_terminal": "{0B1D2E3F-4A5B-4C6D-8E7F-901A2B3C4D54}",
+  "to": "$xN",
+  "to_terminal": "{5ADA90CA-3B86-444B-AAB0-67117076E310}"
  },
  {
   "op": "add_text",
@@ -734,7 +964,7 @@
   "x1": 160,
   "y1": 290,
   "x2": 270,
-  "y2": 660
+  "y2": 640
  },
  {
   "op": "set_shape",
@@ -799,8 +1029,8 @@
   "shape": "rectangle",
   "x1": 330,
   "y1": 290,
-  "x2": 910,
-  "y2": 660
+  "x2": 840,
+  "y2": 640
  },
  {
   "op": "set_shape",
@@ -999,7 +1229,7 @@
   "id": "tb1_2",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/pin.elmt",
-  "x": 630,
+  "x": 620,
   "y": 280
  },
  {
@@ -1029,7 +1259,7 @@
   "id": "tb1_3",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/pin.elmt",
-  "x": 670,
+  "x": 650,
   "y": 280
  },
  {
@@ -1059,7 +1289,7 @@
   "id": "tb1_4",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/pin.elmt",
-  "x": 710,
+  "x": 680,
   "y": 280
  },
  {
@@ -1089,7 +1319,7 @@
   "id": "tb1_5",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/pin.elmt",
-  "x": 750,
+  "x": 710,
   "y": 280
  },
  {
@@ -1119,7 +1349,7 @@
   "id": "tb1_6",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/pin.elmt",
-  "x": 790,
+  "x": 740,
   "y": 280
  },
  {
@@ -1149,7 +1379,7 @@
   "id": "tb1_7",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/pin.elmt",
-  "x": 830,
+  "x": 770,
   "y": 280
  },
  {
@@ -1179,7 +1409,7 @@
   "id": "tb1_8",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/pin.elmt",
-  "x": 870,
+  "x": 800,
   "y": 280
  },
  {
@@ -1297,7 +1527,7 @@
   "id": "dv2",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/p12_dot.elmt",
-  "x": 630,
+  "x": 620,
   "y": 240
  },
  {
@@ -1321,7 +1551,7 @@
   "id": "dv3",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/p12_dot.elmt",
-  "x": 670,
+  "x": 650,
   "y": 240
  },
  {
@@ -1353,7 +1583,7 @@
   "id": "dg8",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/p12_dot.elmt",
-  "x": 870,
+  "x": 800,
   "y": 250
  },
  {
@@ -1377,7 +1607,7 @@
   "id": "dg7",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/p12_dot.elmt",
-  "x": 830,
+  "x": 770,
   "y": 250
  },
  {
@@ -1429,100 +1659,100 @@
   "op": "add_text",
   "folio": "$F",
   "text": "VFIELD",
-  "x": 640,
+  "x": 612,
   "y": 318
  },
  {
   "op": "add_text",
   "folio": "$F",
   "text": "VIN",
-  "x": 746,
+  "x": 702,
   "y": 318
  },
  {
   "op": "add_text",
   "folio": "$F",
   "text": "n.c.",
-  "x": 746,
+  "x": 702,
   "y": 332
  },
  {
   "op": "add_text",
   "folio": "$F",
   "text": "GND",
-  "x": 820,
+  "x": 760,
   "y": 318
  },
  {
   "op": "add_text",
   "folio": "$F",
-  "text": "TB1 VFIELD: Feldspannung 24VDC nur über Sicherung -F1, kein Schalt-/Relaiskontakt",
+  "text": "TB1 VFIELD: 24VDC-F (-G10) nur über Sicherung -F1, kein Schalt-/Relaiskontakt",
   "x": 340,
-  "y": 450
+  "y": 440
  },
  {
   "op": "add_text",
   "folio": "$F",
-  "text": "    field power 24 VDC via fuse -F1 only, no switch or relay contact in VFIELD",
+  "text": "    field power 24VDC-F via fuse -F1 only, no switch or relay contact in VFIELD",
   "x": 340,
-  "y": 464
+  "y": 454
  },
  {
   "op": "add_text",
   "folio": "$F",
   "text": "TB1:5 VIN nicht belegt, Jumper W1 links: VIN = VFIELD",
   "x": 340,
-  "y": 486
+  "y": 476
  },
  {
   "op": "add_text",
   "folio": "$F",
   "text": "    VIN not wired, jumper W1 left: VIN = VFIELD",
   "x": 340,
-  "y": 500
+  "y": 490
  },
  {
   "op": "add_text",
   "folio": "$F",
-  "text": "TB3:21/22 Logikversorgung über On-Board-Regler (ersetzt -A5 DC/DC, Y4A 014 000)",
+  "text": "TB3:21/22 24VDC-F über -F3, On-Board-Regler (ersetzt -A5 DC/DC, Y4A 014 000)",
   "x": 340,
-  "y": 522
+  "y": 512
  },
  {
   "op": "add_text",
   "folio": "$F",
-  "text": "    logic power via on-card regulator (replaces -A5 DC/DC converter)",
+  "text": "    logic power 24VDC-F via -F3, on-card regulator (replaces -A5)",
   "x": 340,
-  "y": 536
+  "y": 526
  },
  {
   "op": "add_text",
   "folio": "$F",
-  "text": "Logik-GND = Feld-GND (ein gemeinsames 24V-Netzteil, Isolation nicht erforderlich)",
+  "text": "Logik-GND = Feld-GND = X2-GND (gemeinsames Netzteil -G10, keine Isolation nötig)",
   "x": 340,
-  "y": 558
+  "y": 548
  },
  {
   "op": "add_text",
   "folio": "$F",
-  "text": "    logic GND = field GND (one common 24 V supply, isolation not required)",
+  "text": "    logic GND = field GND = X2 GND (common supply -G10, isolation not required)",
   "x": 340,
-  "y": 572
+  "y": 562
  },
  {
   "op": "add_text",
   "folio": "$F",
   "text": "Host-Anschluss RJ45 / Jumper: siehe Blatt 2 / host port and jumpers: see sheet 2",
   "x": 340,
-  "y": 594
+  "y": 584
  },
  {
   "op": "add_element",
   "id": "fg",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/pin.elmt",
-  "x": 870,
-  "y": 670
+  "x": 820,
+  "y": 650
  },
  {
   "op": "set_label",
@@ -1551,8 +1781,8 @@
   "id": "pe",
   "folio": "$F",
   "path": "custom://emco_pc_turn_50/pe_rail.elmt",
-  "x": 870,
-  "y": 700
+  "x": 820,
+  "y": 680
  },
  {
   "op": "set_label",
@@ -1569,32 +1799,75 @@
   "to_terminal": "{9058E1FE-05F3-4F20-B8E0-F24B07BD5CC7}"
  },
  {
+  "op": "add_element",
+  "id": "pe2",
+  "folio": "$F",
+  "path": "custom://emco_pc_turn_50/pe_rail.elmt",
+  "x": 960,
+  "y": 460
+ },
+ {
+  "op": "set_label",
+  "folio": "$F",
+  "element": "$pe2",
+  "label": ""
+ },
+ {
+  "op": "add_conductor",
+  "folio": "$F",
+  "from": "$G10",
+  "from_terminal": "{0B1D2E3F-4A5B-4C6D-8E7F-901A2B3C4D55}",
+  "to": "$pe2",
+  "to_terminal": "{9058E1FE-05F3-4F20-B8E0-F24B07BD5CC7}"
+ },
+ {
   "op": "add_text",
   "folio": "$F",
   "text": "Frame ground",
-  "x": 772,
-  "y": 630
+  "x": 740,
+  "y": 606
  },
  {
   "op": "add_text",
   "folio": "$F",
   "text": "(Flachstecker / blade)",
-  "x": 750,
-  "y": 644
+  "x": 720,
+  "y": 620
  },
  {
   "op": "add_text",
   "folio": "$F",
-  "text": "V2: -A2 Axiscontroller (Y4A 012 000), -A3 SPS (Y4A 011 000), -A5 DC/DC (Y4A 014 000) entfallen / removed",
+  "text": "V2: -A2 Axiscontroller (Y4A 012 000), -A3 SPS (Y4A 011 000), -A5 DC/DC (Y4A 014 000) entfallen / removed, ersetzt durch / replaced by -A10",
   "x": 20,
-  "y": 700
+  "y": 662
  },
  {
   "op": "add_text",
   "folio": "$F",
-  "text": "    ersetzt durch / replaced by -A10 Mesa 7I76EU",
+  "text": "-G10: X2-24VDC-Bus ist ungeregelt (Trafo + Gleichrichter + Elko, bis ca. 31 V > 28 V max. 7I76EU), daher",
+  "x": 20,
+  "y": 682
+ },
+ {
+  "op": "add_text",
+  "folio": "$F",
+  "text": "      speist -G10 (geregelt, z.B. Mean Well HDR-60-24) als 24VDC-F: -A10, -A11, Sensoren, Endschalter.",
+  "x": 20,
+  "y": 696
+ },
+ {
+  "op": "add_text",
+  "folio": "$F",
+  "text": "      X2 24 VDC bus is unregulated (up to ~31 V > 7I76EU max. 28 V), so regulated -G10 (e.g. HDR-60-24)",
   "x": 20,
   "y": 714
+ },
+ {
+  "op": "add_text",
+  "folio": "$F",
+  "text": "      feeds 24VDC-F: -A10, -A11, sensors, limit switches. -A1 stepper board stays on the X2 bus.",
+  "x": 20,
+  "y": 728
  },
  {
   "op": "add_text",
@@ -1634,6 +1907,27 @@
  {
   "op": "add_text",
   "folio": "$F",
+  "text": "3",
+  "x": 1050,
+  "y": 110
+ },
+ {
+  "op": "add_text",
+  "folio": "$F",
+  "text": "Netzteil 24VDC geregelt",
+  "x": 1070,
+  "y": 110
+ },
+ {
+  "op": "add_text",
+  "folio": "$F",
+  "text": "-G10 (24VDC-F)",
+  "x": 1070,
+  "y": 124
+ },
+ {
+  "op": "add_text",
+  "folio": "$F",
   "text": "1",
   "x": 1050,
   "y": 340
@@ -1665,5 +1959,26 @@
   "text": "(Ethernet I/O card)",
   "x": 1070,
   "y": 384
+ },
+ {
+  "op": "add_text",
+  "folio": "$F",
+  "text": "3",
+  "x": 1050,
+  "y": 410
+ },
+ {
+  "op": "add_text",
+  "folio": "$F",
+  "text": "24 VDC power supply,",
+  "x": 1070,
+  "y": 410
+ },
+ {
+  "op": "add_text",
+  "folio": "$F",
+  "text": "regulated -G10 (24VDC-F)",
+  "x": 1070,
+  "y": 424
  }
 ]

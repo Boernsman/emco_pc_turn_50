@@ -1,7 +1,7 @@
 # p26 V2 – Klemmenplan / terminal-strip (V2 Mesa 7I76EU), Blatt 3  (=KLEMME +1DL1, indexrev B)
 
 `gen.py` (V1 copy with V2 data) + `form.py` (unchanged copy of the shared V1 form) → `ops.json`
-(400 ops, all succeed). `./run.sh` regenerates, runs qet_edit and exports png/.
+(404 ops, all succeed). `./run.sh` regenerates, runs qet_edit and exports png/.
 Same form, layout, jumpers and Querverweis column as V1 (cross-refs kept as in V1).
 
 Changed entries (V1 → V2):
@@ -14,10 +14,14 @@ Changed entries (V1 → V2):
 | 26 / 11   | von    | =1DA0.M1-A2-X110:1     | =1DA0.M1-A10-TB6:8 (INPUT7)          |
 | 11 / 4    | nach   | =1DA0.M1-A2-X111:2     | (empty – no V2 equivalent)           |
 | 14 / 5    | nach   | =1DA0.M1-A2-X118:2     | (empty – no V2 equivalent)           |
-| 8 / 3     | nach   | =1DA0.M1--F1:1         | =1DA0.M1-F1:1 (V1 print typo fixed)  |
+| 6 / 3     | nach   | =1DA0.M1-F3:1          | (empty – -F3 now fed from -G10)      |
+| 8 / 3     | nach   | =1DA0.M1--F1:1         | (empty – -F1 now fed from -G10)      |
 
-Unchanged on purpose: fuse feeds -F3:1 / -F2:1 / -F1:1 (fuses stay; F1 → TB1 VFIELD, F3 → TB3 logic,
-F2 spare – that wiring is behind the fuses, on the power sheet), stepper board =1DC0.M1-A1-X101:3,
+Power revision (map Power section): the X2 24 V bus is unregulated (up to ~31 V), so the regulated supply
+=1DA0.M1 -G10 (net 24VDC-F) feeds -F1 (→ TB1 VFIELD) and -F3 (→ TB3 logic); their X2:3 feeds are cleared,
+Bemerkung "V2: -F1/-F3 aus -G10 (24VDC-F) / fed from -G10". -G10 V- lands on X2:6 (GND); terminal 6 has no
+free row, so this is stated in the Bemerkung block note only.
+Unchanged on purpose: -F2:1 feed (spare), stepper board =1DC0.M1-A1-X101:3,
 all =1DA0.R1 / =1DA0.C1 / =1DB1 / =1DD1 entries. There were no -A5 entries on this strip.
 Remarks per changed row and a V2 note are written in the Bemerkung column.
 

@@ -1876,5 +1876,21 @@
 "x": 440,
 "y": 692,
 "folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx108",
+"text": "PRÜFEN / VERIFY: INPUT4-7 sehen den ungeregelten X2-Bus; im Leerlauf bei hoher Netzspannung messen, über 28 V die Kette (24VDC1) aus 24VDC-F (-G10) speisen.",
+"x": 110,
+"y": 712,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx109",
+"text": "PRÜFEN / VERIFY: inputs see the unregulated X2 bus; measure at idle with high mains, above 28 V feed the chain (24VDC1) from 24VDC-F (-G10).",
+"x": 110,
+"y": 728,
+"folio": "$F"
 }
 ]

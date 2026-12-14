@@ -15,3 +15,6 @@
   at most is advisable — check).
 - Jumper W2/W10 position not given in the map (P1/P3 unused) → "beliebig / any".
 - Spindle encoder pins per updated map: X20:1 GND (+ shield), X20:2 5VDC.
+- Update: TB1 VFIELD / TB3:21-22 fed from 24VDC-F (regulated -G10) via -F1/-F3; TB3:10 ENCB+ jumper from TB2:17;
+  TB6:13/14 = X/Z end-of-travel; legend lists -G10 and breakouts -X104 (IDC16, K1040) / -X107 (IDC14, K1030);
+  note V6 (E-stop inputs from unregulated X2 bus, <= 28 V).

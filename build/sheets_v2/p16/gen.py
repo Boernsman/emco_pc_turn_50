@@ -111,4 +111,7 @@ for k,txt in enumerate(["HINWEIS: Not-Aus-Kette -S1/-S2/-S3 -> -K1/-K2 bleibt fe
     "LinuxCNC / 7I76EU überwacht die Kette nur (estop input INPUT4..7), schaltet sie nie.",
     "NOTE: E-stop chain is hardwired; LinuxCNC only monitors it (estop input), never switches it."]):
     S.t(440,660+16*k,txt)
+for k,txt in enumerate(["PRÜFEN / VERIFY: INPUT4-7 sehen den ungeregelten X2-Bus; im Leerlauf bei hoher Netzspannung messen, über 28 V die Kette (24VDC1) aus 24VDC-F (-G10) speisen.",
+    "PRÜFEN / VERIFY: inputs see the unregulated X2 bus; measure at idle with high mains, above 28 V feed the chain (24VDC1) from 24VDC-F (-G10)."]):
+    S.t(110,712+16*k,txt)
 S.save(sys.argv[1])

@@ -5,6 +5,8 @@ Derived from build/sheets/p12/gen.py (V1). -A2 axis controller, -A3 SPS and -A5 
 removed; =1DA0.M1 -A10 Mesa 7I76EU is fed per build/MESA_7I76EU_SIGNALMAP.md (section "Power").
 """
 import json
+import pathlib as _pl
+ROOT_DIR = str(next(p for p in _pl.Path(__file__).resolve().parents if (p / "tools").is_dir() and (p / "build").is_dir()))
 
 OPS = []
 F = "$F"
@@ -13,6 +15,8 @@ XREF = "custom://emco_pc_turn_50/xref.elmt"
 PE = "custom://emco_pc_turn_50/pe_rail.elmt"
 TAP = "custom://emco_pc_turn_50/p12_tap.elmt"
 DOT = "custom://emco_pc_turn_50/p12_dot.elmt"
+PSU = "custom://emco_pc_turn_50/v2p12_psu.elmt"
+PS_VM, PS_VP, PS_L, PS_N, PS_PE = ["{0B1D2E3F-4A5B-4C6D-8E7F-901A2B3C4D5%d}" % k for k in range(1, 6)]
 FUSE = "common://10_electric/11_singlepole/200_fuses_protective_gears/10_fuses/fusible.elmt"
 
 # terminal uuids
@@ -77,11 +81,13 @@ for p, v in [("title", "SPANNUNGSVERSORGUNG 24VDC STEUERUNG / POWER SUPPLY 24VDC
 
 Y24, YG = 80, 110
 PY = 280                      # pin row (top edge of the boards)
-BX1, BY1, BX2, BY2 = 330, 290, 910, 660   # -A10 board outline
+BX1, BY1, BX2, BY2 = 330, 290, 840, 640   # -A10 board outline
 
 # TB3 (logic power) and TB1 (field power) pin x positions
 TB3X = {21: 370, 22: 410, 23: 450, 24: 490}
-TB1X = {n: 590 + 40 * (n - 1) for n in range(1, 9)}   # 590 .. 870
+TB1X = {n: 590 + 30 * (n - 1) for n in range(1, 9)}   # 590 .. 800
+YF = 150                      # 24VDC-F line (regulated, from -G10 V+)
+GX, GY = 940, 250             # -G10 centre
 XF2 = 510                     # spare fuse -F2
 
 # ---------------- cross references ----------------
@@ -89,21 +95,21 @@ el("xl24", XREF, 120, Y24, "24VDC/=.C1/1.6", 180)
 el("xlg", XREF, 120, YG, "GND/=.C1/1.6", 180)
 mvlabel("xl24", 98, 7)
 mvlabel("xlg", 84, 7)
-el("xr24", XREF, 940, Y24, "24VDC1/=.R1/1.1")
-el("xrg", XREF, 940, YG, "GND1/=.R1/1.1")
+el("xr24", XREF, 950, Y24, "24VDC1/=.R1/1.1")
+el("xrg", XREF, 950, YG, "GND1/=.R1/1.1")
 
 # ---------------- -X2 terminals on the buses ----------------
 taps = [("t1", 190, Y24, "3"), ("t2", 240, YG, "5"),
-        ("t3", TB3X[21], Y24, "3"), ("t4", TB3X[23], YG, "6"),
+        ("t4", TB3X[23], YG, "6"),
         ("t6", XF2, Y24, "3"),
-        ("t5", TB1X[1], Y24, "3"), ("t7", TB1X[8], YG, "6")]
+        ("t7", TB1X[8], YG, "6"), ("t8", GX - 20, YG, "6")]
 for i, x, y, l in taps:
     el(i, TAP, x, y, l)
     mvlabel(i, 5, -20)
 t("-X2", 160, 58)
 
-chain24 = ["xl24", "t1", "t3", "t6", "t5", "xr24"]
-chaing = ["xlg", "t2", "t4", "t7", "xrg"]
+chain24 = ["xl24", "t1", "t6", "xr24"]
+chaing = ["xlg", "t2", "t4", "t7", "t8", "xrg"]
 for ch in (chain24, chaing):
     for a, b in zip(ch, ch[1:]):
         w(a, XR if a.startswith("x") else TAP_E, b, XR if b.startswith("x") else TAP_W)
@@ -118,9 +124,36 @@ for i, x, lab in [("F3", TB3X[21], "-F3"), ("F2", XF2, "-F2"), ("F1", TB1X[1], "
     t("1", x + 4, 154)
     t("2", x + 4, 192)
 
-w("t3", TAP_S, "F3", FU_T)
 w("t6", TAP_S, "F2", FU_T)
-w("t5", TAP_S, "F1", FU_T)
+
+# ---------------- -G10 regulated 24 VDC supply -> net 24VDC-F ----------------
+el("G10", PSU, GX, GY, "-G10")
+mvlabel("G10", -80, -20)
+t("<3>", GX + 46, GY - 60)
+w("t8", TAP_S, "G10", PS_VM)                       # V- -> GND bus X2:6
+el("dfF1", DOT, TB1X[1], YF)
+el("dfF3", DOT, TB3X[21], YF)
+w("G10", PS_VP, "dfF1", DOT_E)                     # V+ = 24VDC-F
+w("dfF1", DOT_S, "F1", FU_T)
+w("dfF1", DOT_W, "dfF3", DOT_E)
+w("dfF3", DOT_S, "F3", FU_T)
+el("xf", XREF, 300, YF, "24VDC-F/=1DA0.M1/1", 180)
+mvlabel("xf", 50, 22)
+w("dfF3", DOT_W, "xf", XR)
+t("24VDC-F", 700, 132)
+# 230 VAC input via -F10 1AT
+el("F10", FUSE, GX - 20, GY + 80, "-F10")
+op(op="set_info", folio=F, element="$F10", key="comment", value="1AT")
+op(op="set_element_text", folio=F, element="$F10", index=0, property="x", value="-32")
+op(op="set_element_text", folio=F, element="$F10", index=0, property="y", value="-16")
+t("1AT", GX - 52, GY + 82)
+w("G10", PS_L, "F10", FU_T)
+el("xL", XREF, GX - 20, GY + 130, "230VAC/=1DA0.C1/1.5", 90)
+el("xN", XREF, GX, GY + 130, "N/=1DA0.C1/1.5", 90)
+mvlabel("xL", 12, 90)
+mvlabel("xN", 26, 110)
+w("F10", FU_B, "xL", XR)
+w("G10", PS_N, "xN", XR)
 t("Reserve / spare", XF2 - 28, 206)
 t("(V1: -A3 X225:3)", XF2 - 32, 220)
 
@@ -129,7 +162,7 @@ el("x101_1", PIN, 190, PY, "1")
 el("x101_3", PIN, 240, PY, "3")
 w("t1", TAP_S, "x101_1", PIN_A)
 w("t2", TAP_S, "x101_3", PIN_A)
-box(160, 290, 270, 660)
+box(160, 290, 270, 640)
 t("=1DC0.M1", 118, 240)
 t("-A1-X101", 118, 256)
 t("=1DC0.M1", 92, 292)
@@ -186,37 +219,42 @@ w(prev[0], prev[1], "tb1_6", PIN_A)
 t("UNREG LOGIC", 362, 318)
 t("PWR+ IN", 372, 332)
 t("GND", 456, 318)
-t("VFIELD", 640, 318)
-t("VIN", 746, 318)
-t("n.c.", 746, 332)
-t("GND", 820, 318)
+t("VFIELD", 612, 318)
+t("VIN", 702, 318)
+t("n.c.", 702, 332)
+t("GND", 760, 318)
 
 # notes inside the board
 notes = [
-    (340, 450, "TB1 VFIELD: Feldspannung 24VDC nur über Sicherung -F1, kein Schalt-/Relaiskontakt"),
-    (340, 464, "    field power 24 VDC via fuse -F1 only, no switch or relay contact in VFIELD"),
-    (340, 486, "TB1:5 VIN nicht belegt, Jumper W1 links: VIN = VFIELD"),
-    (340, 500, "    VIN not wired, jumper W1 left: VIN = VFIELD"),
-    (340, 522, "TB3:21/22 Logikversorgung über On-Board-Regler (ersetzt -A5 DC/DC, Y4A 014 000)"),
-    (340, 536, "    logic power via on-card regulator (replaces -A5 DC/DC converter)"),
-    (340, 558, "Logik-GND = Feld-GND (ein gemeinsames 24V-Netzteil, Isolation nicht erforderlich)"),
-    (340, 572, "    logic GND = field GND (one common 24 V supply, isolation not required)"),
-    (340, 594, "Host-Anschluss RJ45 / Jumper: siehe Blatt 2 / host port and jumpers: see sheet 2"),
+    (340, 440, "TB1 VFIELD: 24VDC-F (-G10) nur über Sicherung -F1, kein Schalt-/Relaiskontakt"),
+    (340, 454, "    field power 24VDC-F via fuse -F1 only, no switch or relay contact in VFIELD"),
+    (340, 476, "TB1:5 VIN nicht belegt, Jumper W1 links: VIN = VFIELD"),
+    (340, 490, "    VIN not wired, jumper W1 left: VIN = VFIELD"),
+    (340, 512, "TB3:21/22 24VDC-F über -F3, On-Board-Regler (ersetzt -A5 DC/DC, Y4A 014 000)"),
+    (340, 526, "    logic power 24VDC-F via -F3, on-card regulator (replaces -A5)"),
+    (340, 548, "Logik-GND = Feld-GND = X2-GND (gemeinsames Netzteil -G10, keine Isolation nötig)"),
+    (340, 562, "    logic GND = field GND = X2 GND (common supply -G10, isolation not required)"),
+    (340, 584, "Host-Anschluss RJ45 / Jumper: siehe Blatt 2 / host port and jumpers: see sheet 2"),
 ]
 for x, y, s in notes:
     t(s, x, y)
 
 # frame ground blade -> PE rail
-el("fg", PIN, 870, 670, "FG")
+el("fg", PIN, 820, BY2 + 10, "FG")
 mvlabel("fg", -24, -12)
-el("pe", PE, 870, 700, "")
+el("pe", PE, 820, 680, "")
 w("fg", PIN_B, "pe", PE_T)
-t("Frame ground", 772, 630)
-t("(Flachstecker / blade)", 750, 644)
+el("pe2", PE, GX + 20, 460, "")
+w("G10", PS_PE, "pe2", PE_T)
+t("Frame ground", 740, 606)
+t("(Flachstecker / blade)", 720, 620)
 
-t("V2: -A2 Axiscontroller (Y4A 012 000), -A3 SPS (Y4A 011 000), -A5 DC/DC (Y4A 014 000) entfallen / removed",
-  20, 700)
-t("    ersetzt durch / replaced by -A10 Mesa 7I76EU", 20, 714)
+t("V2: -A2 Axiscontroller (Y4A 012 000), -A3 SPS (Y4A 011 000), -A5 DC/DC (Y4A 014 000) entfallen / removed,"
+  " ersetzt durch / replaced by -A10", 20, 662)
+t("-G10: X2-24VDC-Bus ist ungeregelt (Trafo + Gleichrichter + Elko, bis ca. 31 V > 28 V max. 7I76EU), daher", 20, 682)
+t("      speist -G10 (geregelt, z.B. Mean Well HDR-60-24) als 24VDC-F: -A10, -A11, Sensoren, Endschalter.", 20, 696)
+t("      X2 24 VDC bus is unregulated (up to ~31 V > 7I76EU max. 28 V), so regulated -G10 (e.g. HDR-60-24)", 20, 714)
+t("      feeds 24VDC-F: -A10, -A11, sensors, limit switches. -A1 stepper board stays on the X2 bus.", 20, 728)
 
 # ---------------- legend (column 8) ----------------
 legend_de = ["Schrittmotorplatine", "Mesa 7I76EU"]
@@ -225,9 +263,15 @@ for n, s in enumerate(legend_de):
     t("%d" % (n + 1), 1050, 40 + 30 * n)
     t(s, 1070, 40 + 30 * n)
 t("(Ethernet-I/O-Karte)", 1070, 84)
+t("3", 1050, 110)
+t("Netzteil 24VDC geregelt", 1070, 110)
+t("-G10 (24VDC-F)", 1070, 124)
 for n, s in enumerate(legend_en):
     t("%d" % (n + 1), 1050, 340 + 30 * n)
     t(s, 1070, 340 + 30 * n)
 t("(Ethernet I/O card)", 1070, 384)
+t("3", 1050, 410)
+t("24 VDC power supply,", 1070, 410)
+t("regulated -G10 (24VDC-F)", 1070, 424)
 
 print(json.dumps(OPS, indent=1, ensure_ascii=False))

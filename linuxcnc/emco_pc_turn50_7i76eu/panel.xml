@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- EMCO PC Turn 50 status panel (pyVCP). Connected in postgui.hal; used by the real and the sim config. -->
+<pyvcp>
+  <labelframe text="Spindel-Riemen / belt">
+    <font>("Helvetica",10)</font>
+    <radiobutton>
+      <choices>["belt1","belt2","belt3"]</choices>
+      <halpin>"belt"</halpin>
+    </radiobutton>
+    <label><text>"1: 130-1300  2: 200-2000  3: 300-3000 rpm"</text><font>("Helvetica",8)</font></label>
+  </labelframe>
+
+  <labelframe text="Sicherheit / safety">
+    <font>("Helvetica",10)</font>
+    <hbox><led><halpin>"estop-ok"</halpin><size>12</size><on_color>"green"</on_color><off_color>"red"</off_color></led><label><text>" Not-Aus-Kette / E-stop chain"</text></label></hbox>
+    <hbox><led><halpin>"estop-s1"</halpin><size>12</size><on_color>"green"</on_color><off_color>"red"</off_color></led><label><text>" Not-Aus -S1 (11/12)"</text></label></hbox>
+    <hbox><led><halpin>"gearcover"</halpin><size>12</size><on_color>"green"</on_color><off_color>"red"</off_color></led><label><text>" Räderdeckel / gear cover"</text></label></hbox>
+    <hbox><led><halpin>"door"</halpin><size>12</size><on_color>"green"</on_color><off_color>"red"</off_color></led><label><text>" Tür / door"</text></label></hbox>
+    <hbox><led><halpin>"x-limit-ok"</halpin><size>12</size><on_color>"green"</on_color><off_color>"red"</off_color></led><label><text>" Endschalter X / limits X"</text></label></hbox>
+    <hbox><led><halpin>"z-limit-ok"</halpin><size>12</size><on_color>"green"</on_color><off_color>"red"</off_color></led><label><text>" Endschalter Z / limits Z"</text></label></hbox>
+  </labelframe>
+
+  <labelframe text="Referenz / reference">
+    <font>("Helvetica",10)</font>
+    <hbox><led><halpin>"x-home"</halpin><size>12</size></led><label><text>" Ref.-Schalter X"</text></label><led><halpin>"x-bero"</halpin><size>12</size></led><label><text>" Bero X"</text></label></hbox>
+    <hbox><led><halpin>"z-home"</halpin><size>12</size></led><label><text>" Ref.-Schalter Z"</text></label><led><halpin>"z-bero"</halpin><size>12</size></led><label><text>" Bero Z"</text></label></hbox>
+  </labelframe>
+
+  <labelframe text="Werkzeugwender / turret">
+    <font>("Helvetica",10)</font>
+    <hbox><label><text>"Station "</text></label><s32><halpin>"turret-station"</halpin><format>"1d"</format></s32></hbox>
+    <hbox><led><halpin>"turret-referenced"</halpin><size>12</size></led><label><text>" referenziert"</text></label><led><halpin>"turret-fault"</halpin><size>12</size><on_color>"red"</on_color><off_color>"grey"</off_color></led><label><text>" Fehler / fault"</text></label></hbox>
+    <hbox><led><halpin>"turret-strobe"</halpin><size>12</size></led><label><text>" STROBE"</text></label><led><halpin>"turret-sync"</halpin><size>12</size></led><label><text>" SYNC"</text></label></hbox>
+  </labelframe>
+
+  <labelframe text="Hauptantrieb / spindle">
+    <font>("Helvetica",10)</font>
+    <hbox><label><text>"U/min "</text></label><number><halpin>"spindle-rpm"</halpin><format>"5.0f"</format></number></hbox>
+    <hbox><led><halpin>"spindle-at-speed"</halpin><size>12</size></led><label><text>" at speed"</text></label></hbox>
+    <hbox><led><halpin>"drive-ni"</halpin><size>12</size></led><label><text>" NI"</text></label><led><halpin>"drive-ia-md"</halpin><size>12</size></led><label><text>" IA MD"</text></label></hbox>
+  </labelframe>
+</pyvcp>

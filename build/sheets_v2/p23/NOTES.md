@@ -21,7 +21,7 @@ V2 changes (per build/MESA_7I76EU_SIGNALMAP.md):
 - Level converter =1DA0.M1 -A11 (revision after coordinator note: 7I76EU field inputs switch at 60 % of
   VFIELD = 14.4 V, manual p.19, so 5 V STROBE/SYNC cannot drive INPUT8/9 directly). Drawn as a dash-dot
   box with pins: K1 IN+/IN−, K2 IN+/IN− on top, +24V/GND supply pins with off-sheet refs
-  "+24VDC/=1DA0.M1/1" and "GND/=1DA0.M1/1" (xref stub + rotated free text), OUT1/OUT2 at the bottom.
+  "+24VDC-F/=1DA0.M1/1" (regulated -G10 net) and "GND/=1DA0.M1/1" (xref stub + rotated free text), OUT1/OUT2 at the bottom.
   IN− of K1/K2 joined to the 5 V GND net (X3:1 / TB2:7) via a junction. Text in the box: "K3, K4: =1DB1.M1/1"
   (channels used on the main drive sheet).
 - Notes on the sheet: turret sequencing now in LinuxCNC (HAL / ClassicLadder); reason for -A11 (14.4 V

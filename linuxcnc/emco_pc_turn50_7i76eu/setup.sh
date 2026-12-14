@@ -125,11 +125,12 @@ if [ "$SKIP_INSTALL" = 0 ]; then
     fi
     run mkdir -p "$DST_DIR"
     if [ "$(cd "$DST_DIR" 2>/dev/null && pwd)" != "$SRC_DIR" ]; then
-        for f in "$SRC_DIR"/*.ini "$SRC_DIR"/*.hal "$SRC_DIR"/*.comp "$SRC_DIR"/tool.tbl "$SRC_DIR"/README.md; do
+        for f in "$SRC_DIR"/*.ini "$SRC_DIR"/*.hal "$SRC_DIR"/*.comp "$SRC_DIR"/panel.xml "$SRC_DIR"/tool.tbl "$SRC_DIR"/README.md; do
             run cp "$f" "$DST_DIR/"
         done
     fi
     run sudo halcompile --install "$SRC_DIR/emco_turret.comp"
+    run sudo halcompile --install "$SRC_DIR/emco_turret_sim.comp"
     run mkdir -p "$HOME/linuxcnc/nc_files"
 else
     say "5/5 config install: skipped"
@@ -140,6 +141,7 @@ cat <<EOF
 Next:
   1. latency test (10 min, while using the PC):  latency-histogram --nobase --sbinterval 25000
      worst case should stay far below the 1 ms servo period; if not, disable C-states/power saving in the BIOS
-  2. bench start, machine NOT connected:          linuxcnc $DST_DIR/$CFG_NAME.ini
-  3. follow the VERIFY list in $DST_DIR/README.md before connecting anything
+  2. try the simulation (no card needed):         linuxcnc $DST_DIR/sim.ini
+  3. bench start, machine NOT connected:          linuxcnc $DST_DIR/$CFG_NAME.ini
+  4. follow the VERIFY list in $DST_DIR/README.md before connecting anything
 EOF

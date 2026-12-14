@@ -395,9 +395,25 @@
 "label": "TB2:17"
 },
 {
+"op": "add_element",
+"id": "jd",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p18_dot.elmt",
+"x": 340,
+"y": 600
+},
+{
 "op": "add_conductor",
 "folio": "$F",
 "from": "$x1_3",
+"from_terminal": 1,
+"to": "$jd",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$jd",
 "from_terminal": 1,
 "to": "$a10_3",
 "to_terminal": 0
@@ -947,7 +963,7 @@
 {
 "op": "add_text",
 "folio": "$F",
-"text": "+24V/0V: =1DA0.M1/1",
+"text": "24VDC-F/=1DA0.M1/1",
 "x": 474,
 "y": 535
 },
@@ -1320,15 +1336,15 @@
 {
 "op": "add_text",
 "folio": "$F",
-"text": "K1030",
-"x": 795,
+"text": "K1030 / =1DA0.M1 -X107",
+"x": 700,
 "y": 470
 },
 {
 "op": "add_shape",
 "folio": "$F",
 "shape": "line",
-"x1": 795,
+"x1": 700,
 "y1": 486,
 "x2": 840,
 "y2": 486
@@ -1653,6 +1669,68 @@
 "value": "-12"
 },
 {
+"op": "add_element",
+"id": "tb3_10",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 860,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$tb3_10",
+"label": "TB3:10"
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$tb3_10",
+"index": 0,
+"property": "rotation",
+"value": "270"
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$tb3_10",
+"index": 0,
+"property": "x",
+"value": "3"
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$tb3_10",
+"index": 0,
+"property": "y",
+"value": "-12"
+},
+{
+"op": "add_element",
+"id": "jc",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p23_corner.elmt",
+"x": 860,
+"y": 600
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$jd",
+"from_terminal": 2,
+"to": "$jc",
+"to_terminal": 3
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$jc",
+"from_terminal": 1,
+"to": "$tb3_10",
+"to_terminal": 0
+},
+{
 "op": "add_text",
 "folio": "$F",
 "text": "+1DU1",
@@ -1895,8 +1973,8 @@
 {
 "op": "add_text",
 "folio": "$F",
-"text": "GND",
-"x": 880,
+"text": "ENCB+",
+"x": 844,
 "y": 654
 },
 {
@@ -1904,49 +1982,56 @@
 "folio": "$F",
 "text": "GND",
 "x": 880,
-"y": 667
+"y": 626
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "GND",
+"x": 880,
+"y": 639
 },
 {
 "op": "add_text",
 "folio": "$F",
 "text": "+5VP",
 "x": 917,
-"y": 626
+"y": 654
 },
 {
 "op": "add_text",
 "folio": "$F",
 "text": "5VDC",
 "x": 917,
-"y": 639
+"y": 667
 },
 {
 "op": "add_text",
 "folio": "$F",
 "text": "ENCA+",
 "x": 944,
-"y": 654
+"y": 626
 },
 {
 "op": "add_text",
 "folio": "$F",
 "text": "STROBE",
 "x": 940,
-"y": 667
+"y": 639
 },
 {
 "op": "add_text",
 "folio": "$F",
 "text": "IDX+",
 "x": 977,
-"y": 626
+"y": 654
 },
 {
 "op": "add_text",
 "folio": "$F",
 "text": "SYNC",
 "x": 977,
-"y": 639
+"y": 667
 },
 {
 "op": "add_text",
@@ -1981,28 +2066,28 @@
 "folio": "$F",
 "text": "Mesa 7I76EU",
 "x": 120,
-"y": 690
+"y": 681
 },
 {
 "op": "add_text",
 "folio": "$F",
 "text": "TB4 Spindel-Analog nicht benutzt / spindle analog not used (FRC is clock controlled);  stepgen 2 = Spindel (velocity mode)",
 "x": 200,
-"y": 690
+"y": 681
 },
 {
 "op": "add_text",
 "folio": "$F",
-"text": "TB3:8/10/11/14 n.c. (Encoder single-ended, W11/W12/W16 links/left);  K3040 Schirm an GND (7I76EU-Seite) / shield to GND at 7I76EU",
+"text": "TB3:8/11/14 n.c. (Encoder single-ended, W11/W12/W16 links/left);  K3040 Schirm an GND (7I76EU-Seite) / shield to GND at 7I76EU",
 "x": 200,
-"y": 706
+"y": 709
 },
 {
 "op": "add_text",
 "folio": "$F",
 "text": "OUTPUT4..7 sinking mode + 2k2 Pull-up -R13..-R16;  E/AMD-NEG und SR M-NEG in HAL invertiert / driven inverted in HAL",
 "x": 200,
-"y": 722
+"y": 723
 },
 {
 "op": "add_text",
@@ -2010,6 +2095,13 @@
 "text": "<2>",
 "x": 1005,
 "y": 722
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "Brücke/jumper TB2:17 DIR2+ -> TB3:10 ENCB+: Zählrichtung / count direction (counter mode)",
+"x": 200,
+"y": 695
 },
 {
 "op": "add_text",
@@ -2105,16 +2197,30 @@
 {
 "op": "add_text",
 "folio": "$F",
-"text": "Ausgänge nur sinking + 2k2 Pull-up auf +5VP (0/5 V), nie sourcing/push-pull (24 V!).",
+"text": "K1030: X1 -> IDC14-Breakout =1DA0.M1 -X107 (Hutschiene, 1:1), 7I76EU-Adern auf -X107; Steckertyp PRÜFEN / VERIFY.",
 "x": 250,
 "y": 184
 },
 {
 "op": "add_text",
 "folio": "$F",
-"text": "outputs sinking + 2k2 pull-up to +5VP only - never sourcing/push-pull (24 V!).",
+"text": "K1030: X1 -> DIN-rail IDC14 breakout -X107 (1:1), 7I76EU wires land on -X107; connector type VERIFY.",
 "x": 250,
 "y": 200
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "Ausgänge nur sinking + 2k2 Pull-up auf +5VP (0/5 V), nie sourcing/push-pull (24 V!).",
+"x": 250,
+"y": 216
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "outputs sinking + 2k2 pull-up to +5VP only - never sourcing/push-pull (24 V!).",
+"x": 250,
+"y": 232
 },
 {
 "op": "add_text",

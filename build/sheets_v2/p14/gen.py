@@ -65,12 +65,14 @@ IN_FN = {0: ("Referenzschalter X / X reference -S1", XA),
          8: ("WZW Strobe -A11 K1 / turret strobe (V5)", WZW),
          9: ("WZW Sync -A11 K2 / turret sync (V5)", WZW),
          10: ("Hauptantr. NI -A11 K3 / drive NI (V2)", MD),
-         11: ("Hauptantr. IA MD -A11 K4 / IA MD (V2)", MD)}
+         11: ("Hauptantr. IA MD -A11 K4 / IA MD (V2)", MD),
+         12: ("Endschalter X -S10/-S11 Öffner / X limit", XA),
+         13: ("Endschalter Z -S12/-S13 Öffner / Z limit", ZA)}
 inrows = []
 for n in range(32):
     term = "TB6:%d" % (n + 1) if n < 16 else "TB5:%d" % (n - 15)
     fn, ref = IN_FN.get(n, (SP, ""))
-    inrows.append((term, "INPUT%d" % n, fn, ref, "input-%02d" % n))
+    inrows.append((term, "INPUT%d" % n, fn, ref, "input-%02d%s" % (n, "-not" if n in (12, 13) else "")))
 IX = 612
 in_bot = table(IX, 40, "EINGÄNGE / INPUTS   =1DA0.M1 -A10 (7I76EU)   24 V, sinkend / sinking",
                [52, 60, 268, 76, 120],
@@ -103,12 +105,13 @@ MROWS = [("TB2:3 / 2", "STEP0+ / -", "CK X  X201:4/5 / X step", XA, "stepgen.00"
          ("TB2:9 / 8", "STEP1+ / -", "CK Z  X201:9/10 / Z step", ZA, "stepgen.01"),
          ("TB2:11 / 10", "DIR1+ / -", "DIR Z  X201:7/8 / Z dir", ZA, "stepgen.01"),
          ("TB2:15 / 14", "STEP2+ / -", "CLK MD  X1:7/8 Spindel / spindle", MD, "stepgen.02 (vel.)"),
-         ("TB2:17 / 16", "DIR2+ / -", "DIR MD  X1:3/4 / spindle dir", MD, "stepgen.02"),
+         ("TB2:17 / 16", "DIR2+ / -", "DIR MD X1:3/4 + TB3:10 / dir", MD, "stepgen.02"),
          ("TB2:20-23", "STEP3 / DIR3", SP, "", "(stepgen.03)"),
          ("TB3:2-5", "STEP4 / DIR4", SP, "", "(stepgen.04)"),
          ("TB3:7", "ENCA+", "Strobe X20:4 / spindle enc. A", MD, "encoder.00 (A)"),
          ("TB3:13", "IDX+", "Sync X20:5 / spindle index", MD, "encoder.00 (Z)"),
-         ("TB3:8,10,11,14", "ENCA-/B/IDX-", "n.c. (single-ended, TTL)", "", ""),
+         ("TB3:10", "ENCB+", "Brücke TB2:17 / count dir (B)", MD, "encoder.00 (B)"),
+         ("TB3:8,11,14", "ENCA-/B-/IDX-", "n.c. (single-ended, TTL)", "", ""),
          ("TB3:16-19", "RS-422", "frei, Reserve sserial (7I84)", "", ""),
          ("TB4:1-8", "SPINDLE ana.", "unbenutzt (FRC: Takt/Richtung)", "", "7i76.0.0.spinout")]
 m_bot = table(OX, out_bot + 8, "STEP/DIR, ENCODER, SPINDEL / SPINDLE   (TB2, TB3, TB4)",
@@ -120,7 +123,9 @@ m_bot = table(OX, out_bot + 8, "STEP/DIR, ENCODER, SPINDEL / SPINDLE   (TB2, TB3
 LN = ["* HAL (LinuxCNC 2.9.1+, hm2_eth; geprüft an 7I76EU-Pinliste / checked against 7I76EU pin dump):",
       "   E/A-Präfix  hm2_7i76e.0.7i76.0.0.   (input-NN, input-NN-not, output-NN)",
       "   Step/Enc-Präfix  hm2_7i76e.0.   (stepgen.NN.*, encoder.00.*)",
-      "   loadrt hm2_eth board_ip=192.168.1.121 config=\"num_encoders=1 num_stepgens=5 sserial_port_0=0XXXXX\"",
+      "   loadrt hm2_eth board_ip=192.168.1.121 \\",
+      "      config=\"num_encoders=1 num_stepgens=5 sserial_port_0=0XXXXX\"",
+      "   input-12-not -> joint.0.pos/neg-lim-sw-in,  input-13-not -> joint.1.pos/neg-lim-sw-in",
       "   Ausgangsmodus: setp hm2_7i76e.0.7i76.0.0.output_source 0xFF01",
       "                          setp hm2_7i76e.0.7i76.0.0.output_sink   0x00FE   (Konfig: linuxcnc/)"]
 for i, s in enumerate(LN):
@@ -133,6 +138,7 @@ RN = ["PRÜFEN / VERIFY:",
       "V4  Sync-Beros NPN angenommen: Pull-up -R20/-R21 2k2 1/2W an +24V",
       "V5  -A11 Optokoppler 5V->24V (Schwelle 60% VFIELD = 14,4V):",
       "      Strobe-Frequenz prüfen (>= 1 kHz)",
+      "V6  INPUT4-7 vom ungeregelten X2-Bus: Spannung <= 28 V messen",
       "5V-Ausgänge nur sinkend + 2k2 an +5VP, nie source/push-pull (24 V!)"]
 for i, s in enumerate(RN):
     text(s, IX + 2, in_bot + 14 + i * LH)

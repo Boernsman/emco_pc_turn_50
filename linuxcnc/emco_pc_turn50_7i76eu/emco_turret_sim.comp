@@ -1,0 +1,45 @@
+component emco_turret_sim "Simulated EMCO PC Turn 50 turret decoder, for testing emco_turret without the machine";
+
+description """
+While fwd is true the simulated turret advances one station every step_time seconds and emits a
+STROBE pulse of pulse_time seconds; SYNC is high while the turret stands at station 1. This is the
+decoder behaviour emco_turret.comp assumes (one STROBE per station, SYNC at station 1) – it tests the
+sequencing logic, not the real decoder.
+""";
+
+pin in  bit fwd      "turret motor forward (from emco-turret.N.fwd)";
+pin out bit strobe   "simulated STROBE";
+pin out bit sync     "simulated SYNC (station 1)";
+pin out s32 position "simulated turret station";
+
+param rw s32   stations   = 6;
+param rw float step_time  = 0.4  "seconds per station while rotating";
+param rw float pulse_time = 0.02 "STROBE pulse length, seconds";
+param rw s32   start_station = 3 "station at start-up (the real turret position is unknown)";
+
+variable int pos = 0;
+variable double t = 0;
+variable double tp = 0;
+
+function _;
+license "GPL";
+author "EMCO PC Turn 50 retrofit";
+;;
+
+FUNCTION(_) {
+    if (pos < 1 || pos > stations) pos = start_station;
+    if (fwd) {
+        t += fperiod;
+        if (t >= step_time) {
+            t = 0;
+            pos = pos % stations + 1;
+            tp = pulse_time;
+        }
+    } else {
+        t = 0;
+    }
+    sync = (pos == 1);
+    strobe = (tp > 0);
+    if (tp > 0) tp -= fperiod;
+    position = pos;
+}

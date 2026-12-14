@@ -1,6 +1,6 @@
 # p18 V2 – HAUPTANTRIEB STEUERUNG / MAIN DRIVE CONTROLLE (V2 Mesa 7I76EU), =1DB1.M1 +1DL1, indexrev B
 
-Generator: `gen.py` (from build/sheets/p18/gen.py); `run.sh` → ops.json (308 ops, all succeed), test.qet, png/.
+Generator: `gen.py` (from build/sheets/p18/gen.py); `run.sh` → ops.json (322 ops, all succeed; see follow-up below), test.qet, png/.
 qet_layout_check score 86, no fixes; 6 wire_through_symbol/2 overlaps are the 40 px pin.elmt bounding boxes of the closely spaced -A11 pins (visually clean) plus the shield ellipse; remaining: 3 wire_through_symbol = cable-shield ellipse across K3040
 cores (on purpose, as V1), 7 label_on_wire = small TBx:nn pin labels next to the 40 px spaced wires.
 No new custom elements: pin.elmt, p18_* (encoder, shield, dot, xref_left, pin_corner), p23_corner;
@@ -34,3 +34,12 @@ Assumptions / open points:
 - VERIFY 2 now: direction of NI / IA MD and the opto switching frequency.
 - -A11 output supply pins (+24V, 0V) are not wired on this sheet; their source is given as text =1DA0.M1/1.
 - -A10 cross refs on the board: =1DA0.M1/1 (power) and =1DA0.R1/1.4 (E-stop sheet, kept from V1 -A2).
+
+Follow-up (map rev: power / encoder / ribbon breakouts) — ops.json now 322 ops, all succeed:
+- Jumper TB2:17 DIR2+ -> new pin TB3:10 ENCB+ (dot on the DIR MD wire, wire at y=600 crossing the other
+  signal wires to TB3:10 at x=860); text "Brücke/jumper ... Zählrichtung / count direction (counter mode)"; TB3:10
+  removed from the n.c. list (now TB3:8/11/14).
+- -X107 IDC14 breakout: no room for a strip between X1 and -A11/pull-ups, so drawn as designation on the K1030
+  marker ("K1030 / =1DA0.M1 -X107") plus DE/EN note in the top block (1:1, 7I76EU wires land on -X107,
+  connector type PRÜFEN / VERIFY).
+- -A11 supply text now "24VDC-F/=1DA0.M1/1" (regulated -G10). Encoder supply unchanged (TB3:12 +5VP).

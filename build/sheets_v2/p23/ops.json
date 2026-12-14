@@ -1618,7 +1618,7 @@
 {
 "op": "add_text",
 "folio": "$F",
-"text": "+24VDC/=1DA0.M1/1",
+"text": "+24VDC-F/=1DA0.M1/1",
 "x": 974,
 "y": 488,
 "id": "rvp"

@@ -81,6 +81,8 @@ for x,n,sig,tb,mn in cols:
             el("pd"+n,DOT,x,530); wire("x1_"+n,1,"pd"+n,0); wire("pd"+n,1,"a10_"+n,0)
         elif n=="12":
             el("gd",DOT,x,480); wire("x1_12",1,"gd",0); wire("gd",1,"a10_12",0)
+        elif n=="3":
+            el("jd",DOT,x,600); wire("x1_3",1,"jd",0); wire("jd",1,"a10_3",0)
         elif n not in ("9","11"):
             wire("x1_"+n,1,"a10_"+n,0)
     if tb: names.append((x,mn,sig))
@@ -96,7 +98,7 @@ wire("x1_9",1,"k3i",0); wire("x1_11",1,"k4i",0)
 wire("kim",0,"cim",1); wire("cim",2,"gd",3)
 wire("k3o",1,"a10_9",0); wire("k4o",1,"a10_11",0)
 text("=1DA0.M1 -A11",474,509); text("Opto 5V/24V PNP",474,522)
-text("+24V/0V: =1DA0.M1/1",474,535); text("K1,K2: =1DD1.H1/1",474,548)
+text("24VDC-F/=1DA0.M1/1",474,535); text("K1,K2: =1DD1.H1/1",474,548)
 # pull-up resistors -R13..-R16 2k2 to +5VP (outputs in sinking mode)
 def pullup(sx,rx,rid,lab,vx,vid,first):
     # signal dot (sx,530) -> corner (rx,530) -> R -> corner (rx,595) -> +5VP dot/pin at vx
@@ -114,7 +116,7 @@ for vx,vp,a,b in ((220,"TB2:18",("1",180,"R13","-R13"),("2",260,"R14","-R14")),
     names.append((vx,"+5VP",""))
 text("=.U1",118,470); text("-A1-X1",90,488)
 # cable K1030
-line(130,500,840,486); text("K1030",795,470); line(795,486,840,486)
+line(130,500,840,486); text("K1030 / =1DA0.M1 -X107",700,470); line(700,486,840,486)
 
 # ---- encoder +1DU1-B1  ->  -A10 TB3 (single-ended, counter + index)
 EX=850
@@ -132,6 +134,13 @@ for i,(x,n,tb,mn,sig,c) in enumerate(enc):
     op(op="set_element_text",folio=F,element="$tb3_"+n,index=0,property="x",value="3")
     op(op="set_element_text",folio=F,element="$tb3_"+n,index=0,property="y",value="-12")
     names.append((x,mn,sig))
+# jumper TB2:17 DIR2+ -> TB3:10 ENCB+ (counter mode: B = count direction)
+pin("tb3_10",860,YA10,"TB3:10")
+op(op="set_element_text",folio=F,element="$tb3_10",index=0,property="rotation",value="270")
+op(op="set_element_text",folio=F,element="$tb3_10",index=0,property="x",value="3")
+op(op="set_element_text",folio=F,element="$tb3_10",index=0,property="y",value="-12")
+el("jc",CORNER,860,600); wire("jd",2,"jc",3); wire("jc",1,"tb3_10",0)
+names.append((860,"ENCB+",""))
 text("+1DU1",EX-38,404); text("-B1-X20",EX-50,420)
 el("shd",C+"p18_shield.elmt",EX+70,560); wire("dot",2,"shd",0)
 line(EX+20,494,EX+190,472); text("K3040",EX+150,456); line(EX+150,472,EX+190,472)
@@ -144,11 +153,12 @@ for i,(x,mn,sig) in enumerate(names):
     if mn: text(mn,round(x-len(mn)*3.3),y)
     if sig: text(sig,round(x-len(sig)*3.3),y+13)
 text("=1DA0.M1",48,640); text("-A10",80,656); text("=1DA0.M1/1",36,672); text("=1DA0.R1/1.4",26,688)
-text("Mesa 7I76EU",120,690)
-text("TB4 Spindel-Analog nicht benutzt / spindle analog not used (FRC is clock controlled);  stepgen 2 = Spindel (velocity mode)",200,690)
-text("TB3:8/10/11/14 n.c. (Encoder single-ended, W11/W12/W16 links/left);  K3040 Schirm an GND (7I76EU-Seite) / shield to GND at 7I76EU",200,706)
-text("OUTPUT4..7 sinking mode + 2k2 Pull-up -R13..-R16;  E/AMD-NEG und SR M-NEG in HAL invertiert / driven inverted in HAL",200,722)
+text("Mesa 7I76EU",120,681)
+text("TB4 Spindel-Analog nicht benutzt / spindle analog not used (FRC is clock controlled);  stepgen 2 = Spindel (velocity mode)",200,681)
+text("TB3:8/11/14 n.c. (Encoder single-ended, W11/W12/W16 links/left);  K3040 Schirm an GND (7I76EU-Seite) / shield to GND at 7I76EU",200,709)
+text("OUTPUT4..7 sinking mode + 2k2 Pull-up -R13..-R16;  E/AMD-NEG und SR M-NEG in HAL invertiert / driven inverted in HAL",200,723)
 text("<2>",1005,722)
+text("Brücke/jumper TB2:17 DIR2+ -> TB3:10 ENCB+: Zählrichtung / count direction (counter mode)",200,695)
 for x,t in ((130,"PRÜFEN/VERIFY 1"),(330,"PRÜFEN/VERIFY 3"),(482,"PRÜFEN/VERIFY 2"),(636,"PRÜFEN/VERIFY 1")):
     text(t,x,422)
 
@@ -162,6 +172,8 @@ notes=["PRÜFEN / VERIFY:",
  "    via level converter -A11; verify direction and opto switching frequency.",
  "3  Polarität aller Differenzpaare (STEP2+/-, DIR2+/-) mit Oszilloskop prüfen.",
  "    check polarity of every differential pair with a scope.",
+ "K1030: X1 -> IDC14-Breakout =1DA0.M1 -X107 (Hutschiene, 1:1), 7I76EU-Adern auf -X107; Steckertyp PRÜFEN / VERIFY.",
+ "K1030: X1 -> DIN-rail IDC14 breakout -X107 (1:1), 7I76EU wires land on -X107; connector type VERIFY.",
  "Ausgänge nur sinking + 2k2 Pull-up auf +5VP (0/5 V), nie sourcing/push-pull (24 V!).",
  "outputs sinking + 2k2 pull-up to +5VP only - never sourcing/push-pull (24 V!)."]
 for i,t in enumerate(notes): text(t,250,40+16*i)
