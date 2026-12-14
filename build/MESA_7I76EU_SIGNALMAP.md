@@ -24,6 +24,8 @@ New designations: `=1DA0.M1 -A10` = Mesa 7I76EU; `+1DP1 -PC1` = LinuxCNC PC; `-W
 `-G10` = regulated 24 VDC DIN-rail power supply (e.g. Mean Well HDR-60-24), `-F10` its 230 VAC input fuse;
 `-X104` = IDC16 ribbon breakout (DIN rail) for cable K1040 to the stepper board X201;
 `-X107` = IDC14 ribbon breakout (DIN rail) for cable K1030 to the main drive X1 (connector type: VERIFY);
+`=1DA0.E1 -K10/-F11/-M3` = coolant pump relay, protection and pump (see Coolant pump);
+`=1DA0.E1 -E1` = 24 V LED strip, interior lighting (see Interior lighting);
 `+1DU1 -S10/-S11` = new X end-of-travel switches, `+1DU1 -S12/-S13` = new Z end-of-travel switches (NC).
 
 ## Power (sheet p12 V2)
@@ -141,7 +143,10 @@ Sensor supply (24VDC / GND for references and Beros, formerly from -A2 X113/X114
 | TB6:22 | OUTPUT5 | sinking + `-R14` 2k2 to +5VP | E/AMD-NEG → X1:2 (driven inverted in HAL) | -A2-X107:2 | p18 |
 | TB6:23 | OUTPUT6 | sinking + `-R15` 2k2 to +5VP | SR M → X1:13 **verify** | -A2-X107:13 | p18 |
 | TB6:24 | OUTPUT7 | sinking + `-R16` 2k2 to +5VP | SR M-NEG → X1:14 (inverted in HAL) **verify** | -A2-X107:14 | p18 |
-| TB5:17–24 | OUTPUT8–15 | | spare | | |
+| TB5:17 | OUTPUT8 | sourcing 24 V | coolant pump relay `=1DA0.E1 -K10` coil A1 (A2 → GND); M8 on / M9 off | new | p15 |
+| TB5:18 | OUTPUT9 | | spare, reserved for mist (M7) | | |
+| TB5:19 | OUTPUT10 | sourcing 24 V | interior LED strip `=1DA0.E1 -E1` (24 V, ≤ 400 mA) via `=1DA0.M1-X2:12`, return X2:13 → GND; panel switch "Licht / light" | new | p15 |
+| TB5:20–24 | OUTPUT11–15 | | spare | | |
 
 ### 5 V logic outputs
 EMCO's SR/E-Achse/E-AMD lines are 5 V logic. A 7I76EU output in **sinking** mode with a 2.2 kΩ pull-up
@@ -154,3 +159,27 @@ single 24 V supply). Never use sourcing/push-pull on these (it would put 24 V on
    Meter against a running original controller before connecting.
 2. NI and IA MD from the main drive: treated as drive → control status signals (inputs).
 3. Polarity of every differential pair (+/−) to be checked with a scope.
+
+## Coolant pump (sheet p15 V2, "Verbraucher 230V")
+
+| Item | Connection |
+|---|---|
+| `=1DA0.E1 -K10` | interface relay, 24 VDC coil, NO contact ≥ 6 A / 250 VAC (e.g. Finder 38.51 type). Coil A1 ← 7I76EU OUTPUT8 (TB5:17, sourcing), A2 → GND |
+| `=1DA0.E1 -F11` | motor protection switch (range to suit the pump's rated current) or fuse, in L |
+| `=1DA0.E1 -M3` | coolant pump 230 VAC 1~ (user supplied) |
+| L | 230 VAC bus of sheet p15 (after key switch -S2, `230VAC/=.C1/1.5`) → -F11 → -K10 13/14 → `=1DA0.C1-X1:7` → -M3 |
+| N | N bus → `=1DA0.C1-X1:8` → -M3 |
+| PE | `=1+1DL1-PE` new terminal 6 → -M3 PE |
+
+E-stop: LinuxCNC switches coolant off on E-stop and the 7I76EU watchdog drops OUTPUT8 if the host stops; the
+pump is not in the hardwired chain.
+
+## Interior lighting (sheet p15 V2)
+
+| Item | Connection |
+|---|---|
+| `=1DA0.E1 -E1` | 24 V LED strip, max. 400 mA (≈ 9.6 W, e.g. ≈ 1 m of a 9.6 W/m strip); with more current, switch it through a relay like -K10 |
+| + | 7I76EU OUTPUT10 (TB5:19, sourcing, powered from VFIELD = 24VDC-F / -G10) → `=1DA0.M1-X2:12` (free terminal) → -E1 + |
+| − | -E1 − → `=1DA0.M1-X2:13` (free terminal) → GND bus |
+
+Switched by LinuxCNC (status panel button); off when LinuxCNC is not running (watchdog).

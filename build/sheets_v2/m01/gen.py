@@ -41,6 +41,7 @@ def row(x, y, pin, mesa, mach="", ref=""):
 SPARE = "frei / spare"
 PWR, LINK, IO, ESTOP = "=1DA0.M1/1", "=1DA0.M1/2", "=1DA0.M1/3", "=1DA0.R1/1"
 MD, XA, ZA, WZW = "=1DB1.M1/1", "=1DC1.M1/1", "=1DC2.M1/1", "=1DD1.H1/1"
+CONS = "=1DA0.E1/1"
 
 def block(x, y, title, rows):
     """Title line, header row and the pin rows; returns the y below the block."""
@@ -78,9 +79,9 @@ TB3 = [("1", "GND", SPARE), ("2", "STEP4-", SPARE), ("3", "STEP4+", SPARE), ("4"
        ("22", "UNREG PWR+ IN", "24VDC-F (-G10) über -F3 2,5AT", PWR),
        ("23", "GND", "GND (Logik / logic)", PWR), ("24", "GND", "GND (Logik / logic)", PWR)]
 TB6 = [("1", "INPUT0 / ANA0", "Referenzschalter X  +1DU1 -S1", XA),
-       ("2", "INPUT1 / ANA1", "Sync-Bero X -B1, Pull-up -R20 (V4)", XA),
+       ("2", "INPUT1 / ANA1", "Sync-Bero X -B1 (NPN), Pull-up -R20", XA),
        ("3", "INPUT2 / ANA2", "Referenzschalter Z", ZA),
-       ("4", "INPUT3 / ANA3", "Sync-Bero Z, Pull-up -R21  (V4)", ZA),
+       ("4", "INPUT3 / ANA3", "Sync-Bero Z (NPN), Pull-up -R21", ZA),
        ("5", "INPUT4", "Not-Aus-Kette OK (-K1/-K2)", ESTOP),
        ("6", "INPUT5", "Türschalter -S3 13/14", ESTOP),
        ("7", "INPUT6", "Abdeckung, Kette nach -S2 (X2:7)", ESTOP),
@@ -101,7 +102,10 @@ TB6 = [("1", "INPUT0 / ANA0", "Referenzschalter X  +1DU1 -S1", XA),
        ("24", "OUTPUT7", "X1:14 SR M-NEG (sink,-R16,inv.) (V1)", MD)]
 TB5 = ([(str(n + 1), "INPUT%d / MPG%d%s" % (16 + n, n // 2, "AB"[n % 2]), SPARE) for n in range(4)]
        + [(str(n + 1), "INPUT%d" % (16 + n), SPARE) for n in range(4, 16)]
-       + [(str(n + 17), "OUTPUT%d" % (8 + n), SPARE) for n in range(8)])
+       + [("17", "OUTPUT8", "Kühlmittelpumpe Relais -K10 A1 (source 24V)", CONS),
+          ("18", "OUTPUT9", "frei, reserviert Nebel / mist (M7)"),
+          ("19", "OUTPUT10", "LED-Beleuchtung -E1 über X2:12 (source, max. 0,4A)", CONS)]
+       + [(str(n + 17), "OUTPUT%d" % (8 + n), SPARE) for n in range(3, 8)])
 TB1 = [(str(n), "VFIELD", "24VDC-F (-G10) über -F1 2,5AT", PWR) for n in (1, 2, 3, 4)]
 TB1 += [("5", "VIN", "nicht belegt (W1 links: VIN = VFIELD)")]
 TB1 += [(str(n), "GND", "GND (Feld / field)", PWR) for n in (6, 7, 8)]
@@ -152,7 +156,7 @@ NOTES = ["PRÜFEN / VERIFY:",
          "      Ausgänge angenommen, Pegel vorher messen",
          "V2  INPUT10/11 (NI, IA MD): Antrieb->Steuerung?",
          "V3  Polarität aller Diff.-Paare (+/-) mit Oszi prüfen",
-         "V4  Sync-Beros NPN angenommen: -R20/-R21 2k2 an +24V",
+         "V4  (erledigt) Sync-Beros NPN lt. Stückliste: -R20/-R21 nötig",
          "V5  -A11 Optokoppler 5V->24V: Strobe-Frequenz prüfen",
          "V6  INPUT4-7 vom ungeregelten X2-Bus: <= 28 V?",
          "*   Pull-ups 2k2 an +5VP (siehe X-/Z-/HA-Blatt):",

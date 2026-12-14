@@ -39,7 +39,7 @@ the others are unchanged from the original documentation (Edition 93-5) and keep
 | 6 | Mesa 7I76EU Anschlussbelegung | **new** – every terminal of TB1–TB6, jumper table |
 | 7 | Kommunikation Ethernet | **B** – PC ↔ 7I76EU (192.168.1.121) instead of RS485 |
 | 8 | 7I76EU E/A-Belegung | **B** – 32 inputs, 16 outputs, LinuxCNC HAL names |
-| 9 | Verbraucher 230V / fans | unchanged |
+| 9 | Verbraucher 230V / consumers | **B** – fans unchanged; coolant pump -M3 (relay -K10 on OUTPUT8, M8/M9) and 24 V LED strip -E1 (OUTPUT10) added |
 | 10 | Not-Aus Kreis / E-stop | **B** – hardwired chain unchanged, 7I76EU only reads it |
 | 11 | Hauptantrieb Leistung / main drive power | unchanged |
 | 12 | Hauptantrieb Steuerung / main drive control | **B** – step channel 2, spindle encoder on TB3 |
@@ -48,7 +48,7 @@ the others are unchanged from the original documentation (Edition 93-5) and keep
 | 15 | Achsenantrieb Z-Achse / Z axis power | unchanged |
 | 16 | Achsantrieb Z-Achse Steuerung / Z axis control | **B** – step/dir, reference switch, sync Bero |
 | 17 | Werkzeugwender / tool turret | **B** – turret motor and decoder on 7I76EU I/O |
-| 18, 19 | Klemmenpläne / terminal strips PE, X1 | unchanged |
+| 18, 19 | Klemmenpläne / terminal strips PE, X1 | **B** – pump terminals X1:7/8, PE:6 |
 | 20 | Klemmenplan X2 / terminal strip X2 | **B** – new connections |
 
 Open the `.qet` file with QElectroTech 0.200 or newer; all custom symbols are embedded.

@@ -34,13 +34,15 @@ DATA = [  # row, von, Querverweis, Klemmen-Nr., nach
      "=1DA0.R1/1.5", "10", "=1DA0.R1-S3:14"),
     (26, "=1DA0.M1-A10-TB6:8",  # V1: -A2-X110:1
      "=1DA0.R1/1.7", "11", "=1DA0.R1+1DU1-S1:12"),
-    (27, "", "", "12", ""),
-    (28, "", "", "13", ""),
+    (27, "=1DA0.M1-A10-TB5:19", "=1DA0.E1/1.2", "12", "=1DA0.E1-E1:+"),  # V2: LED strip, OUTPUT10
+    (28, "GND (=1DA0.M1/1)", "=1DA0.E1/1.2", "13", "=1DA0.E1-E1:-"),  # V2: LED strip GND
     (29, "", "", "14", ""),
 ]
 JUMPERS = [(0, 8), (9, 18), (19, 20), (21, 22), (23, 24)]
 # V2 remarks in the Bemerkung column (row -> text)
 REMARKS = [
+    (27, "V2: LED-Beleuchtung / LED lighting"),
+    (28, "V2: LED-Beleuchtung / LED lighting"),
     (6, "V2: -F1/-F3 aus -G10 (24VDC-F)"),
     (7, "-F2: unverändert / unchanged (spare)"),
     (8, "V2: -F1/-F3 fed from -G10"),
@@ -55,11 +57,9 @@ REMARKS = [
 NOTE = ["V2: -F1/-F3 aus -G10 (24VDC-F) /",
         "fed from -G10, nicht mehr von X2:3",
         "-G10 V- -> X2:6 (GND)",
-        "",
         "V2: -A2 Achssteuerung und -A3 SPS",
         "ersetzt durch / replaced by",
         "=1DA0.M1-A10 Mesa 7I76EU",
-        "",
         "PRÜFEN / VERIFY: Klemme 10",
         "(-S3:14 Türschalter / door switch):",
         "V1 Klemmenplan nennt -A2-X111:1,",
@@ -76,5 +76,5 @@ rc = lambda i: form.HDR + (i + 0.5) * form.RH
 for r, t in REMARKS:
     btext(t, rc(r))
 for i, t in enumerate(NOTE):
-    if t: btext(t, rc(27 + i))
+    if t: btext(t, rc(29 + i))
 write(ops, os.path.join(D, "ops.json"))

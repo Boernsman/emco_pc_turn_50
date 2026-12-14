@@ -16,10 +16,21 @@ ordering. Requirements in the last column are the binding part.
 | 1 | `=1DA0.M1 -F10` | fuse 1 AT 5×20 mm + DIN-rail fuse terminal | 230 VAC input of -G10 |
 | 1 | `=1DA0.M1 -A11` | 4-channel optocoupler interface, DIN rail | input 5 V DC (TTL, ≤ 10 mA per channel), output 24 V **PNP/sourcing**, switching frequency ≥ 1 kHz (check against the turret STROBE rate, VERIFY). Four single-channel modules work too |
 | 7 | `-R10`…`-R16` | resistor 2.2 kΩ, 0.25 W | 5 V pull-ups of the sinking outputs OUTPUT1–7 (on a DIN-rail component terminal or a small strip board) |
-| 2 | `-R20`, `-R21` | resistor 2.2 kΩ, 0.5 W | pull-ups of the NPN sync Beros to 24VDC-F (omit if the Beros are PNP, VERIFY) |
+| 2 | `-R20`, `-R21` | resistor 2.2 kΩ, 0.5 W | pull-ups of the sync Beros to 24VDC-F (Balluff BES 516-343-E0-X, NPN per the original parts list) |
 | 1 | `=1DA0.M1 -X104` | IDC16 ribbon-to-screw-terminal DIN-rail module, e.g. Phoenix Contact FLKM 16 type | stepper-board ribbon K1040 (2 × 8, 2.54 mm) |
 | 1 | `=1DA0.M1 -X107` | IDC14 ribbon-to-screw-terminal DIN-rail module, e.g. Phoenix Contact FLKM 14 type | main-drive ribbon K1030. **Check the connector on the main drive X1 first** (VERIFY) |
 | 1 | `-W1` | CAT5e patch cable, shielded | PC ↔ 7I76EU, length as needed |
+
+## Coolant and lighting
+
+| Qty | Designation | Part | Requirement / note |
+|---|---|---|---|
+| 1 | `=1DA0.E1 -M3` | coolant pump 230 VAC 1~ | user supplied; tank, hose, nozzle |
+| 1 | `=1DA0.E1 -K10` | interface relay, 24 VDC coil, NO contact ≥ 6 A / 250 VAC, DIN rail (e.g. Finder 38.51 type) | coil on 7I76EU OUTPUT8 (sourcing) |
+| 1 | `=1DA0.E1 -F11` | motor protection switch, setting range around the pump's rated current (or a fuse sized for the pump) | in L ahead of -K10 |
+| 2 | `=1DA0.C1-X1:7, :8` | feed-through terminals (L, N) | pump connection |
+| 1 | `=1+1DL1-PE:6` | PE terminal | pump PE |
+| 1 | `=1DA0.E1 -E1` | 24 V LED strip, max. 400 mA (≈ 9.6 W) | driven directly from OUTPUT10; more current → add a relay like -K10 |
 
 ## Machine (new)
 

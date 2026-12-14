@@ -21,8 +21,8 @@ ELEMENTS = "/Applications/qelectrotech.app/Contents/Resources/elements"
 PAGES = [f"p{n:02d}" for n in range(8, 27)]
 TITLE = "EMCO PC TURN 50 - Elektrische Dokumentation / Electrical documentation (Edition 93-5, VS 4301)"
 # Version 2: Mesa 7I76EU retrofit. "v2/pNN" = build/sheets_v2/pNN, plain "pNN" = original sheet.
-PAGES_V2 = ["v2/p08", "p09", "p10", "p11", "v2/p12", "v2/m01", "v2/p13", "v2/p14", "p15", "v2/p16",
-            "p17", "v2/p18", "p19", "v2/p20", "p21", "v2/p22", "v2/p23", "p24", "p25", "v2/p26"]
+PAGES_V2 = ["v2/p08", "p09", "p10", "p11", "v2/p12", "v2/m01", "v2/p13", "v2/p14", "v2/p15", "v2/p16",
+            "p17", "v2/p18", "p19", "v2/p20", "p21", "v2/p22", "v2/p23", "v2/p24", "v2/p25", "v2/p26"]
 # Title-block date of each original sheet (from the scans); V2-changed/new folios get V2_DATE.
 DATES = {"p08": "19930128", "p09": "19921127", "p10": "19930122", "p11": "19921130", "p12": "19921130",
          "p13": "19921130", "p14": "19921214", "p15": "19921130", "p16": "19930601", "p17": "19930601",

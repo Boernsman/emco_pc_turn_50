@@ -1,0 +1,1036 @@
+[
+{
+"op": "add_folio",
+"id": "F"
+},
+{
+"op": "set_folio_border",
+"property": "columns",
+"value": "8",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "column-width",
+"value": "150",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "rows",
+"value": "5",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "row-height",
+"value": "150",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "display-rows",
+"value": "false",
+"folio": "$F"
+},
+{
+"op": "set_conductor_default",
+"property": "displaytext",
+"value": "false",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "title",
+"value": "VERBRAUCHER 230V / CONSUMER 230V (V2 Mesa 7I76EU)",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "author",
+"value": "Schörghofer",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "plant",
+"value": "=1DA0.E1",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "locmach",
+"value": "+1DL1",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "folio",
+"value": "1",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "filename",
+"value": "A6./PC/ST/D",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "indexrev",
+"value": "B",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "xl",
+"path": "custom://emco_pc_turn_50/p15_xref_left.elmt",
+"x": 260,
+"y": 180,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$xl",
+"label": "230VAC/=.C1/1.5",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "xn",
+"path": "custom://emco_pc_turn_50/p15_xref_left.elmt",
+"x": 260,
+"y": 210,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$xn",
+"label": "N/=.C1/1.5",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "xl1",
+"path": "custom://emco_pc_turn_50/xref.elmt",
+"x": 750,
+"y": 180,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$xl1",
+"label": "230VAC1/=1DB1.D1/1.3",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "xn1",
+"path": "custom://emco_pc_turn_50/xref.elmt",
+"x": 750,
+"y": 210,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$xn1",
+"label": "N1/=1DB1.D1/1.3",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "t2",
+"path": "custom://emco_pc_turn_50/p15_xtap.elmt",
+"x": 420,
+"y": 180,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$t2",
+"label": "2",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "t5",
+"path": "custom://emco_pc_turn_50/p15_xtap.elmt",
+"x": 450,
+"y": 210,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$t5",
+"label": "5",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "m1",
+"path": "custom://emco_pc_turn_50/p15_fan_motor.elmt",
+"x": 420,
+"y": 600,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$m1",
+"label": "-M1",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$m1",
+"key": "comment",
+"value": "Lüfter 230VAC\n50/60Hz\n0.125A",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "m2",
+"path": "custom://emco_pc_turn_50/p15_fan_motor.elmt",
+"x": 560,
+"y": 600,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$m2",
+"label": "-M2",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$m2",
+"key": "comment",
+"value": "Lüfter 230VAC\n50/60Hz\n0.125A",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "pe",
+"path": "custom://emco_pc_turn_50/p15_pe_rail_down.elmt",
+"x": 480,
+"y": 490,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$pe",
+"label": "PE",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "nl",
+"path": "custom://emco_pc_turn_50/v2p15_node.elmt",
+"x": 680,
+"y": 180,
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "nn",
+"path": "custom://emco_pc_turn_50/v2p15_node.elmt",
+"x": 710,
+"y": 210,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$xl",
+"from_terminal": 0,
+"to": "$t2",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$t2",
+"from_terminal": 1,
+"to": "$nl",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$nl",
+"from_terminal": 1,
+"to": "$xl1",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$xn",
+"from_terminal": 0,
+"to": "$t5",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$t5",
+"from_terminal": 1,
+"to": "$nn",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$nn",
+"from_terminal": 1,
+"to": "$xn1",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$t2",
+"from_terminal": 2,
+"to": "$m1",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$t5",
+"from_terminal": 2,
+"to": "$m1",
+"to_terminal": 1,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$pe",
+"from_terminal": 0,
+"to": "$m1",
+"to_terminal": 2,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$m2",
+"from_terminal": 0,
+"to": "$m1",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$m2",
+"from_terminal": 1,
+"to": "$m1",
+"to_terminal": 1,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$m2",
+"from_terminal": 2,
+"to": "$m1",
+"to_terminal": 2,
+"folio": "$F"
+},
+{
+"op": "move_conductor_segment",
+"element": "$m2",
+"terminal": 0,
+"segment": 2,
+"dx": 0,
+"dy": 5,
+"folio": "$F"
+},
+{
+"op": "move_conductor_segment",
+"element": "$m2",
+"terminal": 1,
+"segment": 2,
+"dx": 0,
+"dy": -10,
+"folio": "$F"
+},
+{
+"op": "move_conductor_segment",
+"element": "$m2",
+"terminal": 2,
+"segment": 2,
+"dx": 0,
+"dy": -25,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "=.C1",
+"x": 382,
+"y": 140,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "-X1",
+"x": 386,
+"y": 158,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "230V 1/N/PE~50/60Hz",
+"x": 525,
+"y": 162,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "<1>",
+"x": 428,
+"y": 637,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "<2>",
+"x": 568,
+"y": 637,
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "f11",
+"path": "common://10_electric/10_allpole/200_fuses_protective_gears/11_circuit_breakers/disjonct_m_1f.elmt",
+"x": 680,
+"y": 280,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$f11",
+"label": "-F11",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$f11",
+"index": 2,
+"property": "text",
+"value": "",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$f11",
+"index": 0,
+"property": "x",
+"value": "-52",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$f11",
+"index": 0,
+"property": "y",
+"value": "-14",
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Motorschutz\nmotor protection",
+"x": 580,
+"y": 300,
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "k10c",
+"path": "custom://emco_pc_turn_50/v2p15_no.elmt",
+"x": 680,
+"y": 360,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$k10c",
+"label": "-K10",
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "/1.7",
+"x": 642,
+"y": 372,
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "x17",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 680,
+"y": 440,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$x17",
+"label": "7",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "x18",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 710,
+"y": 440,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$x18",
+"label": "8",
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "=1DA0.C1\n-X1",
+"x": 600,
+"y": 418,
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "m3",
+"path": "custom://emco_pc_turn_50/p15_fan_motor.elmt",
+"x": 680,
+"y": 600,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$m3",
+"label": "-M3",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$m3",
+"key": "comment",
+"value": "Kühlmittelpumpe\n230VAC\ncoolant pump",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "pe6",
+"path": "custom://emco_pc_turn_50/p15_pe_rail_down.elmt",
+"x": 740,
+"y": 500,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$pe6",
+"label": "PE 6",
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$nl",
+"from_terminal": 2,
+"to": "$f11",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$f11",
+"from_terminal": 1,
+"to": "$k10c",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$k10c",
+"from_terminal": 1,
+"to": "$x17",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$x17",
+"from_terminal": 1,
+"to": "$m3",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$nn",
+"from_terminal": 2,
+"to": "$x18",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$x18",
+"from_terminal": 1,
+"to": "$m3",
+"to_terminal": 1,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$pe6",
+"from_terminal": 0,
+"to": "$m3",
+"to_terminal": 2,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "<3>",
+"x": 688,
+"y": 637,
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "xo8",
+"path": "custom://emco_pc_turn_50/p15_xref_left.elmt",
+"x": 910,
+"y": 300,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$xo8",
+"label": "OUTPUT8 TB5:17/=1DA0.M1/4",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "k10",
+"path": "common://10_electric/10_allpole/310_relays_contactors_contacts/01_coils/bobine3.elmt",
+"x": 940,
+"y": 360,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$k10",
+"label": "-K10",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "xg8",
+"path": "custom://emco_pc_turn_50/xref.elmt",
+"x": 960,
+"y": 420,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$xg8",
+"label": "GND/=1DA0.M1/1",
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$xo8",
+"from_terminal": 0,
+"to": "$k10",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$k10",
+"from_terminal": 1,
+"to": "$xg8",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "A1",
+"x": 910,
+"y": 330,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "A2",
+"x": 910,
+"y": 372,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Koppelrelais 24VDC\ninterface relay",
+"x": 920,
+"y": 515,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "kx1",
+"shape": "line",
+"x1": 968,
+"y1": 455,
+"x2": 968,
+"y2": 485,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "13",
+"x": 947,
+"y": 450,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "14",
+"x": 947,
+"y": 468,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "/1.5",
+"x": 975,
+"y": 459,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "<4>",
+"x": 948,
+"y": 548,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "M8 = Pumpe ein, M9 = aus; LinuxCNC schaltet bei Not-Aus ab, 7I76EU-Watchdog schaltet OUTPUT8 bei Verbindungsverlust ab",
+"x": 60,
+"y": 680,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "M8 on, M9 off; switched off on E-stop and by the 7I76EU watchdog",
+"x": 60,
+"y": 695,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "fr24",
+"shape": "rectangle",
+"x1": 40,
+"y1": 300,
+"x2": 405,
+"y2": 660,
+"folio": "$F"
+},
+{
+"op": "set_shape",
+"index": "$fr24",
+"property": "line-style",
+"value": "dashed",
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "24 VDC",
+"x": 50,
+"y": 302,
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "xo10",
+"path": "custom://emco_pc_turn_50/xref.elmt",
+"x": 220,
+"y": 350,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$xo10",
+"label": "OUTPUT10 TB5:19/=1DA0.M1/4",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "x212",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 200,
+"y": 410,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$x212",
+"label": "12",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "e1",
+"path": "common://10_electric/10_allpole/395_electronics_semiconductors/11_diodes/diode_led.elmt",
+"x": 200,
+"y": 480,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$e1",
+"label": "-E1",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "x213",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 200,
+"y": 550,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$x213",
+"label": "13",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "xg10",
+"path": "custom://emco_pc_turn_50/xref.elmt",
+"x": 220,
+"y": 610,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$xg10",
+"label": "GND/=1DA0.M1/1",
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$x212",
+"from_terminal": 0,
+"to": "$xo10",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$x212",
+"from_terminal": 1,
+"to": "$e1",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$e1",
+"from_terminal": 1,
+"to": "$x213",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$x213",
+"from_terminal": 1,
+"to": "$xg10",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "=1DA0.M1\n-X2",
+"x": 110,
+"y": 470,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "+",
+"x": 206,
+"y": 448,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "−",
+"x": 206,
+"y": 494,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Innenbeleuchtung\nLED 24V max. 400 mA\ninterior LED strip",
+"x": 242,
+"y": 462,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Schalter auf dem LinuxCNC-Statuspanel\nswitch on the status panel",
+"x": 50,
+"y": 622,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "<5>",
+"x": 150,
+"y": 500,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "1",
+"x": 1073,
+"y": 47,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Lüfter",
+"x": 1098,
+"y": 47,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "1",
+"x": 1073,
+"y": 355,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "fan",
+"x": 1098,
+"y": 355,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "2",
+"x": 1073,
+"y": 77,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Lüfter",
+"x": 1098,
+"y": 77,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "2",
+"x": 1073,
+"y": 385,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "fan",
+"x": 1098,
+"y": 385,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "3",
+"x": 1073,
+"y": 107,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Kühlmittelpumpe",
+"x": 1098,
+"y": 107,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "3",
+"x": 1073,
+"y": 415,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "coolant pump",
+"x": 1098,
+"y": 415,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "4",
+"x": 1073,
+"y": 137,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Koppelrelais",
+"x": 1098,
+"y": 137,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "4",
+"x": 1073,
+"y": 445,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "interface relay",
+"x": 1098,
+"y": 445,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "5",
+"x": 1073,
+"y": 167,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "LED-Beleuchtung",
+"x": 1098,
+"y": 167,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "5",
+"x": 1073,
+"y": 475,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "LED lighting",
+"x": 1098,
+"y": 475,
+"folio": "$F"
+}
+]

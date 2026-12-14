@@ -38,6 +38,10 @@ sets door-closed      1
 sets x-limit-ok       1
 sets z-limit-ok       1
 
+# coolant and light: no hardware, the panel shows the state
+net coolant-flood iocontrol.0.coolant-flood
+newsig work-light bit
+
 # ------------------------------------------------------------------ axes: command = feedback
 net x-pos joint.0.motor-pos-cmd => joint.0.motor-pos-fb
 net z-pos joint.1.motor-pos-cmd => joint.1.motor-pos-fb

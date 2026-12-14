@@ -612,7 +612,7 @@
 {
 "op": "add_text",
 "id": "t19",
-"text": "Sync-Bero X, -R20 / X sync Bero (V4)",
+"text": "Sync-Bero X (NPN), -R20 / X sync Bero",
 "x": 724,
 "y": 99.8,
 "folio": "$F"
@@ -692,7 +692,7 @@
 {
 "op": "add_text",
 "id": "t29",
-"text": "Sync-Bero Z, -R21 / Z sync Bero (V4)",
+"text": "Sync-Bero Z (NPN), -R21 / Z sync Bero",
 "x": 724,
 "y": 130.8,
 "folio": "$F"
@@ -2430,7 +2430,7 @@
 {
 "op": "add_text",
 "id": "t217",
-"text": "frei / spare",
+"text": "Kühlmittelpumpe -K10 / coolant pump (M8/M9)",
 "x": 134,
 "y": 208.2,
 "folio": "$F"
@@ -2438,6 +2438,22 @@
 {
 "op": "add_text",
 "id": "t218",
+"text": "source 24V",
+"x": 384,
+"y": 208.2,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t219",
+"text": "=1DA0.E1/1",
+"x": 452,
+"y": 208.2,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t220",
 "text": "output-08",
 "x": 528,
 "y": 208.2,
@@ -2445,7 +2461,7 @@
 },
 {
 "op": "add_text",
-"id": "t219",
+"id": "t221",
 "text": "TB5:18",
 "x": 12,
 "y": 223.8,
@@ -2453,7 +2469,7 @@
 },
 {
 "op": "add_text",
-"id": "t220",
+"id": "t222",
 "text": "OUTPUT9",
 "x": 64,
 "y": 223.8,
@@ -2461,15 +2477,15 @@
 },
 {
 "op": "add_text",
-"id": "t221",
-"text": "frei / spare",
+"id": "t223",
+"text": "reserviert Nebel / reserved mist (M7)",
 "x": 134,
 "y": 223.8,
 "folio": "$F"
 },
 {
 "op": "add_text",
-"id": "t222",
+"id": "t224",
 "text": "output-09",
 "x": 528,
 "y": 223.8,
@@ -2477,7 +2493,7 @@
 },
 {
 "op": "add_text",
-"id": "t223",
+"id": "t225",
 "text": "TB5:19",
 "x": 12,
 "y": 239.2,
@@ -2485,7 +2501,7 @@
 },
 {
 "op": "add_text",
-"id": "t224",
+"id": "t226",
 "text": "OUTPUT10",
 "x": 64,
 "y": 239.2,
@@ -2493,15 +2509,31 @@
 },
 {
 "op": "add_text",
-"id": "t225",
-"text": "frei / spare",
+"id": "t227",
+"text": "LED-Licht -E1 / LED light (max. 0,4 A)",
 "x": 134,
 "y": 239.2,
 "folio": "$F"
 },
 {
 "op": "add_text",
-"id": "t226",
+"id": "t228",
+"text": "source 24V",
+"x": 384,
+"y": 239.2,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t229",
+"text": "=1DA0.E1/1",
+"x": 452,
+"y": 239.2,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t230",
 "text": "output-10",
 "x": 528,
 "y": 239.2,
@@ -2509,7 +2541,7 @@
 },
 {
 "op": "add_text",
-"id": "t227",
+"id": "t231",
 "text": "TB5:20",
 "x": 12,
 "y": 254.8,
@@ -2517,7 +2549,7 @@
 },
 {
 "op": "add_text",
-"id": "t228",
+"id": "t232",
 "text": "OUTPUT11",
 "x": 64,
 "y": 254.8,
@@ -2525,7 +2557,7 @@
 },
 {
 "op": "add_text",
-"id": "t229",
+"id": "t233",
 "text": "frei / spare",
 "x": 134,
 "y": 254.8,
@@ -2533,7 +2565,7 @@
 },
 {
 "op": "add_text",
-"id": "t230",
+"id": "t234",
 "text": "output-11",
 "x": 528,
 "y": 254.8,
@@ -2541,7 +2573,7 @@
 },
 {
 "op": "add_text",
-"id": "t231",
+"id": "t235",
 "text": "TB5:21",
 "x": 12,
 "y": 270.2,
@@ -2549,7 +2581,7 @@
 },
 {
 "op": "add_text",
-"id": "t232",
+"id": "t236",
 "text": "OUTPUT12",
 "x": 64,
 "y": 270.2,
@@ -2557,7 +2589,7 @@
 },
 {
 "op": "add_text",
-"id": "t233",
+"id": "t237",
 "text": "frei / spare",
 "x": 134,
 "y": 270.2,
@@ -2565,7 +2597,7 @@
 },
 {
 "op": "add_text",
-"id": "t234",
+"id": "t238",
 "text": "output-12",
 "x": 528,
 "y": 270.2,
@@ -2573,7 +2605,7 @@
 },
 {
 "op": "add_text",
-"id": "t235",
+"id": "t239",
 "text": "TB5:22",
 "x": 12,
 "y": 285.8,
@@ -2581,7 +2613,7 @@
 },
 {
 "op": "add_text",
-"id": "t236",
+"id": "t240",
 "text": "OUTPUT13",
 "x": 64,
 "y": 285.8,
@@ -2589,7 +2621,7 @@
 },
 {
 "op": "add_text",
-"id": "t237",
+"id": "t241",
 "text": "frei / spare",
 "x": 134,
 "y": 285.8,
@@ -2597,7 +2629,7 @@
 },
 {
 "op": "add_text",
-"id": "t238",
+"id": "t242",
 "text": "output-13",
 "x": 528,
 "y": 285.8,
@@ -2605,7 +2637,7 @@
 },
 {
 "op": "add_text",
-"id": "t239",
+"id": "t243",
 "text": "TB5:23",
 "x": 12,
 "y": 301.2,
@@ -2613,7 +2645,7 @@
 },
 {
 "op": "add_text",
-"id": "t240",
+"id": "t244",
 "text": "OUTPUT14",
 "x": 64,
 "y": 301.2,
@@ -2621,7 +2653,7 @@
 },
 {
 "op": "add_text",
-"id": "t241",
+"id": "t245",
 "text": "frei / spare",
 "x": 134,
 "y": 301.2,
@@ -2629,7 +2661,7 @@
 },
 {
 "op": "add_text",
-"id": "t242",
+"id": "t246",
 "text": "output-14",
 "x": 528,
 "y": 301.2,
@@ -2637,7 +2669,7 @@
 },
 {
 "op": "add_text",
-"id": "t243",
+"id": "t247",
 "text": "TB5:24",
 "x": 12,
 "y": 316.8,
@@ -2645,7 +2677,7 @@
 },
 {
 "op": "add_text",
-"id": "t244",
+"id": "t248",
 "text": "OUTPUT15",
 "x": 64,
 "y": 316.8,
@@ -2653,7 +2685,7 @@
 },
 {
 "op": "add_text",
-"id": "t245",
+"id": "t249",
 "text": "frei / spare",
 "x": 134,
 "y": 316.8,
@@ -2661,7 +2693,7 @@
 },
 {
 "op": "add_text",
-"id": "t246",
+"id": "t250",
 "text": "output-15",
 "x": 528,
 "y": 316.8,
@@ -2669,7 +2701,7 @@
 },
 {
 "op": "add_text",
-"id": "t247",
+"id": "t251",
 "text": "STEP/DIR, ENCODER, SPINDEL / SPINDLE   (TB2, TB3, TB4)",
 "x": 10,
 "y": 339.5,
@@ -2881,7 +2913,7 @@
 },
 {
 "op": "add_text",
-"id": "t248",
+"id": "t252",
 "text": "Klemme",
 "x": 12,
 "y": 356.5,
@@ -2889,7 +2921,7 @@
 },
 {
 "op": "add_text",
-"id": "t249",
+"id": "t253",
 "text": "terminal",
 "x": 12,
 "y": 370.5,
@@ -2897,7 +2929,7 @@
 },
 {
 "op": "add_text",
-"id": "t250",
+"id": "t254",
 "text": "Signal",
 "x": 112,
 "y": 356.5,
@@ -2905,7 +2937,7 @@
 },
 {
 "op": "add_text",
-"id": "t251",
+"id": "t255",
 "text": "signal",
 "x": 112,
 "y": 370.5,
@@ -2913,7 +2945,7 @@
 },
 {
 "op": "add_text",
-"id": "t252",
+"id": "t256",
 "text": "Funktion",
 "x": 202,
 "y": 356.5,
@@ -2921,7 +2953,7 @@
 },
 {
 "op": "add_text",
-"id": "t253",
+"id": "t257",
 "text": "function",
 "x": 202,
 "y": 370.5,
@@ -2929,7 +2961,7 @@
 },
 {
 "op": "add_text",
-"id": "t254",
+"id": "t258",
 "text": "Blatt",
 "x": 398,
 "y": 356.5,
@@ -2937,7 +2969,7 @@
 },
 {
 "op": "add_text",
-"id": "t255",
+"id": "t259",
 "text": "sheet",
 "x": 398,
 "y": 370.5,
@@ -2945,7 +2977,7 @@
 },
 {
 "op": "add_text",
-"id": "t256",
+"id": "t260",
 "text": "HAL *",
 "x": 472,
 "y": 356.5,
@@ -2953,7 +2985,7 @@
 },
 {
 "op": "add_text",
-"id": "t257",
+"id": "t261",
 "text": "",
 "x": 472,
 "y": 370.5,
@@ -2961,7 +2993,7 @@
 },
 {
 "op": "add_text",
-"id": "t258",
+"id": "t262",
 "text": "TB2:3 / 2",
 "x": 12,
 "y": 386.2,
@@ -2969,7 +3001,7 @@
 },
 {
 "op": "add_text",
-"id": "t259",
+"id": "t263",
 "text": "STEP0+ / -",
 "x": 112,
 "y": 386.2,
@@ -2977,7 +3009,7 @@
 },
 {
 "op": "add_text",
-"id": "t260",
+"id": "t264",
 "text": "CK X  X201:4/5 / X step",
 "x": 202,
 "y": 386.2,
@@ -2985,7 +3017,7 @@
 },
 {
 "op": "add_text",
-"id": "t261",
+"id": "t265",
 "text": "=1DC1.M1/1",
 "x": 398,
 "y": 386.2,
@@ -2993,7 +3025,7 @@
 },
 {
 "op": "add_text",
-"id": "t262",
+"id": "t266",
 "text": "stepgen.00",
 "x": 472,
 "y": 386.2,
@@ -3001,7 +3033,7 @@
 },
 {
 "op": "add_text",
-"id": "t263",
+"id": "t267",
 "text": "TB2:5 / 4",
 "x": 12,
 "y": 401.8,
@@ -3009,7 +3041,7 @@
 },
 {
 "op": "add_text",
-"id": "t264",
+"id": "t268",
 "text": "DIR0+ / -",
 "x": 112,
 "y": 401.8,
@@ -3017,7 +3049,7 @@
 },
 {
 "op": "add_text",
-"id": "t265",
+"id": "t269",
 "text": "DIR X  X201:2/3 / X dir",
 "x": 202,
 "y": 401.8,
@@ -3025,7 +3057,7 @@
 },
 {
 "op": "add_text",
-"id": "t266",
+"id": "t270",
 "text": "=1DC1.M1/1",
 "x": 398,
 "y": 401.8,
@@ -3033,7 +3065,7 @@
 },
 {
 "op": "add_text",
-"id": "t267",
+"id": "t271",
 "text": "stepgen.00",
 "x": 472,
 "y": 401.8,
@@ -3041,7 +3073,7 @@
 },
 {
 "op": "add_text",
-"id": "t268",
+"id": "t272",
 "text": "TB2:9 / 8",
 "x": 12,
 "y": 417.2,
@@ -3049,7 +3081,7 @@
 },
 {
 "op": "add_text",
-"id": "t269",
+"id": "t273",
 "text": "STEP1+ / -",
 "x": 112,
 "y": 417.2,
@@ -3057,7 +3089,7 @@
 },
 {
 "op": "add_text",
-"id": "t270",
+"id": "t274",
 "text": "CK Z  X201:9/10 / Z step",
 "x": 202,
 "y": 417.2,
@@ -3065,7 +3097,7 @@
 },
 {
 "op": "add_text",
-"id": "t271",
+"id": "t275",
 "text": "=1DC2.M1/1",
 "x": 398,
 "y": 417.2,
@@ -3073,7 +3105,7 @@
 },
 {
 "op": "add_text",
-"id": "t272",
+"id": "t276",
 "text": "stepgen.01",
 "x": 472,
 "y": 417.2,
@@ -3081,7 +3113,7 @@
 },
 {
 "op": "add_text",
-"id": "t273",
+"id": "t277",
 "text": "TB2:11 / 10",
 "x": 12,
 "y": 432.8,
@@ -3089,7 +3121,7 @@
 },
 {
 "op": "add_text",
-"id": "t274",
+"id": "t278",
 "text": "DIR1+ / -",
 "x": 112,
 "y": 432.8,
@@ -3097,7 +3129,7 @@
 },
 {
 "op": "add_text",
-"id": "t275",
+"id": "t279",
 "text": "DIR Z  X201:7/8 / Z dir",
 "x": 202,
 "y": 432.8,
@@ -3105,7 +3137,7 @@
 },
 {
 "op": "add_text",
-"id": "t276",
+"id": "t280",
 "text": "=1DC2.M1/1",
 "x": 398,
 "y": 432.8,
@@ -3113,7 +3145,7 @@
 },
 {
 "op": "add_text",
-"id": "t277",
+"id": "t281",
 "text": "stepgen.01",
 "x": 472,
 "y": 432.8,
@@ -3121,7 +3153,7 @@
 },
 {
 "op": "add_text",
-"id": "t278",
+"id": "t282",
 "text": "TB2:15 / 14",
 "x": 12,
 "y": 448.2,
@@ -3129,7 +3161,7 @@
 },
 {
 "op": "add_text",
-"id": "t279",
+"id": "t283",
 "text": "STEP2+ / -",
 "x": 112,
 "y": 448.2,
@@ -3137,7 +3169,7 @@
 },
 {
 "op": "add_text",
-"id": "t280",
+"id": "t284",
 "text": "CLK MD  X1:7/8 Spindel / spindle",
 "x": 202,
 "y": 448.2,
@@ -3145,7 +3177,7 @@
 },
 {
 "op": "add_text",
-"id": "t281",
+"id": "t285",
 "text": "=1DB1.M1/1",
 "x": 398,
 "y": 448.2,
@@ -3153,7 +3185,7 @@
 },
 {
 "op": "add_text",
-"id": "t282",
+"id": "t286",
 "text": "stepgen.02 (vel.)",
 "x": 472,
 "y": 448.2,
@@ -3161,7 +3193,7 @@
 },
 {
 "op": "add_text",
-"id": "t283",
+"id": "t287",
 "text": "TB2:17 / 16",
 "x": 12,
 "y": 463.8,
@@ -3169,7 +3201,7 @@
 },
 {
 "op": "add_text",
-"id": "t284",
+"id": "t288",
 "text": "DIR2+ / -",
 "x": 112,
 "y": 463.8,
@@ -3177,7 +3209,7 @@
 },
 {
 "op": "add_text",
-"id": "t285",
+"id": "t289",
 "text": "DIR MD X1:3/4 + TB3:10 / dir",
 "x": 202,
 "y": 463.8,
@@ -3185,7 +3217,7 @@
 },
 {
 "op": "add_text",
-"id": "t286",
+"id": "t290",
 "text": "=1DB1.M1/1",
 "x": 398,
 "y": 463.8,
@@ -3193,7 +3225,7 @@
 },
 {
 "op": "add_text",
-"id": "t287",
+"id": "t291",
 "text": "stepgen.02",
 "x": 472,
 "y": 463.8,
@@ -3201,7 +3233,7 @@
 },
 {
 "op": "add_text",
-"id": "t288",
+"id": "t292",
 "text": "TB2:20-23",
 "x": 12,
 "y": 479.2,
@@ -3209,7 +3241,7 @@
 },
 {
 "op": "add_text",
-"id": "t289",
+"id": "t293",
 "text": "STEP3 / DIR3",
 "x": 112,
 "y": 479.2,
@@ -3217,7 +3249,7 @@
 },
 {
 "op": "add_text",
-"id": "t290",
+"id": "t294",
 "text": "frei / spare",
 "x": 202,
 "y": 479.2,
@@ -3225,7 +3257,7 @@
 },
 {
 "op": "add_text",
-"id": "t291",
+"id": "t295",
 "text": "(stepgen.03)",
 "x": 472,
 "y": 479.2,
@@ -3233,7 +3265,7 @@
 },
 {
 "op": "add_text",
-"id": "t292",
+"id": "t296",
 "text": "TB3:2-5",
 "x": 12,
 "y": 494.8,
@@ -3241,7 +3273,7 @@
 },
 {
 "op": "add_text",
-"id": "t293",
+"id": "t297",
 "text": "STEP4 / DIR4",
 "x": 112,
 "y": 494.8,
@@ -3249,7 +3281,7 @@
 },
 {
 "op": "add_text",
-"id": "t294",
+"id": "t298",
 "text": "frei / spare",
 "x": 202,
 "y": 494.8,
@@ -3257,7 +3289,7 @@
 },
 {
 "op": "add_text",
-"id": "t295",
+"id": "t299",
 "text": "(stepgen.04)",
 "x": 472,
 "y": 494.8,
@@ -3265,7 +3297,7 @@
 },
 {
 "op": "add_text",
-"id": "t296",
+"id": "t300",
 "text": "TB3:7",
 "x": 12,
 "y": 510.2,
@@ -3273,7 +3305,7 @@
 },
 {
 "op": "add_text",
-"id": "t297",
+"id": "t301",
 "text": "ENCA+",
 "x": 112,
 "y": 510.2,
@@ -3281,7 +3313,7 @@
 },
 {
 "op": "add_text",
-"id": "t298",
+"id": "t302",
 "text": "Strobe X20:4 / spindle enc. A",
 "x": 202,
 "y": 510.2,
@@ -3289,7 +3321,7 @@
 },
 {
 "op": "add_text",
-"id": "t299",
+"id": "t303",
 "text": "=1DB1.M1/1",
 "x": 398,
 "y": 510.2,
@@ -3297,7 +3329,7 @@
 },
 {
 "op": "add_text",
-"id": "t300",
+"id": "t304",
 "text": "encoder.00 (A)",
 "x": 472,
 "y": 510.2,
@@ -3305,7 +3337,7 @@
 },
 {
 "op": "add_text",
-"id": "t301",
+"id": "t305",
 "text": "TB3:13",
 "x": 12,
 "y": 525.8,
@@ -3313,7 +3345,7 @@
 },
 {
 "op": "add_text",
-"id": "t302",
+"id": "t306",
 "text": "IDX+",
 "x": 112,
 "y": 525.8,
@@ -3321,7 +3353,7 @@
 },
 {
 "op": "add_text",
-"id": "t303",
+"id": "t307",
 "text": "Sync X20:5 / spindle index",
 "x": 202,
 "y": 525.8,
@@ -3329,7 +3361,7 @@
 },
 {
 "op": "add_text",
-"id": "t304",
+"id": "t308",
 "text": "=1DB1.M1/1",
 "x": 398,
 "y": 525.8,
@@ -3337,7 +3369,7 @@
 },
 {
 "op": "add_text",
-"id": "t305",
+"id": "t309",
 "text": "encoder.00 (Z)",
 "x": 472,
 "y": 525.8,
@@ -3345,7 +3377,7 @@
 },
 {
 "op": "add_text",
-"id": "t306",
+"id": "t310",
 "text": "TB3:10",
 "x": 12,
 "y": 541.2,
@@ -3353,7 +3385,7 @@
 },
 {
 "op": "add_text",
-"id": "t307",
+"id": "t311",
 "text": "ENCB+",
 "x": 112,
 "y": 541.2,
@@ -3361,7 +3393,7 @@
 },
 {
 "op": "add_text",
-"id": "t308",
+"id": "t312",
 "text": "Brücke TB2:17 / count dir (B)",
 "x": 202,
 "y": 541.2,
@@ -3369,7 +3401,7 @@
 },
 {
 "op": "add_text",
-"id": "t309",
+"id": "t313",
 "text": "=1DB1.M1/1",
 "x": 398,
 "y": 541.2,
@@ -3377,7 +3409,7 @@
 },
 {
 "op": "add_text",
-"id": "t310",
+"id": "t314",
 "text": "encoder.00 (B)",
 "x": 472,
 "y": 541.2,
@@ -3385,7 +3417,7 @@
 },
 {
 "op": "add_text",
-"id": "t311",
+"id": "t315",
 "text": "TB3:8,11,14",
 "x": 12,
 "y": 556.8,
@@ -3393,7 +3425,7 @@
 },
 {
 "op": "add_text",
-"id": "t312",
+"id": "t316",
 "text": "ENCA-/B-/IDX-",
 "x": 112,
 "y": 556.8,
@@ -3401,7 +3433,7 @@
 },
 {
 "op": "add_text",
-"id": "t313",
+"id": "t317",
 "text": "n.c. (single-ended, TTL)",
 "x": 202,
 "y": 556.8,
@@ -3409,7 +3441,7 @@
 },
 {
 "op": "add_text",
-"id": "t314",
+"id": "t318",
 "text": "TB3:16-19",
 "x": 12,
 "y": 572.2,
@@ -3417,7 +3449,7 @@
 },
 {
 "op": "add_text",
-"id": "t315",
+"id": "t319",
 "text": "RS-422",
 "x": 112,
 "y": 572.2,
@@ -3425,7 +3457,7 @@
 },
 {
 "op": "add_text",
-"id": "t316",
+"id": "t320",
 "text": "frei, Reserve sserial (7I84)",
 "x": 202,
 "y": 572.2,
@@ -3433,7 +3465,7 @@
 },
 {
 "op": "add_text",
-"id": "t317",
+"id": "t321",
 "text": "TB4:1-8",
 "x": 12,
 "y": 587.8,
@@ -3441,7 +3473,7 @@
 },
 {
 "op": "add_text",
-"id": "t318",
+"id": "t322",
 "text": "SPINDLE ana.",
 "x": 112,
 "y": 587.8,
@@ -3449,7 +3481,7 @@
 },
 {
 "op": "add_text",
-"id": "t319",
+"id": "t323",
 "text": "unbenutzt (FRC: Takt/Richtung)",
 "x": 202,
 "y": 587.8,
@@ -3457,7 +3489,7 @@
 },
 {
 "op": "add_text",
-"id": "t320",
+"id": "t324",
 "text": "7i76.0.0.spinout",
 "x": 472,
 "y": 587.8,
@@ -3465,7 +3497,7 @@
 },
 {
 "op": "add_text",
-"id": "t321",
+"id": "t325",
 "text": "* HAL (LinuxCNC 2.9.1+, hm2_eth; geprüft an 7I76EU-Pinliste / checked against 7I76EU pin dump):",
 "x": 10,
 "y": 609.5,
@@ -3473,7 +3505,7 @@
 },
 {
 "op": "add_text",
-"id": "t322",
+"id": "t326",
 "text": "   E/A-Präfix  hm2_7i76e.0.7i76.0.0.   (input-NN, input-NN-not, output-NN)",
 "x": 10,
 "y": 623.5,
@@ -3481,7 +3513,7 @@
 },
 {
 "op": "add_text",
-"id": "t323",
+"id": "t327",
 "text": "   Step/Enc-Präfix  hm2_7i76e.0.   (stepgen.NN.*, encoder.00.*)",
 "x": 10,
 "y": 637.5,
@@ -3489,7 +3521,7 @@
 },
 {
 "op": "add_text",
-"id": "t324",
+"id": "t328",
 "text": "   loadrt hm2_eth board_ip=192.168.1.121 \\",
 "x": 10,
 "y": 651.5,
@@ -3497,7 +3529,7 @@
 },
 {
 "op": "add_text",
-"id": "t325",
+"id": "t329",
 "text": "      config=\"num_encoders=1 num_stepgens=5 sserial_port_0=0XXXXX\"",
 "x": 10,
 "y": 665.5,
@@ -3505,7 +3537,7 @@
 },
 {
 "op": "add_text",
-"id": "t326",
+"id": "t330",
 "text": "   input-12-not -> joint.0.pos/neg-lim-sw-in,  input-13-not -> joint.1.pos/neg-lim-sw-in",
 "x": 10,
 "y": 679.5,
@@ -3513,7 +3545,7 @@
 },
 {
 "op": "add_text",
-"id": "t327",
+"id": "t331",
 "text": "   Ausgangsmodus: setp hm2_7i76e.0.7i76.0.0.output_source 0xFF01",
 "x": 10,
 "y": 693.5,
@@ -3521,7 +3553,7 @@
 },
 {
 "op": "add_text",
-"id": "t328",
+"id": "t332",
 "text": "                          setp hm2_7i76e.0.7i76.0.0.output_sink   0x00FE   (Konfig: linuxcnc/)",
 "x": 10,
 "y": 707.5,
@@ -3529,7 +3561,7 @@
 },
 {
 "op": "add_text",
-"id": "t329",
+"id": "t333",
 "text": "PRÜFEN / VERIFY:",
 "x": 610,
 "y": 586.5,
@@ -3537,7 +3569,7 @@
 },
 {
 "op": "add_text",
-"id": "t330",
+"id": "t334",
 "text": "V1  OUTPUT1-7: Richtung/Pegel nie dokumentiert, als Ausgänge (26LS31)",
 "x": 610,
 "y": 600.5,
@@ -3545,7 +3577,7 @@
 },
 {
 "op": "add_text",
-"id": "t331",
+"id": "t335",
 "text": "      angenommen - vor Anschluss an Originalsteuerung messen",
 "x": 610,
 "y": 614.5,
@@ -3553,7 +3585,7 @@
 },
 {
 "op": "add_text",
-"id": "t332",
+"id": "t336",
 "text": "V2  INPUT10/11 NI, IA MD: Richtung Antrieb -> Steuerung angenommen",
 "x": 610,
 "y": 628.5,
@@ -3561,7 +3593,7 @@
 },
 {
 "op": "add_text",
-"id": "t333",
+"id": "t337",
 "text": "V3  Polarität aller Diff.-Paare (+/-) mit Oszilloskop prüfen",
 "x": 610,
 "y": 642.5,
@@ -3569,15 +3601,15 @@
 },
 {
 "op": "add_text",
-"id": "t334",
-"text": "V4  Sync-Beros NPN angenommen: Pull-up -R20/-R21 2k2 1/2W an +24V",
+"id": "t338",
+"text": "V4  (erledigt) Sync-Beros NPN lt. Stückliste: Pull-up -R20/-R21 nötig",
 "x": 610,
 "y": 656.5,
 "folio": "$F"
 },
 {
 "op": "add_text",
-"id": "t335",
+"id": "t339",
 "text": "V5  -A11 Optokoppler 5V->24V (Schwelle 60% VFIELD = 14,4V):",
 "x": 610,
 "y": 670.5,
@@ -3585,7 +3617,7 @@
 },
 {
 "op": "add_text",
-"id": "t336",
+"id": "t340",
 "text": "      Strobe-Frequenz prüfen (>= 1 kHz)",
 "x": 610,
 "y": 684.5,
@@ -3593,7 +3625,7 @@
 },
 {
 "op": "add_text",
-"id": "t337",
+"id": "t341",
 "text": "V6  INPUT4-7 vom ungeregelten X2-Bus: Spannung <= 28 V messen",
 "x": 610,
 "y": 698.5,
@@ -3601,7 +3633,7 @@
 },
 {
 "op": "add_text",
-"id": "t338",
+"id": "t342",
 "text": "5V-Ausgänge nur sinkend + 2k2 an +5VP, nie source/push-pull (24 V!)",
 "x": 610,
 "y": 712.5,

@@ -72,6 +72,8 @@ stops the axis when the chain opens; a broken wire looks like a tripped switch.
 | INPUT8/9 | emco-turret.0.strobe/sync | turret decoder via optocoupler -A11 |
 | INPUT10/11 | drive-ni, drive-ia-md | main drive status via -A11 |
 | INPUT12/13 | joint.0/1 pos/neg-lim-sw-in (via input-NN-not) | X / Z end-of-travel switches (NC chains) |
+| OUTPUT8 (sourcing) | iocontrol.0.coolant-flood (M8/M9) | coolant pump relay -K10 |
+| OUTPUT10 (sourcing) | panel button "Licht / light" | 24 V LED strip -E1 (max. 400 mA) |
 | TB3 ENCB+ | encoder.00 count direction | jumper from DIR2+ (spindle direction) |
 | OUTPUT0 (sourcing) | emco-turret.0.fwd | turret relay (motor forward) |
 | OUTPUT1 (sinking + pull-up) | drives-enable | E-Achse X201:16 |
@@ -89,8 +91,8 @@ These came from 30-year-old drawings with undocumented signal semantics. Do them
    `setp output-02/03/06/07` values in the HAL file.
 2. **Bench test** the 7I76EU alone: ping, `--readhmid`, LinuxCNC starts, scope STEP/DIR pairs, toggle every
    output with `halcmd setp` and measure 0/5 V on the pull-up lines (sinking outputs only!).
-3. **Inputs**: toggle every switch and Bero by hand and watch `halshow`. Confirm the Beros are NPN (Balluff
-   "E0"); with PNP remove -R20/-R21. Confirm the -A11 optocoupler is fast enough for STROBE.
+3. **Inputs**: toggle every switch and Bero by hand and watch `halshow`. The Beros are NPN (original parts list:
+   Balluff BES 516-343-E0-X NPN), so -R20/-R21 stay. Confirm the -A11 optocoupler is fast enough for STROBE.
 4. **One axis at a time**, low speed, hand on E-stop: direction (`SCALE` sign), then `SCALE` (placeholder
    1000 steps/mm) with a dial indicator over ≥ 40 mm.
 5. **Velocity/acceleration**: raise until a stall, back off 30 % — 5-phase steppers lose steps silently.

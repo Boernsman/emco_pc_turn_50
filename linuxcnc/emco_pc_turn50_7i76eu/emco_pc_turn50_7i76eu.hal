@@ -74,6 +74,15 @@ net drives-enable    => [HOSTMOT2](BOARD).7i76.0.0.output-01
 setp [HOSTMOT2](BOARD).7i76.0.0.output-02 0
 setp [HOSTMOT2](BOARD).7i76.0.0.output-03 0
 
+# ------------------------------------------------------------------ consumers (sheet =1DA0.E1)
+# OUTPUT8 (TB5:17, sourcing) -> coolant pump relay -K10 coil; M8 on, M9 off. LinuxCNC drops it on E-stop,
+# the 7I76EU watchdog drops it if the host stops.
+net coolant-flood  iocontrol.0.coolant-flood => [HOSTMOT2](BOARD).7i76.0.0.output-08
+# OUTPUT9 (TB5:18) reserved for mist (M7): iocontrol.0.coolant-mist
+# OUTPUT10 (TB5:19, sourcing, max. 400 mA) -> interior LED strip -E1 via X2:12; switched on the status panel
+# (the panel's "light" button drives the signal in postgui.hal)
+net work-light     => [HOSTMOT2](BOARD).7i76.0.0.output-10
+
 # ------------------------------------------------------------------ X axis (joint 0, stepgen 00)
 setp [HOSTMOT2](BOARD).stepgen.00.step_type      0
 setp [HOSTMOT2](BOARD).stepgen.00.control-type   0

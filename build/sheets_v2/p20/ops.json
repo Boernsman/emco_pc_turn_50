@@ -168,7 +168,7 @@
 {"op": "add_text", "folio": "$F", "text": "PRÜFEN / VERIFY: SR X (X201:1) - Signalrichtung und aktiver Pegel nie dokumentiert, als Ausgang angenommen (orig. 26LS31)\n      / signal direction and active level undocumented, treated as output - vor Anschluss messen / meter before connecting", "x": 150, "y": 645},
 {"op": "add_text", "folio": "$F", "text": "PRÜFEN / VERIFY: Polarität der Differenzpaare STEP0+/- und DIR0+/- (Oszilloskop) / polarity of differential pairs (scope)", "x": 150, "y": 675},
 {"op": "add_text", "folio": "$F", "text": "PRÜFEN / VERIFY: GND-Pin von X201 im Flachbandkabel K1040 ermitteln / identify the GND pin number of X201 - X201 Pins 11-15 messen / meter pins 11-15", "x": 150, "y": 693},
-{"op": "add_text", "folio": "$F", "text": "PRÜFEN / VERIFY: Bero NPN/PNP (E0) - bei PNP -R20 entfallen / if PNP omit -R20", "x": 150, "y": 711},
+{"op": "add_text", "folio": "$F", "text": "Sync-Bero NPN (lt. Stückliste BES 516-343-E0-X): Pull-up -R20 2k2 ½W auf 24VDC-F / NPN per parts list: pull-up required", "x": 150, "y": 711},
 {"op": "add_text", "folio": "$F", "text": "1  Sync-Bero", "x": 1052, "y": 45},
 {"op": "add_text", "folio": "$F", "text": "2  Referenzschalter", "x": 1052, "y": 75},
 {"op": "add_text", "folio": "$F", "text": "3  Schrittmotorplatine", "x": 1052, "y": 105},

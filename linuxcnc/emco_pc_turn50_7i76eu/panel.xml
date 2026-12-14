@@ -10,6 +10,12 @@
     <label><text>"1: 130-1300  2: 200-2000  3: 300-3000 rpm"</text><font>("Helvetica",8)</font></label>
   </labelframe>
 
+  <labelframe text="Licht / Kühlmittel">
+    <font>("Helvetica",10)</font>
+    <checkbutton><halpin>"light"</halpin><text>"Licht / light"</text></checkbutton>
+    <hbox><led><halpin>"coolant"</halpin><size>12</size></led><label><text>" Kühlmittel / coolant (M8)"</text></label></hbox>
+  </labelframe>
+
   <labelframe text="Sicherheit / safety">
     <font>("Helvetica",10)</font>
     <hbox><led><halpin>"estop-ok"</halpin><size>12</size><on_color>"green"</on_color><off_color>"red"</off_color></led><label><text>" Not-Aus-Kette / E-stop chain"</text></label></hbox>

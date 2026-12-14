@@ -1,0 +1,9 @@
+<definition version="0.100.0" type="element" link_type="simple" width="60" height="50" hotspot_x="40" hotspot_y="25"><uuid uuid="{8B2F3D42-6C1E-4A8B-9D22-26A1B2C3D701}"/><names><name lang="en">NO contact 13/14 (vertical)</name><name lang="de">Schließer 13/14</name><name lang="fr">NO contact 13/14</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 retrofit (p15 V2)</informations><description>
+<dynamic_text x="-38" y="-8" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{8B2F3D42-6C1E-4A8B-9D22-26A1B2C3D702}" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<line x1="0" y1="-20" x2="0" y2="-8" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="8" x2="0" y2="20" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="8" x2="-8" y2="-9" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<text x="4" y="-11" text="13" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="4" y="17" text="14" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{8B2F3D42-6C1E-4A8B-9D22-26A1B2C3D711}" name="13" x="0" y="-20" orientation="n" type="Generic"/>
+<terminal uuid="{8B2F3D42-6C1E-4A8B-9D22-26A1B2C3D712}" name="14" x="0" y="20" orientation="s" type="Generic"/></description></definition>

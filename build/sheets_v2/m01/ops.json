@@ -1910,7 +1910,7 @@
 "op": "set_info",
 "element": "$r53",
 "key": "comment",
-"value": "Sync-Bero X -B1, Pull-up -R20 (V4)",
+"value": "Sync-Bero X -B1 (NPN), Pull-up -R20",
 "folio": "$F"
 },
 {
@@ -1980,7 +1980,7 @@
 "op": "set_info",
 "element": "$r55",
 "key": "comment",
-"value": "Sync-Bero Z, Pull-up -R21  (V4)",
+"value": "Sync-Bero Z (NPN), Pull-up -R21",
 "folio": "$F"
 },
 {
@@ -3209,7 +3209,14 @@
 "op": "set_info",
 "element": "$r93",
 "key": "comment",
-"value": "frei / spare",
+"value": "Kühlmittelpumpe Relais -K10 A1 (source 24V)",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$r93",
+"key": "description",
+"value": "=1DA0.E1/1",
 "folio": "$F"
 },
 {
@@ -3237,7 +3244,7 @@
 "op": "set_info",
 "element": "$r94",
 "key": "comment",
-"value": "frei / spare",
+"value": "frei, reserviert Nebel / mist (M7)",
 "folio": "$F"
 },
 {
@@ -3265,7 +3272,14 @@
 "op": "set_info",
 "element": "$r95",
 "key": "comment",
-"value": "frei / spare",
+"value": "LED-Beleuchtung -E1 über X2:12 (source, max. 0,4A)",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$r95",
+"key": "description",
+"value": "=1DA0.E1/1",
 "folio": "$F"
 },
 {
@@ -4615,7 +4629,7 @@
 {
 "op": "add_text",
 "id": "t18",
-"text": "V4  Sync-Beros NPN angenommen: -R20/-R21 2k2 an +24V",
+"text": "V4  (erledigt) Sync-Beros NPN lt. Stückliste: -R20/-R21 nötig",
 "x": 798,
 "y": 659.5,
 "folio": "$F"

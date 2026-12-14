@@ -47,7 +47,7 @@ SHEETS = {
             "\n      / signal direction and active level undocumented, treated as output - vor Anschluss messen / meter before connecting",
             "PRÜFEN / VERIFY: Polarität der Differenzpaare STEP0+/- und DIR0+/- (Oszilloskop) / polarity of differential pairs (scope)",
             "PRÜFEN / VERIFY: GND-Pin von X201 im Flachbandkabel K1040 ermitteln / identify the GND pin number of X201 - X201 Pins 11-15 messen / meter pins 11-15",
-            "PRÜFEN / VERIFY: Bero NPN/PNP (E0) - bei PNP -R20 entfallen / if PNP omit -R20",
+            "Sync-Bero NPN (lt. Stückliste BES 516-343-E0-X): Pull-up -R20 2k2 ½W auf 24VDC-F / NPN per parts list: pull-up required",
         ],
     ),
     "p22": dict(
@@ -71,7 +71,7 @@ SHEETS = {
             "PRÜFEN / VERIFY: SR Z (X201:6) und E-Achse (X201:16) - Signalrichtung und aktiver Pegel nie dokumentiert, als Ausgang angenommen"
             "\n      (orig. 26LS31) / signal direction and active level undocumented, treated as outputs - vor Anschluss messen / meter before connecting",
             "PRÜFEN / VERIFY: Polarität der Differenzpaare STEP1+/- und DIR1+/- (Oszilloskop) / polarity of differential pairs (scope)",
-            "PRÜFEN / VERIFY: Bero NPN/PNP (E0) - bei PNP -R21 entfallen / if PNP omit -R21",
+            "Sync-Bero NPN (lt. Stückliste BES 516-343-E0-X): Pull-up -R21 2k2 ½W auf 24VDC-F / NPN per parts list: pull-up required",
             "PRÜFEN / VERIFY: X201 Pins 11-15 messen / meter pins 11-15",
             "Signal-GND X201 - 7I76EU TB2:1: siehe / see =1DC1.M1 (X-Achse / X axis)",
         ],

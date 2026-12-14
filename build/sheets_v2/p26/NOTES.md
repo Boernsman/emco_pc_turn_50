@@ -1,7 +1,7 @@
 # p26 V2 – Klemmenplan / terminal-strip (V2 Mesa 7I76EU), Blatt 3  (=KLEMME +1DL1, indexrev B)
 
 `gen.py` (V1 copy with V2 data) + `form.py` (unchanged copy of the shared V1 form) → `ops.json`
-(404 ops, all succeed). `./run.sh` regenerates, runs qet_edit and exports png/.
+(412 ops, all succeed). `./run.sh` regenerates, runs qet_edit and exports png/.
 Same form, layout, jumpers and Querverweis column as V1 (cross-refs kept as in V1).
 
 Changed entries (V1 → V2):
@@ -14,6 +14,8 @@ Changed entries (V1 → V2):
 | 26 / 11   | von    | =1DA0.M1-A2-X110:1     | =1DA0.M1-A10-TB6:8 (INPUT7)          |
 | 11 / 4    | nach   | =1DA0.M1-A2-X111:2     | (empty – no V2 equivalent)           |
 | 14 / 5    | nach   | =1DA0.M1-A2-X118:2     | (empty – no V2 equivalent)           |
+| 27 / 12   | von/nach | (free)               | =1DA0.M1-A10-TB5:19 (OUTPUT10) → =1DA0.E1-E1:+ , Querverweis =1DA0.E1/1 |
+| 28 / 13   | von/nach | (free)               | GND (=1DA0.M1/1) → =1DA0.E1-E1:- , Querverweis =1DA0.E1/1 |
 | 6 / 3     | nach   | =1DA0.M1-F3:1          | (empty – -F3 now fed from -G10)      |
 | 8 / 3     | nach   | =1DA0.M1--F1:1         | (empty – -F1 now fed from -G10)      |
 
@@ -37,3 +39,6 @@ Conflict (marked "PRÜFEN / VERIFY" on the sheet):
   E-stop circuit p16 shows -S3:13/14 → X2:10 → -A2-X111:3, with -K1/-K2 on X111:1. The map assigns
   TB6:5 INPUT4 = E-stop chain OK (was X111:1) and TB6:6 INPUT5 = door switch -S3 13/14 (was X111:3).
   V2 follows the signal (door switch) → -A10-TB6:6, not the literal X111:1 → TB6:5 substitution.
+
+Interior lighting (map "Interior lighting"): X2:12/13 feed the LED strip =1DA0.E1 -E1, Bemerkung
+"V2: LED-Beleuchtung / LED lighting". The Bemerkung block note now starts at row 29 (blank lines removed).

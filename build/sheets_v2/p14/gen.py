@@ -52,12 +52,13 @@ def table(x, y, title, widths, heads, rows):
 
 SP = "frei / spare"
 ESTOP, MD, XA, ZA, WZW = "=1DA0.R1/1", "=1DB1.M1/1", "=1DC1.M1/1", "=1DC2.M1/1", "=1DD1.H1/1"
+CONS = "=1DA0.E1/1"
 
 # ------------------------------------------------------------------ inputs (right)
 IN_FN = {0: ("Referenzschalter X / X reference -S1", XA),
-         1: ("Sync-Bero X, -R20 / X sync Bero (V4)", XA),
+         1: ("Sync-Bero X (NPN), -R20 / X sync Bero", XA),
          2: ("Referenzschalter Z / Z reference", ZA),
-         3: ("Sync-Bero Z, -R21 / Z sync Bero (V4)", ZA),
+         3: ("Sync-Bero Z (NPN), -R21 / Z sync Bero", ZA),
          4: ("Not-Aus-Kette OK (-K1/-K2) / E-stop OK", ESTOP),
          5: ("Türschalter -S3 / door switch", ESTOP),
          6: ("Abdeckung (nach -S2) / gear cover", ESTOP),
@@ -87,7 +88,10 @@ OUT_FN = {0: ("WZW Motor vorwärts / turret forward", "source 24V", WZW),
           4: ("E/AMD X1:1 / main drive enable (V1)", "sink -R13", MD),
           5: ("E/AMD-NEG X1:2, invertiert / inv. (V1)", "sink -R14", MD),
           6: ("SR M X1:13 / SR M (V1)", "sink -R15", MD),
-          7: ("SR M-NEG X1:14, invertiert / inv. (V1)", "sink -R16", MD)}
+          7: ("SR M-NEG X1:14, invertiert / inv. (V1)", "sink -R16", MD),
+          8: ("Kühlmittelpumpe -K10 / coolant pump (M8/M9)", "source 24V", CONS),
+          9: ("reserviert Nebel / reserved mist (M7)", "", ""),
+          10: ("LED-Licht -E1 / LED light (max. 0,4 A)", "source 24V", CONS)}
 outrows = []
 for n in range(16):
     term = "TB6:%d" % (n + 17) if n < 8 else "TB5:%d" % (n + 9)
@@ -135,7 +139,7 @@ RN = ["PRÜFEN / VERIFY:",
       "      angenommen - vor Anschluss an Originalsteuerung messen",
       "V2  INPUT10/11 NI, IA MD: Richtung Antrieb -> Steuerung angenommen",
       "V3  Polarität aller Diff.-Paare (+/-) mit Oszilloskop prüfen",
-      "V4  Sync-Beros NPN angenommen: Pull-up -R20/-R21 2k2 1/2W an +24V",
+      "V4  (erledigt) Sync-Beros NPN lt. Stückliste: Pull-up -R20/-R21 nötig",
       "V5  -A11 Optokoppler 5V->24V (Schwelle 60% VFIELD = 14,4V):",
       "      Strobe-Frequenz prüfen (>= 1 kHz)",
       "V6  INPUT4-7 vom ungeregelten X2-Bus: Spannung <= 28 V messen",

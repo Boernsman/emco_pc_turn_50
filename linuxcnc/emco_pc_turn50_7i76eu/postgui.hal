@@ -5,6 +5,10 @@
 net belt2-selected pyvcp.belt.belt2 => mux-belt.sel0
 net belt3-selected pyvcp.belt.belt3 => mux-belt.sel1
 
+# interior LED strip (OUTPUT10) and coolant (OUTPUT8)
+net work-light     pyvcp.light
+net coolant-flood  => pyvcp.coolant
+
 # safety
 net estop-chain-ok   => pyvcp.estop-ok
 net estop-s1-aux     => pyvcp.estop-s1

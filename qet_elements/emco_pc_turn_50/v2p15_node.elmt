@@ -1,0 +1,7 @@
+<definition version="0.100.0" type="element" link_type="simple" width="20" height="20" hotspot_x="10" hotspot_y="10"><uuid uuid="{8B2F3D42-6C1E-4A8B-9D22-26A1B2C3D801}"/><names><name lang="en">Junction on a bus line (branch down)</name><name lang="de">Abzweig</name><name lang="fr">Junction</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 retrofit (p15 V2)</informations><description>
+<line x1="-10" y1="0" x2="10" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="0" x2="0" y2="10" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<ellipse x="-2" y="-2" width="4" height="4" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="true"/>
+<terminal uuid="{8B2F3D42-6C1E-4A8B-9D22-26A1B2C3D811}" name="w" x="-10" y="0" orientation="w" type="Generic"/>
+<terminal uuid="{8B2F3D42-6C1E-4A8B-9D22-26A1B2C3D812}" name="e" x="10" y="0" orientation="e" type="Generic"/>
+<terminal uuid="{8B2F3D42-6C1E-4A8B-9D22-26A1B2C3D813}" name="s" x="0" y="10" orientation="s" type="Generic"/></description></definition>

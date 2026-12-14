@@ -89,6 +89,17 @@ map, Power).
 | X3:4 | STROBE | `-A11` K1 IN+ → OUT1 → TB6:9 INPUT8 |
 | X3:5 | SYNC | `-A11` K2 IN+ → OUT2 → TB6:10 INPUT9 |
 
+## Coolant pump and LED lighting (=1DA0.E1)
+
+| From | To | Note |
+|---|---|---|
+| 7I76EU TB5:17 OUTPUT8 (sourcing) | `-K10` A1 | coil; A2 → GND bus |
+| 230 VAC L (p15 bus, after -S2) → `-F11` → `-K10` 13/14 | `=1DA0.C1-X1:7` → `-M3` | pump L |
+| N bus | `=1DA0.C1-X1:8` → `-M3` | pump N |
+| PE rail | `=1+1DL1-PE:6` → `-M3` PE | |
+| 7I76EU TB5:19 OUTPUT10 (sourcing, ≤ 400 mA) | `=1DA0.M1-X2:12` → `-E1` + | LED strip |
+| GND bus | `=1DA0.M1-X2:13` → `-E1` − | |
+
 ## Power
 
 | From | To |
