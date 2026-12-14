@@ -12,18 +12,31 @@ LinuxCNC **2.9.1 or newer** (first version with 7I76EU support). The card shows 
 | `turret.hal` + `emco_turret.comp` | tool turret sequencing (realtime component) |
 | `postgui.hal` | empty, for a status panel |
 | `tool.tbl` | 6 turret stations |
+| `setup.sh` | PC setup: packages, network port, card check, config install |
 
 ## Install
 
+On the LinuxCNC PC (LinuxCNC 2.9.1+ ISO, Debian 12), with the 7I76EU powered and cabled to its own network port:
+
 ```sh
-cp -r emco_pc_turn50_7i76eu ~/linuxcnc/configs/
-cd ~/linuxcnc/configs/emco_pc_turn50_7i76eu
-sudo halcompile --install emco_turret.comp
-# PC: dedicated NIC 192.168.1.100/24, then
-ping 192.168.1.121
-mesaflash --device 7i76eu --addr 192.168.1.121 --readhmid
-linuxcnc emco_pc_turn50_7i76eu.ini
+git clone https://github.com/Boernsman/emco_pc_turn_50.git
+cd emco_pc_turn_50/linuxcnc/emco_pc_turn50_7i76eu
+ip -br link                      # find the port the 7I76EU is plugged into
+./setup.sh --iface enp3s0        # your interface name; --dry-run shows what it would do
 ```
+
+`setup.sh` checks the LinuxCNC version, installs `mesaflash` and `linuxcnc-uspace-dev`, gives the port
+192.168.1.100/24 (NetworkManager connection `mesa-7i76eu`, no gateway, interrupt coalescing off), pings the card
+and reads its firmware, copies this config to `~/linuxcnc/configs/emco_pc_turn50_7i76eu` and compiles the turret
+component. It asks before touching an existing connection or config. Then:
+
+```sh
+latency-histogram --nobase --sbinterval 25000      # 10 min; worst case far below the 1 ms servo period
+linuxcnc ~/linuxcnc/configs/emco_pc_turn50_7i76eu/emco_pc_turn50_7i76eu.ini   # bench start, machine NOT connected
+```
+
+The firmware check should show 5 step generators, 1 encoder and 1 smart-serial channel; otherwise flash the
+standard image from Mesa's `7i76eu.zip` (`mesaflash --device 7i76eu --addr 192.168.1.121 --write <file>.bin`).
 
 ## Signal summary (7I76EU → machine)
 

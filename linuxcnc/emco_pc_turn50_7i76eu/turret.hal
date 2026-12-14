@@ -9,11 +9,11 @@ setp emco-turret.0.lock-time [TURRET]LOCK_TIME
 setp emco-turret.0.timeout   [TURRET]TIMEOUT
 
 # decoder via level converter -A11 K1/K2
-net turret-strobe  [HOSTMOT2]BOARD.7i76.0.0.input-08 => emco-turret.0.strobe
-net turret-sync    [HOSTMOT2]BOARD.7i76.0.0.input-09 => emco-turret.0.sync
+net turret-strobe  [HOSTMOT2](BOARD).7i76.0.0.input-08 => emco-turret.0.strobe
+net turret-sync    [HOSTMOT2](BOARD).7i76.0.0.input-09 => emco-turret.0.sync
 
 # motor forward relay on the turret board (OUTPUT0, sourcing 24 V)
-net turret-fwd     emco-turret.0.fwd => [HOSTMOT2]BOARD.7i76.0.0.output-00
+net turret-fwd     emco-turret.0.fwd => [HOSTMOT2](BOARD).7i76.0.0.output-00
 
 # tool-change handshake
 net tool-prep-loop iocontrol.0.tool-prepare     => iocontrol.0.tool-prepared
