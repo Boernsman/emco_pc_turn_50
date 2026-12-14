@@ -1,0 +1,69 @@
+# LinuxCNC configuration – EMCO PC Turn 50 with Mesa 7I76EU
+
+Matches the wiring in `EMCO_PC_Turn_50_Retrofit_Mesa7I76EU.qet` and `build/MESA_7I76EU_SIGNALMAP.md`.
+LinuxCNC **2.9.1 or newer** (first version with 7I76EU support). The card shows up as board
+`7i76e`, so every HAL name starts with `hm2_7i76e.0.` — checked against a real 7I76EU
+`halcmd show all hm2` dump, including the 7I76EU-only parameters `output_source`, `output_sink`, `spinmode`.
+
+| File | Content |
+|---|---|
+| `emco_pc_turn50_7i76eu.ini` | machine: X radius 0..48 mm, Z −228..0 mm, lathe display, 7I76EU at 192.168.1.121 |
+| `emco_pc_turn50_7i76eu.hal` | hostmot2/hm2_eth, stepgens X/Z/spindle, encoder, E-stop monitoring, output modes |
+| `turret.hal` + `emco_turret.comp` | tool turret sequencing (realtime component) |
+| `postgui.hal` | empty, for a status panel |
+| `tool.tbl` | 6 turret stations |
+
+## Install
+
+```sh
+cp -r emco_pc_turn50_7i76eu ~/linuxcnc/configs/
+cd ~/linuxcnc/configs/emco_pc_turn50_7i76eu
+sudo halcompile --install emco_turret.comp
+# PC: dedicated NIC 192.168.1.100/24, then
+ping 192.168.1.121
+mesaflash --device 7i76eu --addr 192.168.1.121 --readhmid
+linuxcnc emco_pc_turn50_7i76eu.ini
+```
+
+## Signal summary (7I76EU → machine)
+
+| 7I76EU | HAL | Machine |
+|---|---|---|
+| TB2 STEP0/DIR0 | stepgen.00 | X stepper board X201 CK X / DIR X (differential) |
+| TB2 STEP1/DIR1 | stepgen.01 | Z X201 CK Z / DIR Z |
+| TB2 STEP2/DIR2 | stepgen.02 (velocity mode) | main drive FRC CLK MD / DIR MD |
+| TB3 ENCA+/IDX+ | encoder.00 (counter mode) | spindle encoder STROBE / SYNC |
+| INPUT0 / 2 | joint.0/1.home-sw-in | X / Z reference switch |
+| INPUT1 / 3 | x/z-sync-bero (unused) | sync Beros (NPN, pull-ups -R20/-R21) |
+| INPUT4 | iocontrol.0.emc-enable-in | E-stop chain OK (K1/K2) – monitored only |
+| INPUT5/6/7 | door-closed, gearcover-closed, estop-s1-aux | status |
+| INPUT8/9 | emco-turret.0.strobe/sync | turret decoder via optocoupler -A11 |
+| INPUT10/11 | drive-ni, drive-ia-md | main drive status via -A11 |
+| OUTPUT0 (sourcing) | emco-turret.0.fwd | turret relay (motor forward) |
+| OUTPUT1 (sinking + pull-up) | drives-enable | E-Achse X201:16 |
+| OUTPUT2/3 | fixed | SR X / SR Z |
+| OUTPUT4/5 | spindle-on / inverted | E/AMD / E/AMD-NEG |
+| OUTPUT6/7 | fixed | SR M / SR M-NEG |
+
+## VERIFY before connecting anything
+
+These came from 30-year-old drawings with undocumented signal semantics. Do them in order:
+
+1. **Meter X201 (stepper board) and X1 (main drive) against a still-running original controller** if
+   possible: direction and active level of SR X, SR Z, E-Achse, E/AMD, SR M, NI, IA MD; polarity of
+   every CK/DIR/CLK pair; the X201 GND pin (not shown in the scans). Adjust `output-NN-invert` and the fixed
+   `setp output-02/03/06/07` values in the HAL file.
+2. **Bench test** the 7I76EU alone: ping, `--readhmid`, LinuxCNC starts, scope STEP/DIR pairs, toggle every
+   output with `halcmd setp` and measure 0/5 V on the pull-up lines (sinking outputs only!).
+3. **Inputs**: toggle every switch and Bero by hand and watch `halshow`. Confirm the Beros are NPN (Balluff
+   "E0"); with PNP remove -R20/-R21. Confirm the -A11 optocoupler is fast enough for STROBE.
+4. **One axis at a time**, low speed, hand on E-stop: direction (`SCALE` sign), then `SCALE` (placeholder
+   1000 steps/mm) with a dial indicator over ≥ 40 mm.
+5. **Velocity/acceleration**: raise until a stall, back off 30 % — 5-phase steppers lose steps silently.
+6. **Homing** direction and the soft limits (X −0.5..48, Z −228..0.5 are placeholders).
+7. **Spindle**: `[SPINDLE_0]SCALE` = CLK pulses per spindle revolution at the fitted belt step (measure with a
+   tachometer per belt step); encoder `ENCODER_SCALE` = STROBE pulses per revolution; index once per rev.
+8. **Turret**: scope STROBE/SYNC while indexing by hand to confirm the assumption in `emco_turret.comp`
+   (one STROBE per station, SYNC at station 1), then `STATIONS`, `LOCK_TIME`, `TIMEOUT`.
+
+The E-stop chain is hardwired (S1/S2/S3 → K1/K2) and must stay that way: LinuxCNC only reads it.

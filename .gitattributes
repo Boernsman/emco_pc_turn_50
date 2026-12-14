@@ -1,0 +1,7 @@
+*.stl  binary
+*.step binary
+*.sc   binary
+*.pdf  binary
+*.png  binary
+*.qet  text eol=lf
+*.elmt text eol=lf

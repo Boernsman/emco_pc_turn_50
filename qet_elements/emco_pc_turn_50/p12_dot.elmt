@@ -1,0 +1,6 @@
+<definition version="0.100.0" type="element" link_type="simple" width="10" height="10" hotspot_x="5" hotspot_y="5"><uuid uuid="{53F70CAE-04B2-411B-9B8F-C2A920816B4A}"/><names><name lang="en">Junction point</name><name lang="de">Verbindungspunkt</name><name lang="fr">Junction point</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation (p12)</informations><description>
+<ellipse x="-2" y="-2" width="4" height="4" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="true"/>
+<terminal uuid="{B5B62829-DDAA-4F53-BD0D-617593B104A0}" name="n" x="0" y="0" orientation="n" type="Generic"/>
+<terminal uuid="{F4CAD78B-8221-456F-867A-3EB5142823EB}" name="s" x="0" y="0" orientation="s" type="Generic"/>
+<terminal uuid="{C1E9AC60-2CEF-4212-8542-1A555B2C7A63}" name="e" x="0" y="0" orientation="e" type="Generic"/>
+<terminal uuid="{91C8D597-F03D-4CD9-862A-E56B7A3A0E24}" name="w" x="0" y="0" orientation="w" type="Generic"/></description></definition>

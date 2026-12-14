@@ -1,0 +1,7 @@
+<definition version="0.100.0" type="element" link_type="simple" width="20" height="20" hotspot_x="10" hotspot_y="10"><uuid uuid="{27B86358-48B7-44E3-B2FA-E4AA98E31EE8}"/><names><name lang="en">Terminal point (open circle)</name><name lang="de">Klemmpunkt</name><name lang="fr">Terminal point (open circle)</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation (p16)</informations><description>
+<dynamic_text x="4" y="-17" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{819AF500-E446-4927-8C70-86388347D88B}" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<ellipse x="-3" y="-3" width="6" height="6" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<terminal uuid="{261B9325-0986-4090-9158-E4C8F91554C1}" name="n" x="0" y="-3" orientation="n" type="Generic"/>
+<terminal uuid="{FA2E99EE-62DE-4989-B4B8-0F9777026DE9}" name="s" x="0" y="3" orientation="s" type="Generic"/>
+<terminal uuid="{D7A88F1C-1ED9-4A3F-804B-1ADA71ABB4B9}" name="e" x="3" y="0" orientation="e" type="Generic"/>
+<terminal uuid="{14D11537-8ABA-4609-A545-36FF7709B28D}" name="w" x="-3" y="0" orientation="w" type="Generic"/></description></definition>

@@ -1,0 +1,6 @@
+T1 P1 X0 Z0 D0 I0 J0 Q1 ;station 1 external
+T2 P2 X0 Z0 D0 I0 J0 Q1 ;station 2 internal (boring bar)
+T3 P3 X0 Z0 D0 I0 J0 Q1 ;station 3 external
+T4 P4 X0 Z0 D0 I0 J0 Q1 ;station 4 internal (boring bar)
+T5 P5 X0 Z0 D0 I0 J0 Q1 ;station 5 external
+T6 P6 X0 Z0 D0 I0 J0 Q1 ;station 6 internal (boring bar)

@@ -1,0 +1,408 @@
+{
+ "commands": [
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      -22.4,
+      -5.4,
+      2
+     ],
+     [
+      193.5,
+      -5.4,
+      2
+     ],
+     [
+      -22.4,
+      107.0,
+      2
+     ],
+     [
+      193.5,
+      107.0,
+      2
+     ]
+    ],
+    "radius": "rr",
+    "name": "PlateCorners"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-(cxl + wall + ear/2)",
+     "12 mm",
+     "T"
+    ],
+    "diameter": 5.5,
+    "name": "MountHole1"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-(cxl + wall + ear/2)",
+     "bh - 12 mm",
+     "T"
+    ],
+    "diameter": 5.5,
+    "name": "MountHole2"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "bw + cxr + wall + ear/2",
+     "12 mm",
+     "T"
+    ],
+    "diameter": 5.5,
+    "name": "MountHole3"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "bw + cxr + wall + ear/2",
+     "bh - 12 mm",
+     "T"
+    ],
+    "diameter": 5.5,
+    "name": "MountHole4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "bw + cxl + cxr + 2*wall",
+    "width": "bh + 2*cy + 2*wall",
+    "height": "hin + wall",
+    "corner": [
+     "-(cxl + wall)",
+     "-(cy + wall)",
+     "T"
+    ],
+    "body_name": "Cover",
+    "operation": "new",
+    "name": "CoverBlank"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "body": "Cover",
+    "edges": [
+     [
+      -12.4,
+      -5.4,
+      20
+     ],
+     [
+      183.5,
+      -5.4,
+      20
+     ],
+     [
+      -12.4,
+      107.0,
+      20
+     ],
+     [
+      183.5,
+      107.0,
+      20
+     ]
+    ],
+    "radius": 4,
+    "name": "CoverCorners"
+   }
+  },
+  {
+   "command": "solid.shell",
+   "params": {
+    "body": "Cover",
+    "faces": [
+     [
+      80,
+      50,
+      4
+     ]
+    ],
+    "thickness": "wall",
+    "name": "CoverShell"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-6 mm",
+     "30 mm",
+     "T + hin + wall"
+    ],
+    "diameter": 3.4,
+    "depth": "wall + 0.5 mm",
+    "name": "CoverScrew1"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "-6 mm",
+     "65 mm",
+     "T + hin + wall"
+    ],
+    "diameter": 3.4,
+    "depth": "wall + 0.5 mm",
+    "name": "CoverScrew2"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "bw + cxr - 5 mm",
+     "12 mm",
+     "T + hin + wall"
+    ],
+    "diameter": 3.4,
+    "depth": "wall + 0.5 mm",
+    "name": "CoverScrew3"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     "bw + cxr - 5 mm",
+     "bh - 12 mm",
+     "T + hin + wall"
+    ],
+    "diameter": 3.4,
+    "depth": "wall + 0.5 mm",
+    "name": "CoverScrew4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": "bh - 12 mm",
+    "height": "wall + 2 mm",
+    "center": [
+     "2.725 in",
+     "bh/2",
+     "T + hin + wall/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cover"
+    ],
+    "name": "Window_TB2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": "bh - 12 mm",
+    "height": "wall + 2 mm",
+    "center": [
+     "3.65 in",
+     "bh/2",
+     "T + hin + wall/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cover"
+    ],
+    "name": "Window_TB3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": "bh - 12 mm",
+    "height": "wall + 2 mm",
+    "center": [
+     "4.525 in",
+     "bh/2",
+     "T + hin + wall/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cover"
+    ],
+    "name": "Window_TB1_TB4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": "bh - 12 mm",
+    "height": "wall + 2 mm",
+    "center": [
+     "5.45 in",
+     "bh/2",
+     "T + hin + wall/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cover"
+    ],
+    "name": "Window_TB5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 18,
+    "width": "bh - 12 mm",
+    "height": "wall + 2 mm",
+    "center": [
+     "6.325 in",
+     "bh/2",
+     "T + hin + wall/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cover"
+    ],
+    "name": "Window_TB6"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 3,
+    "width": 50,
+    "height": "wall + 2 mm",
+    "center": [
+     12,
+     "bh/2",
+     "T + hin + wall/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cover"
+    ],
+    "name": "Vent1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 3,
+    "width": 50,
+    "height": "wall + 2 mm",
+    "center": [
+     19,
+     "bh/2",
+     "T + hin + wall/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cover"
+    ],
+    "name": "Vent2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 3,
+    "width": 50,
+    "height": "wall + 2 mm",
+    "center": [
+     26,
+     "bh/2",
+     "T + hin + wall/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cover"
+    ],
+    "name": "Vent3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 3,
+    "width": 50,
+    "height": "wall + 2 mm",
+    "center": [
+     33,
+     "bh/2",
+     "T + hin + wall/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cover"
+    ],
+    "name": "Vent4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 3,
+    "width": 50,
+    "height": "wall + 2 mm",
+    "center": [
+     40,
+     "bh/2",
+     "T + hin + wall/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cover"
+    ],
+    "name": "Vent5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "wall + 2 mm",
+    "width": 18,
+    "height": 17,
+    "center": [
+     "-(cxl + wall/2)",
+     "3.552 in",
+     "T + hs + tp + 8 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Cover"
+    ],
+    "name": "RJ45_Cutout"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "bw",
+    "width": "bh",
+    "height": "tp",
+    "corner": [
+     0,
+     0,
+     "T + hs"
+    ],
+    "body_name": "PCB_7I76EU_ref",
+    "operation": "new",
+    "name": "PCB_ref"
+   }
+  }
+ ]
+}

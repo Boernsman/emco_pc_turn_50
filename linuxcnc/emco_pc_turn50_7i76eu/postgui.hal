@@ -1,0 +1,4 @@
+# Post-GUI HAL file (loaded after the GUI). Add pyVCP/GladeVCP connections here.
+# Useful signals for a status panel: estop-chain-ok, door-closed, gearcover-closed, estop-s1-aux,
+# x-sync-bero, z-sync-bero, drive-ni, drive-ia-md, turret-strobe, turret-sync,
+# emco-turret.0.station / .referenced / .fault, spindle-at-speed.

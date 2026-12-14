@@ -1,0 +1,7 @@
+<definition version="0.100.0" type="element" link_type="simple" width="30" height="30" hotspot_x="10" hotspot_y="10"><uuid uuid="{E355247A-73FA-41F0-B124-295F39714067}"/><names><name lang="en">Connector pin (corner)</name><name lang="de">Steckerkontakt Ecke</name><name lang="fr">Connector pin (corner)</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation (p18)</informations><description>
+<dynamic_text x="5" y="-12" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{CF289EBB-34E0-4F0D-8D4A-4FFD1810FCEC}" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<line x1="-10" y1="0" x2="-3" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="3" x2="0" y2="10" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<ellipse x="-3" y="-3" width="6" height="6" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<terminal uuid="{79FCEA3D-C321-456C-AE7B-2DA3659FE000}" name="w" x="-10" y="0" orientation="w" type="Generic"/>
+<terminal uuid="{B8158B05-050D-405B-8CCE-77F719BE63C9}" name="s" x="0" y="10" orientation="s" type="Generic"/></description></definition>

@@ -1,0 +1,6 @@
+#!/bin/bash
+# Wrapper around QElectroTech's bundled MCP helper.  Usage: tools/qet <tool> '<json>'   (or  tools/qet <tool> - < file.json)
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export QET_ENABLE_SCRIPTING=1 QET_MCP_WORKSPACE="$ROOT" QET_SCRIPT_TIMEOUT_MS=600000
+export QET_MCP_ELEMENTS=/Applications/qelectrotech.app/Contents/Resources/elements
+exec python3 /Applications/qelectrotech.app/Contents/Resources/mcp/qet_mcp.py --call "$@"

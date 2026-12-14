@@ -1,0 +1,8 @@
+<definition version="0.100.0" type="element" link_type="simple" width="120" height="40" hotspot_x="10" hotspot_y="10"><uuid uuid="{F1417290-32BD-4A17-8D07-3607DD7B2A46}"/><names><name lang="en">PE rail</name><name lang="de">PE-Schiene</name><name lang="fr">PE rail</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>
+<dynamic_text x="9" y="-16" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{FEAC9C7F-85B2-46E1-A946-B1BA2B94AE54}" font="Liberation Sans,8,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<rect x="-6" y="0" width="12" height="24" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<ellipse x="-3" y="3" width="6" height="6" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<ellipse x="-3" y="14" width="6" height="6" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<text x="14" y="10" text="PE-SCHIENE" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="14" y="19" text="protective earth terminal" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{9058E1FE-05F3-4F20-B8E0-F24B07BD5CC7}" name="PE" x="0" y="0" orientation="n" type="Generic"/></description></definition>

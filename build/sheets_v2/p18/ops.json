@@ -1,0 +1,2240 @@
+[
+{
+"op": "add_folio",
+"id": "F"
+},
+{
+"op": "set_folio_border",
+"folio": "$F",
+"property": "columns",
+"value": "8"
+},
+{
+"op": "set_folio_border",
+"folio": "$F",
+"property": "column-width",
+"value": "150"
+},
+{
+"op": "set_folio_border",
+"folio": "$F",
+"property": "rows",
+"value": "5"
+},
+{
+"op": "set_folio_border",
+"folio": "$F",
+"property": "row-height",
+"value": "150"
+},
+{
+"op": "set_folio_border",
+"folio": "$F",
+"property": "display-rows",
+"value": "false"
+},
+{
+"op": "set_conductor_default",
+"folio": "$F",
+"property": "displaytext",
+"value": "false"
+},
+{
+"op": "set_folio",
+"folio": "$F",
+"property": "title",
+"value": "HAUPTANTRIEB STEUERUNG / MAIN DRIVE CONTROLLE (V2 Mesa 7I76EU)"
+},
+{
+"op": "set_folio",
+"folio": "$F",
+"property": "author",
+"value": "Schörghofer"
+},
+{
+"op": "set_folio",
+"folio": "$F",
+"property": "plant",
+"value": "=1DB1.M1"
+},
+{
+"op": "set_folio",
+"folio": "$F",
+"property": "locmach",
+"value": "+1DL1"
+},
+{
+"op": "set_folio",
+"folio": "$F",
+"property": "folio",
+"value": "1"
+},
+{
+"op": "set_folio",
+"folio": "$F",
+"property": "filename",
+"value": "A6./PC/ST/D"
+},
+{
+"op": "set_folio",
+"folio": "$F",
+"property": "indexrev",
+"value": "B"
+},
+{
+"op": "add_element",
+"id": "xgnd",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p18_xref_left.elmt",
+"x": 110,
+"y": 170
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$xgnd",
+"label": "GND"
+},
+{
+"op": "add_element",
+"id": "x2_4",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p18_pin_corner.elmt",
+"x": 180,
+"y": 170
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x2_4",
+"label": "4"
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "=1DA0.M1",
+"x": 112,
+"y": 140
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "-X2",
+"x": 150,
+"y": 174
+},
+{
+"op": "add_element",
+"id": "xha",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p18_xref_left.elmt",
+"x": 110,
+"y": 270
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$xha",
+"label": "HA/=1DA0.R1/1.3"
+},
+{
+"op": "add_shape",
+"id": "bA1",
+"folio": "$F",
+"shape": "rectangle",
+"x1": 110,
+"y1": 330,
+"x2": 620,
+"y2": 460
+},
+{
+"op": "set_shape",
+"folio": "$F",
+"index": "$bA1",
+"property": "line-style",
+"value": "dashed"
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "Y4A 400 000",
+"x": 330,
+"y": 375
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "<4>",
+"x": 136,
+"y": 364
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "<1>",
+"x": 370,
+"y": 305
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "=.U1",
+"x": 86,
+"y": 388
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "-A1",
+"x": 90,
+"y": 404
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "=.D1/1.2",
+"x": 74,
+"y": 420
+},
+{
+"op": "add_element",
+"id": "x4_3",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 140,
+"y": 330
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x4_3",
+"label": "3"
+},
+{
+"op": "add_element",
+"id": "x4_2",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 180,
+"y": 330
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x4_2",
+"label": "2"
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "=.U1",
+"x": 118,
+"y": 290
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "-A1-X4",
+"x": 90,
+"y": 307
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$xgnd",
+"from_terminal": 0,
+"to": "$x2_4",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x2_4",
+"from_terminal": 1,
+"to": "$x4_2",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$xha",
+"from_terminal": 0,
+"to": "$x4_3",
+"to_terminal": 0
+},
+{
+"op": "add_element",
+"id": "x1_1",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 140,
+"y": 460
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x1_1",
+"label": "1"
+},
+{
+"op": "add_element",
+"id": "a10_1",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 140,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$a10_1",
+"label": "TB6:21"
+},
+{
+"op": "add_element",
+"id": "pd1",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p18_dot.elmt",
+"x": 140,
+"y": 530
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x1_1",
+"from_terminal": 1,
+"to": "$pd1",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$pd1",
+"from_terminal": 1,
+"to": "$a10_1",
+"to_terminal": 0
+},
+{
+"op": "add_element",
+"id": "x1_2",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 300,
+"y": 460
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x1_2",
+"label": "2"
+},
+{
+"op": "add_element",
+"id": "a10_2",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 300,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$a10_2",
+"label": "TB6:22"
+},
+{
+"op": "add_element",
+"id": "pd2",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p18_dot.elmt",
+"x": 300,
+"y": 530
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x1_2",
+"from_terminal": 1,
+"to": "$pd2",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$pd2",
+"from_terminal": 1,
+"to": "$a10_2",
+"to_terminal": 0
+},
+{
+"op": "add_element",
+"id": "x1_3",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 340,
+"y": 460
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x1_3",
+"label": "3"
+},
+{
+"op": "add_element",
+"id": "a10_3",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 340,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$a10_3",
+"label": "TB2:17"
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x1_3",
+"from_terminal": 1,
+"to": "$a10_3",
+"to_terminal": 0
+},
+{
+"op": "add_element",
+"id": "x1_4",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 380,
+"y": 460
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x1_4",
+"label": "4"
+},
+{
+"op": "add_element",
+"id": "a10_4",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 380,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$a10_4",
+"label": "TB2:16"
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x1_4",
+"from_terminal": 1,
+"to": "$a10_4",
+"to_terminal": 0
+},
+{
+"op": "add_element",
+"id": "x1_7",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 420,
+"y": 460
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x1_7",
+"label": "7"
+},
+{
+"op": "add_element",
+"id": "a10_7",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 420,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$a10_7",
+"label": "TB2:15"
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x1_7",
+"from_terminal": 1,
+"to": "$a10_7",
+"to_terminal": 0
+},
+{
+"op": "add_element",
+"id": "x1_8",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 460,
+"y": 460
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x1_8",
+"label": "8"
+},
+{
+"op": "add_element",
+"id": "a10_8",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 460,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$a10_8",
+"label": "TB2:14"
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x1_8",
+"from_terminal": 1,
+"to": "$a10_8",
+"to_terminal": 0
+},
+{
+"op": "add_element",
+"id": "x1_9",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 500,
+"y": 460
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x1_9",
+"label": "9"
+},
+{
+"op": "add_element",
+"id": "a10_9",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 500,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$a10_9",
+"label": "TB6:11"
+},
+{
+"op": "add_element",
+"id": "x1_10",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 540,
+"y": 460
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x1_10",
+"label": "10"
+},
+{
+"op": "add_element",
+"id": "x1_11",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 580,
+"y": 460
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x1_11",
+"label": "11"
+},
+{
+"op": "add_element",
+"id": "a10_11",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 580,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$a10_11",
+"label": "TB6:12"
+},
+{
+"op": "add_element",
+"id": "x1_12",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 620,
+"y": 460
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x1_12",
+"label": "12"
+},
+{
+"op": "add_element",
+"id": "a10_12",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 620,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$a10_12",
+"label": "TB2:13"
+},
+{
+"op": "add_element",
+"id": "gd",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p18_dot.elmt",
+"x": 620,
+"y": 480
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x1_12",
+"from_terminal": 1,
+"to": "$gd",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$gd",
+"from_terminal": 1,
+"to": "$a10_12",
+"to_terminal": 0
+},
+{
+"op": "add_element",
+"id": "x1_13",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 660,
+"y": 460
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x1_13",
+"label": "13"
+},
+{
+"op": "add_element",
+"id": "a10_13",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 660,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$a10_13",
+"label": "TB6:23"
+},
+{
+"op": "add_element",
+"id": "pd13",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p18_dot.elmt",
+"x": 660,
+"y": 530
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x1_13",
+"from_terminal": 1,
+"to": "$pd13",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$pd13",
+"from_terminal": 1,
+"to": "$a10_13",
+"to_terminal": 0
+},
+{
+"op": "add_element",
+"id": "x1_14",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 820,
+"y": 460
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x1_14",
+"label": "14"
+},
+{
+"op": "add_element",
+"id": "a10_14",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 820,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$a10_14",
+"label": "TB6:24"
+},
+{
+"op": "add_element",
+"id": "pd14",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p18_dot.elmt",
+"x": 820,
+"y": 530
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x1_14",
+"from_terminal": 1,
+"to": "$pd14",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$pd14",
+"from_terminal": 1,
+"to": "$a10_14",
+"to_terminal": 0
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "NI-NEG n.c.",
+"x": 510,
+"y": 468
+},
+{
+"op": "add_shape",
+"id": "bA11",
+"folio": "$F",
+"shape": "rectangle",
+"x1": 470,
+"y1": 500,
+"x2": 612,
+"y2": 580
+},
+{
+"op": "set_shape",
+"folio": "$F",
+"index": "$bA11",
+"property": "line-style",
+"value": "dashdot"
+},
+{
+"op": "add_element",
+"id": "k3i",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 500,
+"y": 500
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$k3i",
+"label": "K3+"
+},
+{
+"op": "add_element",
+"id": "k4i",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 580,
+"y": 500
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$k4i",
+"label": "K4+"
+},
+{
+"op": "add_element",
+"id": "kim",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 600,
+"y": 500
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$kim",
+"label": "IN-"
+},
+{
+"op": "add_element",
+"id": "k3o",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 500,
+"y": 580
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$k3o",
+"label": "OUT3"
+},
+{
+"op": "add_element",
+"id": "k4o",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 580,
+"y": 580
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$k4o",
+"label": "OUT4"
+},
+{
+"op": "add_element",
+"id": "kp",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 530,
+"y": 580
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$kp",
+"label": "+24V"
+},
+{
+"op": "add_element",
+"id": "kg",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 560,
+"y": 580
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$kg",
+"label": "0V"
+},
+{
+"op": "add_element",
+"id": "cim",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p23_corner.elmt",
+"x": 600,
+"y": 480
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$k4i",
+"index": 0,
+"property": "x",
+"value": "-21"
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$k3o",
+"index": 0,
+"property": "x",
+"value": "-28"
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x1_9",
+"from_terminal": 1,
+"to": "$k3i",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x1_11",
+"from_terminal": 1,
+"to": "$k4i",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$kim",
+"from_terminal": 0,
+"to": "$cim",
+"to_terminal": 1
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$cim",
+"from_terminal": 2,
+"to": "$gd",
+"to_terminal": 3
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$k3o",
+"from_terminal": 1,
+"to": "$a10_9",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$k4o",
+"from_terminal": 1,
+"to": "$a10_11",
+"to_terminal": 0
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "=1DA0.M1 -A11",
+"x": 474,
+"y": 509
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "Opto 5V/24V PNP",
+"x": 474,
+"y": 522
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "+24V/0V: =1DA0.M1/1",
+"x": 474,
+"y": 535
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "K1,K2: =1DD1.H1/1",
+"x": 474,
+"y": 548
+},
+{
+"op": "add_element",
+"id": "a10_TB2:18",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 220,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$a10_TB2:18",
+"label": "TB2:18"
+},
+{
+"op": "add_element",
+"id": "v518",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p18_dot.elmt",
+"x": 220,
+"y": 590
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$v518",
+"from_terminal": 1,
+"to": "$a10_TB2:18",
+"to_terminal": 0
+},
+{
+"op": "add_element",
+"id": "c1R13",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p23_corner.elmt",
+"x": 180,
+"y": 530
+},
+{
+"op": "add_element",
+"id": "R13",
+"folio": "$F",
+"path": "common://10_electric/10_allpole/395_electronics_semiconductors/01_resistors/resistance.elmt",
+"x": 180,
+"y": 560
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$R13",
+"label": "-R13"
+},
+{
+"op": "add_element",
+"id": "c2R13",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p23_corner.elmt",
+"x": 180,
+"y": 590
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$pd1",
+"from_terminal": 2,
+"to": "$c1R13",
+"to_terminal": 3
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$c1R13",
+"from_terminal": 1,
+"to": "$R13",
+"to_terminal": 1
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$R13",
+"from_terminal": 0,
+"to": "$c2R13",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$c2R13",
+"from_terminal": 2,
+"to": "$v518",
+"to_terminal": 3
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "2k2",
+"x": 186,
+"y": 563
+},
+{
+"op": "add_element",
+"id": "c1R14",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p23_corner.elmt",
+"x": 260,
+"y": 530
+},
+{
+"op": "add_element",
+"id": "R14",
+"folio": "$F",
+"path": "common://10_electric/10_allpole/395_electronics_semiconductors/01_resistors/resistance.elmt",
+"x": 260,
+"y": 560
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$R14",
+"label": "-R14"
+},
+{
+"op": "add_element",
+"id": "c2R14",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p23_corner.elmt",
+"x": 260,
+"y": 590
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$pd2",
+"from_terminal": 3,
+"to": "$c1R14",
+"to_terminal": 2
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$c1R14",
+"from_terminal": 1,
+"to": "$R14",
+"to_terminal": 1
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$R14",
+"from_terminal": 0,
+"to": "$c2R14",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$c2R14",
+"from_terminal": 3,
+"to": "$v518",
+"to_terminal": 2
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "2k2",
+"x": 266,
+"y": 563
+},
+{
+"op": "add_element",
+"id": "a10_TB2:24",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 740,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$a10_TB2:24",
+"label": "TB2:24"
+},
+{
+"op": "add_element",
+"id": "v524",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p18_dot.elmt",
+"x": 740,
+"y": 590
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$v524",
+"from_terminal": 1,
+"to": "$a10_TB2:24",
+"to_terminal": 0
+},
+{
+"op": "add_element",
+"id": "c1R15",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p23_corner.elmt",
+"x": 700,
+"y": 530
+},
+{
+"op": "add_element",
+"id": "R15",
+"folio": "$F",
+"path": "common://10_electric/10_allpole/395_electronics_semiconductors/01_resistors/resistance.elmt",
+"x": 700,
+"y": 560
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$R15",
+"label": "-R15"
+},
+{
+"op": "add_element",
+"id": "c2R15",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p23_corner.elmt",
+"x": 700,
+"y": 590
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$pd13",
+"from_terminal": 2,
+"to": "$c1R15",
+"to_terminal": 3
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$c1R15",
+"from_terminal": 1,
+"to": "$R15",
+"to_terminal": 1
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$R15",
+"from_terminal": 0,
+"to": "$c2R15",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$c2R15",
+"from_terminal": 2,
+"to": "$v524",
+"to_terminal": 3
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "2k2",
+"x": 706,
+"y": 563
+},
+{
+"op": "add_element",
+"id": "c1R16",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p23_corner.elmt",
+"x": 780,
+"y": 530
+},
+{
+"op": "add_element",
+"id": "R16",
+"folio": "$F",
+"path": "common://10_electric/10_allpole/395_electronics_semiconductors/01_resistors/resistance.elmt",
+"x": 780,
+"y": 560
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$R16",
+"label": "-R16"
+},
+{
+"op": "add_element",
+"id": "c2R16",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p23_corner.elmt",
+"x": 780,
+"y": 590
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$pd14",
+"from_terminal": 3,
+"to": "$c1R16",
+"to_terminal": 2
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$c1R16",
+"from_terminal": 1,
+"to": "$R16",
+"to_terminal": 1
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$R16",
+"from_terminal": 0,
+"to": "$c2R16",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$c2R16",
+"from_terminal": 3,
+"to": "$v524",
+"to_terminal": 2
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "2k2",
+"x": 786,
+"y": 563
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "=.U1",
+"x": 118,
+"y": 470
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "-A1-X1",
+"x": 90,
+"y": 488
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 130,
+"y1": 500,
+"x2": 840,
+"y2": 486
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "K1030",
+"x": 795,
+"y": 470
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 795,
+"y1": 486,
+"x2": 840,
+"y2": 486
+},
+{
+"op": "add_element",
+"id": "enc",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p18_encoder.elmt",
+"x": 850,
+"y": 340
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$enc",
+"label": "+1DU1\n-B1"
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "<3>",
+"x": 942,
+"y": 308
+},
+{
+"op": "add_element",
+"id": "x20_1",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 890,
+"y": 410
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x20_1",
+"label": "1"
+},
+{
+"op": "add_element",
+"id": "tb3_1",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 890,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$tb3_1",
+"label": "TB3:9"
+},
+{
+"op": "add_element",
+"id": "dot",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p18_dot.elmt",
+"x": 890,
+"y": 560
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x20_1",
+"from_terminal": 1,
+"to": "$dot",
+"to_terminal": 0
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$dot",
+"from_terminal": 1,
+"to": "$tb3_1",
+"to_terminal": 0
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$tb3_1",
+"index": 0,
+"property": "rotation",
+"value": "270"
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$tb3_1",
+"index": 0,
+"property": "x",
+"value": "3"
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$tb3_1",
+"index": 0,
+"property": "y",
+"value": "-12"
+},
+{
+"op": "add_element",
+"id": "x20_2",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 930,
+"y": 410
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x20_2",
+"label": "2"
+},
+{
+"op": "add_element",
+"id": "tb3_2",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 930,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$tb3_2",
+"label": "TB3:12"
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x20_2",
+"from_terminal": 1,
+"to": "$tb3_2",
+"to_terminal": 0
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "br",
+"x": 914,
+"y": 532,
+"id": "wc1"
+},
+{
+"op": "rotate_text",
+"folio": "$F",
+"index": "$wc1",
+"angle": 270
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$tb3_2",
+"index": 0,
+"property": "rotation",
+"value": "270"
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$tb3_2",
+"index": 0,
+"property": "x",
+"value": "3"
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$tb3_2",
+"index": 0,
+"property": "y",
+"value": "-12"
+},
+{
+"op": "add_element",
+"id": "x20_4",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 960,
+"y": 410
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x20_4",
+"label": "4"
+},
+{
+"op": "add_element",
+"id": "tb3_4",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 960,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$tb3_4",
+"label": "TB3:7"
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x20_4",
+"from_terminal": 1,
+"to": "$tb3_4",
+"to_terminal": 0
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "ws",
+"x": 944,
+"y": 532,
+"id": "wc2"
+},
+{
+"op": "rotate_text",
+"folio": "$F",
+"index": "$wc2",
+"angle": 270
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$tb3_4",
+"index": 0,
+"property": "rotation",
+"value": "270"
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$tb3_4",
+"index": 0,
+"property": "x",
+"value": "3"
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$tb3_4",
+"index": 0,
+"property": "y",
+"value": "-12"
+},
+{
+"op": "add_element",
+"id": "x20_5",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 990,
+"y": 410
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$x20_5",
+"label": "5"
+},
+{
+"op": "add_element",
+"id": "tb3_5",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/pin.elmt",
+"x": 990,
+"y": 620
+},
+{
+"op": "set_label",
+"folio": "$F",
+"element": "$tb3_5",
+"label": "TB3:13"
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$x20_5",
+"from_terminal": 1,
+"to": "$tb3_5",
+"to_terminal": 0
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "gn",
+"x": 974,
+"y": 532,
+"id": "wc3"
+},
+{
+"op": "rotate_text",
+"folio": "$F",
+"index": "$wc3",
+"angle": 270
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$tb3_5",
+"index": 0,
+"property": "rotation",
+"value": "270"
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$tb3_5",
+"index": 0,
+"property": "x",
+"value": "3"
+},
+{
+"op": "set_element_text",
+"folio": "$F",
+"element": "$tb3_5",
+"index": 0,
+"property": "y",
+"value": "-12"
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "+1DU1",
+"x": 812,
+"y": 404
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "-B1-X20",
+"x": 800,
+"y": 420
+},
+{
+"op": "add_element",
+"id": "shd",
+"folio": "$F",
+"path": "custom://emco_pc_turn_50/p18_shield.elmt",
+"x": 920,
+"y": 560
+},
+{
+"op": "add_conductor",
+"folio": "$F",
+"from": "$dot",
+"from_terminal": 2,
+"to": "$shd",
+"to_terminal": 0
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 870,
+"y1": 494,
+"x2": 1040,
+"y2": 472
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "K3040",
+"x": 1000,
+"y": 456
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 1000,
+"y1": 472,
+"x2": 1040,
+"y2": 472
+},
+{
+"op": "add_shape",
+"id": "bA10",
+"folio": "$F",
+"shape": "rectangle",
+"x1": 110,
+"y1": 620,
+"x2": 1040,
+"y2": 740
+},
+{
+"op": "set_shape",
+"folio": "$F",
+"index": "$bA10",
+"property": "line-style",
+"value": "dashdot"
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "OUTPUT4",
+"x": 117,
+"y": 626
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "E/AMD",
+"x": 124,
+"y": 639
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "+5VP",
+"x": 207,
+"y": 654
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "OUTPUT5",
+"x": 277,
+"y": 626
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "E/AMD-NEG",
+"x": 270,
+"y": 639
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "DIR2+",
+"x": 324,
+"y": 654
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "DIR MD",
+"x": 320,
+"y": 667
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "DIR2-",
+"x": 364,
+"y": 626
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "DIR MD-NEG",
+"x": 347,
+"y": 639
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "STEP2+",
+"x": 400,
+"y": 654
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "CLK MD",
+"x": 400,
+"y": 667
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "STEP2-",
+"x": 440,
+"y": 626
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "CLK MD-NEG",
+"x": 427,
+"y": 639
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "INPUT10",
+"x": 477,
+"y": 654
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "NI (-A11)",
+"x": 470,
+"y": 667
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "INPUT11",
+"x": 557,
+"y": 626
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "IA MD (-A11)",
+"x": 540,
+"y": 639
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "GND",
+"x": 610,
+"y": 654
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "GND",
+"x": 610,
+"y": 667
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "OUTPUT6",
+"x": 637,
+"y": 626
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "SR M",
+"x": 647,
+"y": 639
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "+5VP",
+"x": 727,
+"y": 654
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "OUTPUT7",
+"x": 797,
+"y": 626
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "SR M-NEG",
+"x": 794,
+"y": 639
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "GND",
+"x": 880,
+"y": 654
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "GND",
+"x": 880,
+"y": 667
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "+5VP",
+"x": 917,
+"y": 626
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "5VDC",
+"x": 917,
+"y": 639
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "ENCA+",
+"x": 944,
+"y": 654
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "STROBE",
+"x": 940,
+"y": 667
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "IDX+",
+"x": 977,
+"y": 626
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "SYNC",
+"x": 977,
+"y": 639
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "=1DA0.M1",
+"x": 48,
+"y": 640
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "-A10",
+"x": 80,
+"y": 656
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "=1DA0.M1/1",
+"x": 36,
+"y": 672
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "=1DA0.R1/1.4",
+"x": 26,
+"y": 688
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "Mesa 7I76EU",
+"x": 120,
+"y": 690
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "TB4 Spindel-Analog nicht benutzt / spindle analog not used (FRC is clock controlled);  stepgen 2 = Spindel (velocity mode)",
+"x": 200,
+"y": 690
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "TB3:8/10/11/14 n.c. (Encoder single-ended, W11/W12/W16 links/left);  K3040 Schirm an GND (7I76EU-Seite) / shield to GND at 7I76EU",
+"x": 200,
+"y": 706
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "OUTPUT4..7 sinking mode + 2k2 Pull-up -R13..-R16;  E/AMD-NEG und SR M-NEG in HAL invertiert / driven inverted in HAL",
+"x": 200,
+"y": 722
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "<2>",
+"x": 1005,
+"y": 722
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "PRÜFEN/VERIFY 1",
+"x": 130,
+"y": 422
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "PRÜFEN/VERIFY 3",
+"x": 330,
+"y": 422
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "PRÜFEN/VERIFY 2",
+"x": 482,
+"y": 422
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "PRÜFEN/VERIFY 1",
+"x": 636,
+"y": 422
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "PRÜFEN / VERIFY:",
+"x": 250,
+"y": 40
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "1  E/AMD, E/AMD-NEG, SR M, SR M-NEG: Richtung + aktiver Pegel nie dokumentiert",
+"x": 250,
+"y": 56
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "    (orig. 26LS31-Ausgänge) - an laufender Originalsteuerung messen, dann anschließen.",
+"x": 250,
+"y": 72
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "    direction / active level undocumented - meter on a running original first.",
+"x": 250,
+"y": 88
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "2  NI, IA MD (X1:9/11) als Statussignale Antrieb -> Steuerung (Eingang) angenommen;",
+"x": 250,
+"y": 104
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "    über Pegelwandler -A11 (5V -> 24V); Richtung + Opto-Schaltfrequenz prüfen /",
+"x": 250,
+"y": 120
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "    via level converter -A11; verify direction and opto switching frequency.",
+"x": 250,
+"y": 136
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "3  Polarität aller Differenzpaare (STEP2+/-, DIR2+/-) mit Oszilloskop prüfen.",
+"x": 250,
+"y": 152
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "    check polarity of every differential pair with a scope.",
+"x": 250,
+"y": 168
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "Ausgänge nur sinking + 2k2 Pull-up auf +5VP (0/5 V), nie sourcing/push-pull (24 V!).",
+"x": 250,
+"y": 184
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "outputs sinking + 2k2 pull-up to +5VP only - never sourcing/push-pull (24 V!).",
+"x": 250,
+"y": 200
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "1",
+"x": 1056,
+"y": 50
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "Hauptantrieb FRC",
+"x": 1072,
+"y": 50
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "2",
+"x": 1056,
+"y": 80
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "Mesa 7I76EU",
+"x": 1072,
+"y": 80
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "3",
+"x": 1056,
+"y": 110
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "Encoder",
+"x": 1072,
+"y": 110
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "4",
+"x": 1056,
+"y": 140
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "24V Steuereingang",
+"x": 1072,
+"y": 140
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "1",
+"x": 1056,
+"y": 350
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "main drive FRC",
+"x": 1072,
+"y": 350
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "2",
+"x": 1056,
+"y": 380
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "Mesa 7I76EU",
+"x": 1072,
+"y": 380
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "3",
+"x": 1056,
+"y": 410
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "encoder",
+"x": 1072,
+"y": 410
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "4",
+"x": 1056,
+"y": 440
+},
+{
+"op": "add_text",
+"folio": "$F",
+"text": "24V control input",
+"x": 1072,
+"y": 440
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 1050,
+"y1": 340,
+"x2": 1200,
+"y2": 340
+}
+]

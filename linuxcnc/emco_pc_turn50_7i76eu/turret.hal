@@ -1,0 +1,22 @@
+# EMCO PC Turn 50 – tool turret (sheet =1DD1.H1/1, V2)
+# Needs the realtime component emco_turret: sudo halcompile --install emco_turret.comp
+
+loadrt emco_turret
+addf emco-turret.0 servo-thread
+
+setp emco-turret.0.stations  [TURRET]STATIONS
+setp emco-turret.0.lock-time [TURRET]LOCK_TIME
+setp emco-turret.0.timeout   [TURRET]TIMEOUT
+
+# decoder via level converter -A11 K1/K2
+net turret-strobe  [HOSTMOT2]BOARD.7i76.0.0.input-08 => emco-turret.0.strobe
+net turret-sync    [HOSTMOT2]BOARD.7i76.0.0.input-09 => emco-turret.0.sync
+
+# motor forward relay on the turret board (OUTPUT0, sourcing 24 V)
+net turret-fwd     emco-turret.0.fwd => [HOSTMOT2]BOARD.7i76.0.0.output-00
+
+# tool-change handshake
+net tool-prep-loop iocontrol.0.tool-prepare     => iocontrol.0.tool-prepared
+net tool-number    iocontrol.0.tool-prep-number => emco-turret.0.tool-number
+net tool-change    iocontrol.0.tool-change      => emco-turret.0.tool-change
+net tool-changed   emco-turret.0.tool-changed   => iocontrol.0.tool-changed

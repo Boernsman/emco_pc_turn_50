@@ -1,0 +1,927 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bw",
+    "expression": "6.5 in"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bh",
+    "expression": "4 in"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "T",
+    "expression": "4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hs",
+    "expression": "8 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tp",
+    "expression": "1.6 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hc",
+    "expression": "22 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "2.4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cxl",
+    "expression": "11.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cxr",
+    "expression": "16 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cy",
+    "expression": "3 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ear",
+    "expression": "10 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins",
+    "expression": "4.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "so_d",
+    "expression": "7 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pil_d",
+    "expression": "9 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hin",
+    "expression": "hs + tp + hc"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rr",
+    "expression": "6 mm"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": "bw + cxl + cxr + 2*wall + 2*ear",
+    "width": "bh + 2*cy + 2*wall",
+    "height": "T",
+    "corner": [
+     "-(cxl + wall + ear)",
+     "-(cy + wall)",
+     "0"
+    ],
+    "body_name": "Plate",
+    "name": "PlateBlank"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "T",
+    "name": "StandoffSketch"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      3.81,
+      3.81
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "so_d"
+    }
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c1.center"
+    ],
+    "type": "horizontal",
+    "value": "0.15 in"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c1.center"
+    ],
+    "type": "vertical",
+    "value": "0.15 in"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      3.81,
+      3.81
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "ins"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      3.81,
+      97.79
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "so_d"
+    }
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c3.center"
+    ],
+    "type": "horizontal",
+    "value": "0.15 in"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c3.center"
+    ],
+    "type": "vertical",
+    "value": "3.85 in"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      3.81,
+      97.79
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "ins"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      48.26,
+      3.81
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "so_d"
+    }
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c5.center"
+    ],
+    "type": "horizontal",
+    "value": "1.9 in"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c5.center"
+    ],
+    "type": "vertical",
+    "value": "0.15 in"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      48.26,
+      3.81
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "ins"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      48.26,
+      97.79
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "so_d"
+    }
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c7.center"
+    ],
+    "type": "horizontal",
+    "value": "1.9 in"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c7.center"
+    ],
+    "type": "vertical",
+    "value": "3.85 in"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      48.26,
+      97.79
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "ins"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      92.075,
+      3.81
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "so_d"
+    }
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c9.center"
+    ],
+    "type": "horizontal",
+    "value": "3.625 in"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c9.center"
+    ],
+    "type": "vertical",
+    "value": "0.15 in"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      92.075,
+      3.81
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "ins"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      92.075,
+      97.79
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "so_d"
+    }
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c11.center"
+    ],
+    "type": "horizontal",
+    "value": "3.625 in"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c11.center"
+    ],
+    "type": "vertical",
+    "value": "3.85 in"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      92.075,
+      97.79
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "ins"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      137.795,
+      3.81
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "so_d"
+    }
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c13.center"
+    ],
+    "type": "horizontal",
+    "value": "5.425 in"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c13.center"
+    ],
+    "type": "vertical",
+    "value": "0.15 in"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      137.795,
+      3.81
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "ins"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      137.795,
+      97.79
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "so_d"
+    }
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c15.center"
+    ],
+    "type": "horizontal",
+    "value": "5.425 in"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c15.center"
+    ],
+    "type": "vertical",
+    "value": "3.85 in"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      137.795,
+      97.79
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "ins"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      161.29,
+      3.81
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "so_d"
+    }
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c17.center"
+    ],
+    "type": "horizontal",
+    "value": "6.35 in"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c17.center"
+    ],
+    "type": "vertical",
+    "value": "0.15 in"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      161.29,
+      3.81
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "ins"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      161.29,
+      97.79
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "so_d"
+    }
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c19.center"
+    ],
+    "type": "horizontal",
+    "value": "6.35 in"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c19.center"
+    ],
+    "type": "vertical",
+    "value": "3.85 in"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      161.29,
+      97.79
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "ins"
+    }
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "hs",
+    "operation": "join",
+    "name": "Standoffs"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "T",
+    "name": "PillarSketch"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      -6,
+      30
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "pil_d"
+    }
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c1.center"
+    ],
+    "type": "horizontal",
+    "value": "6 mm"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c1.center"
+    ],
+    "type": "vertical",
+    "value": "30 mm"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      -6,
+      30
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "ins"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      -6,
+      65
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "pil_d"
+    }
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c3.center"
+    ],
+    "type": "horizontal",
+    "value": "6 mm"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c3.center"
+    ],
+    "type": "vertical",
+    "value": "65 mm"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      -6,
+      65
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "ins"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      176.1,
+      12
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "pil_d"
+    }
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c5.center"
+    ],
+    "type": "horizontal",
+    "value": "bw + cxr - 5 mm"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c5.center"
+    ],
+    "type": "vertical",
+    "value": "12 mm"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      176.1,
+      12
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "ins"
+    }
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      176.1,
+      89.6
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "pil_d"
+    }
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c7.center"
+    ],
+    "type": "horizontal",
+    "value": "bw + cxr - 5 mm"
+   }
+  },
+  {
+   "command": "sketch.dimension",
+   "params": {
+    "entities": [
+     "origin",
+     "c7.center"
+    ],
+    "type": "vertical",
+    "value": "bh - 12 mm"
+   }
+  },
+  {
+   "command": "sketch.draw.dimensioned",
+   "params": {
+    "command": "sketch.circle.center",
+    "params": {
+     "center": [
+      176.1,
+      89.6
+     ],
+     "radius": 2
+    },
+    "dimensions": {
+     "diameter": "ins"
+    }
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "hin",
+    "operation": "join",
+    "name": "Pillars"
+   }
+  }
+ ]
+}

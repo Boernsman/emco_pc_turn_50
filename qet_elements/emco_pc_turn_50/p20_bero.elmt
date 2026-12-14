@@ -1,0 +1,19 @@
+<definition version="0.100.0" type="element" link_type="simple" width="70" height="100" hotspot_x="35" hotspot_y="95"><uuid uuid="{18daa78c-79bc-4531-ba14-7d88f5a41b89}"/><names><name lang="en">Proximity sensor (Bero), 3-wire</name><name lang="de">Naeherungsschalter (Bero), 3-Leiter</name><name lang="fr">Proximity sensor (Bero), 3-wire</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation; wires sw (black, switching), bl (blue, -), br (brown, +)</informations><description>
+<dynamic_text x="-85" y="-88" z="5" text_width="50" Halignment="AlignRight" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{1bbfcba5-6b71-449e-bcff-e54f40e57528}" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<rect x="-30" y="-90" width="60" height="60" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<polygon x1="0" y1="-84" x2="18" y2="-62" x3="0" y3="-40" x4="-18" y4="-62" closed="true" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black"/>
+<line x1="0" y1="-84" x2="0" y2="-40" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="-24" y1="-41" x2="-22" y2="-33" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="-24" y1="-41" x2="-21" y2="-41" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="-2" y1="-35" x2="2" y2="-35" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="8" y1="-35" x2="12" y2="-35" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="10" y1="-37" x2="10" y2="-33" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="-10" y1="-30" x2="-10" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="-30" x2="0" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="10" y1="-30" x2="10" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text text="sw" x="-12" y="-16" rotation="270" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text text="bl" x="-2" y="-18" rotation="270" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text text="br" x="8" y="-18" rotation="270" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{8bdbcd71-29d1-43ab-a86a-aefa70f7f529}" name="sw" x="-10" y="0" orientation="s" type="Generic"/>
+<terminal uuid="{d4abeac5-d09c-486a-b0df-3504a84fe116}" name="bl" x="0" y="0" orientation="s" type="Generic"/>
+<terminal uuid="{989ed8d8-dbfe-433c-9340-985ba5250fed}" name="br" x="10" y="0" orientation="s" type="Generic"/></description></definition>

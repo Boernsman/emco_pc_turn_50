@@ -1,0 +1,161 @@
+# EMCO PC Turn 50 – Mesa 7I76EU – main HAL file
+# Pin map: build/MESA_7I76EU_SIGNALMAP.md (single source of truth for wiring).
+# Pin names checked against a real 7I76EU "halcmd show all hm2" dump (prefix hm2_7i76e.0).
+
+# ------------------------------------------------------------------ realtime
+loadrt [KINS]KINEMATICS
+loadrt [EMCMOT]EMCMOT servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JOINTS num_spindles=[TRAJ]SPINDLES
+loadrt hostmot2
+loadrt hm2_eth board_ip=[HOSTMOT2]IPADDR config=[HOSTMOT2]CONFIG
+loadrt not names=not-spindle
+loadrt and2 names=and2-enable
+loadrt near names=near-spindle
+loadrt scale names=scale-spindle-cmd,scale-spindle-fb
+loadrt abs names=abs-spindle-fb
+
+addf [HOSTMOT2]BOARD.read          servo-thread
+addf motion-command-handler        servo-thread
+addf motion-controller             servo-thread
+addf not-spindle                     servo-thread
+addf and2-enable                   servo-thread
+addf scale-spindle-cmd             servo-thread
+addf scale-spindle-fb              servo-thread
+addf abs-spindle-fb                servo-thread
+addf near-spindle                  servo-thread
+addf [HOSTMOT2]BOARD.write         servo-thread
+
+setp [HOSTMOT2]BOARD.watchdog.timeout_ns 5000000
+
+# ------------------------------------------------------------------ field I/O modes
+# 7I76EU per-output mode masks (bit n = OUTPUTn):
+#   OUTPUT0       sourcing 24 V        turret motor forward (old SPS A0.2)
+#   OUTPUT1..7    sinking + 2k2 pull-up to +5VP (5 V logic lines E-Achse, SR X, SR Z, E/AMD(-NEG), SR M(-NEG))
+#   OUTPUT8..15   spare, sourcing (default)
+# NEVER put OUTPUT1..7 into sourcing/push-pull: that puts 24 V on the EMCO 5 V logic.
+setp [HOSTMOT2]BOARD.7i76.0.0.output_source 0xFF01
+setp [HOSTMOT2]BOARD.7i76.0.0.output_sink   0x00FE
+# Spindle opto outputs on TB4 are not used (main drive is clock controlled)
+setp [HOSTMOT2]BOARD.7i76.0.0.spinmode 0
+
+# Sinking output + pull-up: output ON pulls the line LOW. Invert so that a HAL TRUE gives
+# a HIGH (5 V) EMCO line. Whether the EMCO lines are active-high is VERIFY (signal map).
+setp [HOSTMOT2]BOARD.7i76.0.0.output-01-invert 1
+setp [HOSTMOT2]BOARD.7i76.0.0.output-02-invert 1
+setp [HOSTMOT2]BOARD.7i76.0.0.output-03-invert 1
+setp [HOSTMOT2]BOARD.7i76.0.0.output-04-invert 1
+setp [HOSTMOT2]BOARD.7i76.0.0.output-05-invert 1
+setp [HOSTMOT2]BOARD.7i76.0.0.output-06-invert 1
+setp [HOSTMOT2]BOARD.7i76.0.0.output-07-invert 1
+
+# ------------------------------------------------------------------ E-stop
+# The E-stop chain S1/S2/S3 -> K1/K2 is hardwired and is NOT switched by LinuxCNC.
+# LinuxCNC only reads it: INPUT4 (TB6:5) = K1/K2 contacts closed = chain OK.
+net estop-chain-ok   <= [HOSTMOT2]BOARD.7i76.0.0.input-04
+net estop-chain-ok   => iocontrol.0.emc-enable-in
+# status only (for GUI / later logic)
+net door-closed      <= [HOSTMOT2]BOARD.7i76.0.0.input-05
+net gearcover-closed <= [HOSTMOT2]BOARD.7i76.0.0.input-06
+net estop-s1-aux     <= [HOSTMOT2]BOARD.7i76.0.0.input-07
+
+# machine enable = LinuxCNC on AND chain OK
+net machine-on       <= iocontrol.0.user-enable-out => and2-enable.in0
+net estop-chain-ok   => and2-enable.in1
+net drives-enable    <= and2-enable.out
+
+# E-Achse (X201:16) – axis power enable on the stepper board             VERIFY
+net drives-enable    => [HOSTMOT2]BOARD.7i76.0.0.output-01
+
+# SR X / SR Z (X201:1 / X201:6). Meaning not documented: current reduction
+# ("Stromabsenkung") or ready/enable. Held at a fixed level until metered.  VERIFY
+setp [HOSTMOT2]BOARD.7i76.0.0.output-02 0
+setp [HOSTMOT2]BOARD.7i76.0.0.output-03 0
+
+# ------------------------------------------------------------------ X axis (joint 0, stepgen 00)
+setp [HOSTMOT2]BOARD.stepgen.00.step_type      0
+setp [HOSTMOT2]BOARD.stepgen.00.control-type   0
+setp [HOSTMOT2]BOARD.stepgen.00.steplen        [STEPGEN]STEPLEN
+setp [HOSTMOT2]BOARD.stepgen.00.stepspace      [STEPGEN]STEPSPACE
+setp [HOSTMOT2]BOARD.stepgen.00.dirsetup       [STEPGEN]DIRSETUP
+setp [HOSTMOT2]BOARD.stepgen.00.dirhold        [STEPGEN]DIRHOLD
+setp [HOSTMOT2]BOARD.stepgen.00.position-scale [JOINT_0]SCALE
+setp [HOSTMOT2]BOARD.stepgen.00.maxaccel       [JOINT_0]STEPGEN_MAXACCEL
+setp [HOSTMOT2]BOARD.stepgen.00.maxvel         0
+
+net x-pos-cmd  joint.0.motor-pos-cmd => [HOSTMOT2]BOARD.stepgen.00.position-cmd
+net x-pos-fb   [HOSTMOT2]BOARD.stepgen.00.position-fb => joint.0.motor-pos-fb
+net x-enable   joint.0.amp-enable-out => [HOSTMOT2]BOARD.stepgen.00.enable
+# reference switch +1DU1 -S1 (make contact, 24 V) -> INPUT0, TB6:1
+net x-home-sw  [HOSTMOT2]BOARD.7i76.0.0.input-00 => joint.0.home-sw-in
+# sync Bero +1DU1 -B1 (NPN + pull-up -R20) -> INPUT1, TB6:2. Not used for homing yet;
+# can later serve as a fine reference (index) once its pattern has been scoped.
+net x-sync-bero [HOSTMOT2]BOARD.7i76.0.0.input-01
+
+# ------------------------------------------------------------------ Z axis (joint 1, stepgen 01)
+setp [HOSTMOT2]BOARD.stepgen.01.step_type      0
+setp [HOSTMOT2]BOARD.stepgen.01.control-type   0
+setp [HOSTMOT2]BOARD.stepgen.01.steplen        [STEPGEN]STEPLEN
+setp [HOSTMOT2]BOARD.stepgen.01.stepspace      [STEPGEN]STEPSPACE
+setp [HOSTMOT2]BOARD.stepgen.01.dirsetup       [STEPGEN]DIRSETUP
+setp [HOSTMOT2]BOARD.stepgen.01.dirhold        [STEPGEN]DIRHOLD
+setp [HOSTMOT2]BOARD.stepgen.01.position-scale [JOINT_1]SCALE
+setp [HOSTMOT2]BOARD.stepgen.01.maxaccel       [JOINT_1]STEPGEN_MAXACCEL
+setp [HOSTMOT2]BOARD.stepgen.01.maxvel         0
+
+net z-pos-cmd  joint.1.motor-pos-cmd => [HOSTMOT2]BOARD.stepgen.01.position-cmd
+net z-pos-fb   [HOSTMOT2]BOARD.stepgen.01.position-fb => joint.1.motor-pos-fb
+net z-enable   joint.1.amp-enable-out => [HOSTMOT2]BOARD.stepgen.01.enable
+net z-home-sw  [HOSTMOT2]BOARD.7i76.0.0.input-02 => joint.1.home-sw-in
+net z-sync-bero [HOSTMOT2]BOARD.7i76.0.0.input-03
+
+# ------------------------------------------------------------------ spindle (stepgen 02, velocity mode)
+# CLK MD / DIR MD of the FRC main drive on TB2:14-17. Direction follows the sign of the command.
+setp [HOSTMOT2]BOARD.stepgen.02.step_type      0
+setp [HOSTMOT2]BOARD.stepgen.02.control-type   1
+setp [HOSTMOT2]BOARD.stepgen.02.steplen        [STEPGEN]STEPLEN
+setp [HOSTMOT2]BOARD.stepgen.02.stepspace      [STEPGEN]STEPSPACE
+setp [HOSTMOT2]BOARD.stepgen.02.dirsetup       [STEPGEN]DIRSETUP
+setp [HOSTMOT2]BOARD.stepgen.02.dirhold        [STEPGEN]DIRHOLD
+setp [HOSTMOT2]BOARD.stepgen.02.position-scale [SPINDLE_0]SCALE
+setp [HOSTMOT2]BOARD.stepgen.02.maxaccel       [SPINDLE_0]MAX_ACCELERATION
+setp [HOSTMOT2]BOARD.stepgen.02.maxvel         0
+
+# spindle.0.speed-out-rps is signed (M3 +, M4 -); stepgen velocity is in revolutions/s
+net spindle-cmd-rps  spindle.0.speed-out-rps => [HOSTMOT2]BOARD.stepgen.02.velocity-cmd
+net spindle-on       spindle.0.on => [HOSTMOT2]BOARD.stepgen.02.enable
+
+# E/AMD (enable main drive) as a complementary pair on OUTPUT4 / OUTPUT5   VERIFY level
+net spindle-on       => [HOSTMOT2]BOARD.7i76.0.0.output-04
+net spindle-on       => not-spindle.in
+net spindle-off      not-spindle.out => [HOSTMOT2]BOARD.7i76.0.0.output-05
+
+# SR M / SR M-NEG (X1:13/14) – meaning not documented, held at fixed levels.   VERIFY
+setp [HOSTMOT2]BOARD.7i76.0.0.output-06 0
+setp [HOSTMOT2]BOARD.7i76.0.0.output-07 1
+
+# NI / IA MD from the main drive via optocoupler -A11 K3/K4 -> INPUT10 / INPUT11.
+# Status only until their meaning is known.                                    VERIFY
+net drive-ni     [HOSTMOT2]BOARD.7i76.0.0.input-10
+net drive-ia-md  [HOSTMOT2]BOARD.7i76.0.0.input-11
+
+# ------------------------------------------------------------------ spindle encoder (TB3)
+# +1DU1 -B1: STROBE -> ENCA+ (TB3:7), SYNC -> IDX+ (TB3:13), single ended (W11/W12/W16 left).
+# Only one count channel -> counter mode (counts up, direction from the command).
+setp [HOSTMOT2]BOARD.encoder.00.counter-mode 1
+setp [HOSTMOT2]BOARD.encoder.00.filter       1
+setp [HOSTMOT2]BOARD.encoder.00.scale        [SPINDLE_0]ENCODER_SCALE
+
+net spindle-revs        [HOSTMOT2]BOARD.encoder.00.position     => spindle.0.revs
+net spindle-vel-fb-rps  [HOSTMOT2]BOARD.encoder.00.velocity     => spindle.0.speed-in
+net spindle-index-en    [HOSTMOT2]BOARD.encoder.00.index-enable <=> spindle.0.index-enable
+
+# at-speed: |encoder speed| within tolerance of |commanded speed|
+net spindle-vel-fb-rps  => abs-spindle-fb.in
+net spindle-fb-abs-rps  abs-spindle-fb.out => scale-spindle-fb.in
+setp scale-spindle-fb.gain 60
+net spindle-fb-rpm      scale-spindle-fb.out => near-spindle.in2
+net spindle-cmd-rpm-abs spindle.0.speed-out-abs => scale-spindle-cmd.in
+setp scale-spindle-cmd.gain 1
+net spindle-cmd-rpm     scale-spindle-cmd.out => near-spindle.in1
+setp near-spindle.scale  [SPINDLE_0]AT_SPEED_TOLERANCE
+setp near-spindle.difference 10
+net spindle-at-speed    near-spindle.out => spindle.0.at-speed

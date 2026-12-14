@@ -1,0 +1,740 @@
+[
+{
+"op": "add_folio",
+"id": "F"
+},
+{
+"op": "set_folio_border",
+"property": "columns",
+"value": "8",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "column-width",
+"value": "150",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "rows",
+"value": "5",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "row-height",
+"value": "150",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "display-rows",
+"value": "false",
+"folio": "$F"
+},
+{
+"op": "set_conductor_default",
+"property": "displaytext",
+"value": "false",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "title",
+"value": "MONTAGEPLATTE / MOUNTING PANEL (V2 Mesa 7I76EU)",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "indexrev",
+"value": "B",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "author",
+"value": "Schörghofer",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "plant",
+"value": "=1DA0.A0",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "locmach",
+"value": "+1DL1",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "folio",
+"value": "1",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "filename",
+"value": "A6./PC/ST/D",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "panel",
+"path": "custom://emco_pc_turn_50/v2p08_mounting_panel.elmt",
+"x": 230,
+"y": 300,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "=1DA0.C1-T1",
+"x": 116,
+"y": 76,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Transformator",
+"x": 114,
+"y": 91,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "transformer",
+"x": 127,
+"y": 104,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 197.1,
+"y1": 82.8,
+"x2": 454.2,
+"y2": 82.8
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 454.2,
+"y1": 82.8,
+"x2": 454.2,
+"y2": 320.6
+},
+{
+"op": "add_text",
+"text": "=1DA0.C1-C1",
+"x": 116,
+"y": 135,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "24V-Netzteil Kondensator",
+"x": 55,
+"y": 150,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "24V supply condensator",
+"x": 68,
+"y": 163,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 197.1,
+"y1": 142.3,
+"x2": 372.7,
+"y2": 142.3
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 372.7,
+"y1": 142.3,
+"x2": 372.7,
+"y2": 334.0
+},
+{
+"op": "add_text",
+"text": "=1DA0.C1-A2",
+"x": 116,
+"y": 195,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "24V-Netzteil Gleichrichter",
+"x": 51,
+"y": 210,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "24V-supply condensator",
+"x": 68,
+"y": 223,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 198.4,
+"y1": 201.7,
+"x2": 358.7,
+"y2": 201.7
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 358.7,
+"y1": 201.7,
+"x2": 358.7,
+"y2": 367.4
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 358.7,
+"y1": 367.4,
+"x2": 365.4,
+"y2": 375.4
+},
+{
+"op": "add_text",
+"text": "=1DA0.R1-K2",
+"x": 116,
+"y": 254,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Hauptantriebsschütz",
+"x": 83,
+"y": 269,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "maindrive contactor",
+"x": 90,
+"y": 282,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 198.4,
+"y1": 261.2,
+"x2": 322.0,
+"y2": 261.2
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 322.0,
+"y1": 261.2,
+"x2": 322.0,
+"y2": 348.7
+},
+{
+"op": "add_text",
+"text": "=1DA0.R1-K1",
+"x": 116,
+"y": 314,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Hauptantriebsschütz",
+"x": 83,
+"y": 329,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "maindrive contactor",
+"x": 90,
+"y": 342,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 197.1,
+"y1": 320.6,
+"x2": 276.6,
+"y2": 320.6
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 276.6,
+"y1": 320.6,
+"x2": 276.6,
+"y2": 347.4
+},
+{
+"op": "add_text",
+"text": "=1DA0.M1-F1",
+"x": 116,
+"y": 373,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Sicherung 2.5AT 7I76EU Feldvers.",
+"x": 5,
+"y": 388,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "fuse 2.5AT 7I76EU field power",
+"x": 25,
+"y": 401,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "=1DA0.M1-F2",
+"x": 116,
+"y": 432,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Sicherung 2.5AT Reserve",
+"x": 59,
+"y": 448,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "fuse 2.5AT spare",
+"x": 99,
+"y": 460,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "=1DA0.M1-F3",
+"x": 116,
+"y": 492,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Sicherung 2.5AT 7I76EU Logik",
+"x": 25,
+"y": 507,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "fuse 2.5AT 7I76EU logic power",
+"x": 25,
+"y": 520,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "=1DA0.M1-F4",
+"x": 116,
+"y": 551,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Sicherung 6.3AT 24V Netzteil",
+"x": 33,
+"y": 566,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "fuse 6.3AT 24V supply",
+"x": 71,
+"y": 579,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 197.1,
+"y1": 374.1,
+"x2": 197.1,
+"y2": 591.2
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 197.1,
+"y1": 544.4,
+"x2": 285.9,
+"y2": 544.4
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 285.9,
+"y1": 544.4,
+"x2": 285.9,
+"y2": 482.3
+},
+{
+"op": "add_text",
+"text": "=1DA0.C1-X1",
+"x": 116,
+"y": 610,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "230V Klemmleiste",
+"x": 100,
+"y": 625,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "230V terminal strip",
+"x": 87,
+"y": 638,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 197.1,
+"y1": 616.6,
+"x2": 319.3,
+"y2": 616.6
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 319.3,
+"y1": 616.6,
+"x2": 319.3,
+"y2": 470.9
+},
+{
+"op": "add_text",
+"text": "=1DA0.M1-X2",
+"x": 116,
+"y": 669,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "24V Klemmleiste",
+"x": 107,
+"y": 684,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "24V terminal strip",
+"x": 95,
+"y": 697,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 197.1,
+"y1": 676.0,
+"x2": 377.4,
+"y2": 676.0
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 377.4,
+"y1": 676.0,
+"x2": 377.4,
+"y2": 467.6
+},
+{
+"op": "add_text",
+"text": "=1DD1.U1-A1",
+"x": 479,
+"y": 551,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Werkzeugwenderplatine",
+"x": 479,
+"y": 566,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "tool turret board",
+"x": 479,
+"y": 579,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 444.2,
+"y1": 475.6,
+"x2": 444.2,
+"y2": 557.8
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 444.2,
+"y1": 557.8,
+"x2": 472.3,
+"y2": 557.8
+},
+{
+"op": "add_text",
+"text": "=1DB1.U1-A1",
+"x": 863,
+"y": 61,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Hauptantriebsplatine",
+"x": 863,
+"y": 76,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "main drive board",
+"x": 863,
+"y": 89,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 859.7,
+"y1": 68.1,
+"x2": 527.7,
+"y2": 68.1
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 527.7,
+"y1": 68.1,
+"x2": 527.7,
+"y2": 322.0
+},
+{
+"op": "add_text",
+"text": "=1DC0.M1-A1",
+"x": 863,
+"y": 121,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Schrittmotorplatine",
+"x": 863,
+"y": 136,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "stepper motor board",
+"x": 863,
+"y": 149,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 859.7,
+"y1": 128.3,
+"x2": 571.1,
+"y2": 128.3
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 571.1,
+"y1": 128.3,
+"x2": 571.1,
+"y2": 322.0
+},
+{
+"op": "add_text",
+"text": "=1DA0.M1-A10",
+"x": 863,
+"y": 181,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Mesa 7I76EU (ersetzt -A2, -A3)",
+"x": 863,
+"y": 196,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Mesa 7I76EU (replaces -A2, -A3)",
+"x": 863,
+"y": 209,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 859.7,
+"y1": 187.7,
+"x2": 679.4,
+"y2": 187.7
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 679.4,
+"y1": 187.7,
+"x2": 679.4,
+"y2": 327.3
+},
+{
+"op": "add_text",
+"text": "=1DA0.M1-A11",
+"x": 863,
+"y": 240,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Pegelwandler 5V/24V",
+"x": 863,
+"y": 255,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "level converter 5V/24V",
+"x": 863,
+"y": 268,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 859.7,
+"y1": 247.2,
+"x2": 784.2,
+"y2": 247.2
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 784.2,
+"y1": 247.2,
+"x2": 784.2,
+"y2": 327.3
+},
+{
+"op": "add_text",
+"text": "=1DA0.M1-R10..R16, -R20, -R21",
+"x": 863,
+"y": 554,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Pull-up-Widerstände 2k2",
+"x": 863,
+"y": 569,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "pull-up resistors 2k2",
+"x": 863,
+"y": 582,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 786.2,
+"y1": 460.9,
+"x2": 786.2,
+"y2": 561.1
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 786.2,
+"y1": 561.1,
+"x2": 859.7,
+"y2": 561.1
+},
+{
+"op": "add_text",
+"text": "Lage -A10/-A11/-R schematisch,",
+"x": 863,
+"y": 614,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Einbauort vor Ort festlegen /",
+"x": 863,
+"y": 629,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "position schematic, fit on site",
+"x": 863,
+"y": 642,
+"folio": "$F"
+}
+]
