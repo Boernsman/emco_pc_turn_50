@@ -1,0 +1,58 @@
+<definition version="0.100.0" type="element" link_type="simple" width="160" height="160" hotspot_x="80" hotspot_y="80"><uuid uuid="{5B0E19A1-7A41-4C2B-9D61-19F0A0B19002}"/><names><name lang="en">5-phase stepper motor</name><name lang="de">5-Phasen-Schrittmotor</name><name lang="fr">5-phase stepper motor</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation (p19/p21)</informations><description>
+<ellipse x="-60" y="-60" width="120" height="120" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<dynamic_text x="-216" y="-38" z="5" text_width="60" Halignment="AlignRight" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{0D91C69D-3E7A-5A3E-A2E8-C1FAA1E230C1}" font="Liberation Sans,11,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<text text="M" x="-5" y="-3" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text text="5~" x="-6" y="10" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<polygon x1="-30.1354" y1="-17.6596" x2="-7.48289" y2="-34.1175" x3="-13.3607" y3="-42.2077" x4="-36.0132" y4="-25.7497" antialias="true" style="line-style:normal;line-weight:normal;filling:black;color:black"/>
+<line x1="-7.99477" y1="-39.926" x2="-20.0686" y2="-56.5442" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="-20.0686" y1="-56.5442" x2="-20" y2="-70" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="-35.5013" y1="-19.9413" x2="-47.5752" y2="-36.5595" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="-47.5752" y1="-36.5595" x2="-50" y2="-50" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text text="W2" x="-33.7481" y="-43.9336" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<polygon x1="7.48289" y1="-34.1175" x2="30.1354" y2="-17.6596" x3="36.0132" y3="-25.7497" x4="13.3607" y4="-42.2077" antialias="true" style="line-style:normal;line-weight:normal;filling:black;color:black"/>
+<line x1="35.5013" y1="-19.9413" x2="47.5752" y2="-36.5595" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="47.5752" y1="-36.5595" x2="60" y2="-40" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="7.99477" y1="-39.926" x2="20.0686" y2="-56.5442" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="20.0686" y1="-56.5442" x2="20" y2="-70" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text text="W1" x="33.7481" y="-43.9336" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<polygon x1="34.76" y1="-3.42625" x2="26.1076" y2="23.2033" x3="35.6181" y3="26.2935" x4="44.2706" y4="-0.336077" antialias="true" style="line-style:normal;line-weight:normal;filling:black;color:black"/>
+<line x1="29.9358" y1="27.6016" x2="49.4717" y2="33.9492" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="49.4717" y1="33.9492" x2="60" y2="40" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="40.4424" y1="-4.73433" x2="59.9783" y2="1.61328" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="59.9783" y1="1.61328" x2="70" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text text="W5" x="49.1891" y="23.4336" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<polygon x1="14" y1="32" x2="-14" y2="32" x3="-14" y3="42" x4="14" y4="42" antialias="true" style="line-style:normal;line-weight:normal;filling:black;color:black"/>
+<line x1="-17" y1="37" x2="-17" y2="57.5413" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="-17" y1="57.5413" x2="-20" y2="70" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="17" y1="37" x2="17" y2="57.5413" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="17" y1="57.5413" x2="20" y2="70" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text text="W4" x="-6" y="57" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<polygon x1="-26.1076" y1="23.2033" x2="-34.76" y2="-3.42625" x3="-44.2706" y3="-0.336077" x4="-35.6181" y4="26.2935" antialias="true" style="line-style:normal;line-weight:normal;filling:black;color:black"/>
+<line x1="-40.4424" y1="-4.73433" x2="-59.9783" y2="1.61328" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="-59.9783" y1="1.61328" x2="-70" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="-29.9358" y1="27.6016" x2="-49.4717" y2="33.9492" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="-49.4717" y1="33.9492" x2="-60" y2="40" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text text="W3" x="-57.1891" y="23.4336" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text text="0" x="-65" y="-4" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{5E41E8A0-B5B7-53BC-92FF-6A4D5B5E9D4D}" name="0" x="-70" y="0" orientation="w" type="Generic"/>
+<text text="1" x="-58" y="-44" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{4B80B51D-54F3-52B5-8A07-06DC5F09D10C}" name="1" x="-50" y="-50" orientation="n" type="Generic"/>
+<text text="2" x="-28" y="-66" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{3860DE2E-26F0-548E-9FE8-8B0809907C32}" name="2" x="-20" y="-70" orientation="n" type="Generic"/>
+<text text="3" x="23" y="-66" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{C1B6598F-901A-5568-934D-6B614997483B}" name="3" x="20" y="-70" orientation="n" type="Generic"/>
+<text text="4" x="54" y="-43" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{41B869F0-9745-57D7-BA86-A79021385AA0}" name="4" x="60" y="-40" orientation="e" type="Generic"/>
+<text text="5" x="66" y="-3" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{EF1EB61C-864C-59AA-96FC-05222FF646B6}" name="5" x="70" y="0" orientation="e" type="Generic"/>
+<text text="6" x="56" y="53" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{CC17D2AF-265F-5714-B2A7-5BEE87B633A5}" name="6" x="60" y="40" orientation="e" type="Generic"/>
+<text text="7" x="23" y="69" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{5FBC1240-4B31-56C7-A5C5-AE85137E4230}" name="7" x="20" y="70" orientation="s" type="Generic"/>
+<text text="8" x="-28" y="69" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{64FE3544-F21D-51D2-A987-9E14CB709966}" name="8" x="-20" y="70" orientation="s" type="Generic"/>
+<text text="9" x="-58" y="52" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{28FC3E43-CE0D-54A8-BBDC-CC00C33C10AD}" name="9" x="-60" y="40" orientation="w" type="Generic"/>
+<ellipse x="-2" y="58" width="4" height="4" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="true"/>
+<terminal uuid="{6CB15718-AA7F-51B5-B80B-DECA7C491C23}" name="PE" x="0" y="60" orientation="s" type="Generic"/>
+</description></definition>

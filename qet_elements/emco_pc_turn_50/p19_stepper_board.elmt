@@ -1,0 +1,82 @@
+<definition version="0.100.0" type="element" link_type="simple" width="540" height="340" hotspot_x="0" hotspot_y="0"><uuid uuid="{5B0E19A1-7A41-4C2B-9D61-19F0A0B19001}"/><names><name lang="en">Stepper-motor board</name><name lang="de">Schrittmotorplatine</name><name lang="fr">Stepper-motor board</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation (p19/p21)</informations><description>
+<rect x="0" y="0" width="540" height="310" rx="0" ry="0" style="line-style:dashdotted;line-weight:normal;filling:none;color:black" antialias="false"/>
+<dynamic_text x="-80" y="140" z="5" text_width="75" Halignment="AlignRight" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{99D30FF2-41FA-5A02-8BDB-20432B54EA0D}" font="Liberation Sans,11,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<text text="SERVO READY" x="50" y="42" rotation="0" font="Liberation Sans,10,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<rect x="65" y="55" width="30" height="76" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<ellipse x="72.5" y="63.5" width="15" height="15" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<text text="-X AXIS" x="110" y="75" rotation="0" font="Liberation Sans,8,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<ellipse x="72.5" y="86" width="15" height="15" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<text text="-Z AXIS" x="110" y="97.5" rotation="0" font="Liberation Sans,8,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<ellipse x="72.5" y="108.5" width="15" height="15" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<text text="-Y AXIS" x="110" y="120" rotation="0" font="Liberation Sans,8,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text text="S301" x="82" y="156" rotation="0" font="Liberation Sans,10,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text text="1" x="69" y="170" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text text="2" x="84" y="170" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text text="3" x="99" y="170" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text text="4" x="114" y="170" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text text="ON" x="48" y="188" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<rect x="65" y="175" width="15" height="15" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="65" y1="175" x2="80" y2="190" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="65" y1="190" x2="80" y2="175" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<rect x="65" y="190" width="15" height="15" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<rect x="80" y="175" width="15" height="15" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<rect x="80" y="190" width="15" height="15" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="80" y1="190" x2="95" y2="205" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="80" y1="205" x2="95" y2="190" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<rect x="95" y="175" width="15" height="15" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="95" y1="175" x2="110" y2="190" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="95" y1="190" x2="110" y2="175" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<rect x="95" y="190" width="15" height="15" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<rect x="110" y="175" width="15" height="15" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<rect x="110" y="190" width="15" height="15" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="110" y1="190" x2="125" y2="205" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="110" y1="205" x2="125" y2="190" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text text="STROMEINST." x="69" y="211" rotation="90" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text text="STROMEINST." x="84" y="211" rotation="90" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text text="STROMEINST." x="99" y="211" rotation="90" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text text="VOLL/HALB" x="114" y="211" rotation="90" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text text="-X202" x="378" y="182" rotation="0" font="Liberation Sans,10,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<ellipse x="369" y="201" width="12" height="12" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<text text="1" x="363" y="211" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<ellipse x="399" y="201" width="12" height="12" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<text text="2" x="412" y="211" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<ellipse x="369" y="231" width="12" height="12" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<text text="4" x="363" y="241" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<ellipse x="399" y="231" width="12" height="12" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<text text="3" x="412" y="241" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<line x1="372" y1="207" x2="372" y2="237" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="378" y1="207" x2="378" y2="237" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="402" y1="207" x2="402" y2="237" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="408" y1="207" x2="408" y2="237" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text text="R-LAUF" x="425" y="227" rotation="0" font="Liberation Sans,10,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<line x1="160" y1="302" x2="160" y2="314" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:hight;filling:none;color:black" antialias="false"/>
+<arc x="155" y="305" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="160" y1="315" x2="160" y2="320" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text text="5" x="166" y="333" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{A4E95DDF-4E96-51DC-9A10-41E886129823}" name="5" x="160" y="320" orientation="s" type="Generic"/>
+<line x1="230" y1="302" x2="230" y2="314" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:hight;filling:none;color:black" antialias="false"/>
+<arc x="225" y="305" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="230" y1="315" x2="230" y2="320" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text text="1" x="236" y="333" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{418D872C-39F9-58C8-911E-A6775842CF16}" name="1" x="230" y="320" orientation="s" type="Generic"/>
+<line x1="300" y1="302" x2="300" y2="314" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:hight;filling:none;color:black" antialias="false"/>
+<arc x="295" y="305" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="300" y1="315" x2="300" y2="320" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text text="2" x="306" y="333" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{5F09FA6A-0397-5A6F-8A69-491666709439}" name="2" x="300" y="320" orientation="s" type="Generic"/>
+<line x1="370" y1="302" x2="370" y2="314" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:hight;filling:none;color:black" antialias="false"/>
+<arc x="365" y="305" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="370" y1="315" x2="370" y2="320" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text text="3" x="376" y="333" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{1BD448C9-96DE-503B-8A4D-10043811157E}" name="3" x="370" y="320" orientation="s" type="Generic"/>
+<line x1="440" y1="302" x2="440" y2="314" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:hight;filling:none;color:black" antialias="false"/>
+<arc x="435" y="305" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="440" y1="315" x2="440" y2="320" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text text="4" x="446" y="333" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{311436F0-DE97-533B-8BF0-ED6893434D3B}" name="4" x="440" y="320" orientation="s" type="Generic"/>
+<line x1="510" y1="302" x2="510" y2="314" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:hight;filling:none;color:black" antialias="false"/>
+<arc x="505" y="305" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="510" y1="315" x2="510" y2="320" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text text="6" x="516" y="333" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{87B67357-913E-5383-8777-3184C2AEFFF7}" name="6" x="510" y="320" orientation="s" type="Generic"/>
+</description></definition>

@@ -1,0 +1,17 @@
+<definition version="0.100.0" type="element" link_type="simple" width="80" height="70" hotspot_x="10" hotspot_y="40"><uuid uuid="{7A1E2C31-5B0D-4F7A-9C11-15F0A1B2C301}"/><names><name lang="en">Fan motor 1~ (terminals 1, 2, PE)</name><name lang="de">Lüftermotor 1~</name><name lang="fr">Fan motor 1~</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation (p15)</informations><description>
+<dynamic_text x="-40" y="-40" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{7A1E2C31-5B0D-4F7A-9C11-15F0A1B2C302}" font="Liberation Sans,11,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<dynamic_text x="-90" y="-2" z="5" text_width="80" Halignment="AlignRight" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{7A1E2C31-5B0D-4F7A-9C11-15F0A1B2C303}" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>comment</info_name></dynamic_text>
+<ellipse x="-7" y="-22" width="44" height="44" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<text x="10" y="-4" text="M" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="8" y="11" text="1~" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<line x1="0" y1="-40" x2="0" y2="-16" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="30" y1="-40" x2="30" y2="-16" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="60" y1="-40" x2="60" y2="-14" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="60" y1="-14" x2="40" y2="-12" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<arc x="23" y="-14" width="22" height="30" start="-60" angle="120" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<text x="3" y="-27" text="1" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="33" y="-27" text="2" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="63" y="-27" text="PE" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{7A1E2C31-5B0D-4F7A-9C11-15F0A1B2C311}" name="1" x="0" y="-40" orientation="n" type="Generic"/>
+<terminal uuid="{7A1E2C31-5B0D-4F7A-9C11-15F0A1B2C312}" name="2" x="30" y="-40" orientation="n" type="Generic"/>
+<terminal uuid="{7A1E2C31-5B0D-4F7A-9C11-15F0A1B2C313}" name="PE" x="60" y="-40" orientation="n" type="Generic"/></description></definition>

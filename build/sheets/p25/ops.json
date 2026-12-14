@@ -1,0 +1,2538 @@
+[
+{
+"op": "add_folio",
+"id": "F"
+},
+{
+"op": "set_folio_border",
+"property": "columns",
+"value": "8",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "column-width",
+"value": "150",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "rows",
+"value": "5",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "row-height",
+"value": "150",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "display-rows",
+"value": "false",
+"folio": "$F"
+},
+{
+"op": "set_conductor_default",
+"property": "displaytext",
+"value": "false",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "title",
+"value": "Klemmenplan / terminal-strip",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "author",
+"value": "Schörghofer",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "plant",
+"value": "=KLEMME",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "locmach",
+"value": "+1DL1",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "folio",
+"value": "2",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "filename",
+"value": "A6./PC/ST/D",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s1",
+"shape": "rectangle",
+"x1": 8,
+"y1": 23,
+"x2": 230,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "set_shape",
+"index": "$s1",
+"property": "width",
+"value": "2",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s2",
+"shape": "line",
+"x1": 20.0,
+"y1": 23,
+"x2": 20.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s3",
+"shape": "line",
+"x1": 32.0,
+"y1": 23,
+"x2": 32.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s4",
+"shape": "line",
+"x1": 44.0,
+"y1": 23,
+"x2": 44.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s5",
+"shape": "line",
+"x1": 56.0,
+"y1": 23,
+"x2": 56.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s6",
+"shape": "line",
+"x1": 68.0,
+"y1": 23,
+"x2": 68.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s7",
+"shape": "line",
+"x1": 80.0,
+"y1": 23,
+"x2": 80.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s8",
+"shape": "line",
+"x1": 92.0,
+"y1": 23,
+"x2": 92.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s9",
+"shape": "line",
+"x1": 104.0,
+"y1": 23,
+"x2": 104.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s10",
+"shape": "line",
+"x1": 116.0,
+"y1": 23,
+"x2": 116.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s11",
+"shape": "line",
+"x1": 128.0,
+"y1": 23,
+"x2": 128.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s12",
+"shape": "line",
+"x1": 158,
+"y1": 23,
+"x2": 158,
+"y2": 142,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s13",
+"shape": "line",
+"x1": 8,
+"y1": 142.0,
+"x2": 230,
+"y2": 142.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s14",
+"shape": "line",
+"x1": 8,
+"y1": 156.8,
+"x2": 230,
+"y2": 156.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s15",
+"shape": "line",
+"x1": 8,
+"y1": 171.7,
+"x2": 230,
+"y2": 171.7,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s16",
+"shape": "line",
+"x1": 8,
+"y1": 186.6,
+"x2": 230,
+"y2": 186.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s17",
+"shape": "line",
+"x1": 8,
+"y1": 201.4,
+"x2": 230,
+"y2": 201.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s18",
+"shape": "line",
+"x1": 8,
+"y1": 216.2,
+"x2": 230,
+"y2": 216.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s19",
+"shape": "line",
+"x1": 8,
+"y1": 231.1,
+"x2": 230,
+"y2": 231.1,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s20",
+"shape": "line",
+"x1": 8,
+"y1": 245.9,
+"x2": 230,
+"y2": 245.9,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s21",
+"shape": "line",
+"x1": 8,
+"y1": 260.8,
+"x2": 230,
+"y2": 260.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s22",
+"shape": "line",
+"x1": 8,
+"y1": 275.6,
+"x2": 230,
+"y2": 275.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s23",
+"shape": "line",
+"x1": 8,
+"y1": 290.5,
+"x2": 230,
+"y2": 290.5,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s24",
+"shape": "line",
+"x1": 8,
+"y1": 305.4,
+"x2": 230,
+"y2": 305.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s25",
+"shape": "line",
+"x1": 8,
+"y1": 320.2,
+"x2": 230,
+"y2": 320.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s26",
+"shape": "line",
+"x1": 8,
+"y1": 335.0,
+"x2": 230,
+"y2": 335.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s27",
+"shape": "line",
+"x1": 8,
+"y1": 349.9,
+"x2": 230,
+"y2": 349.9,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s28",
+"shape": "line",
+"x1": 8,
+"y1": 364.8,
+"x2": 230,
+"y2": 364.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s29",
+"shape": "line",
+"x1": 8,
+"y1": 379.6,
+"x2": 230,
+"y2": 379.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s30",
+"shape": "line",
+"x1": 8,
+"y1": 394.4,
+"x2": 230,
+"y2": 394.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s31",
+"shape": "line",
+"x1": 8,
+"y1": 409.3,
+"x2": 230,
+"y2": 409.3,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s32",
+"shape": "line",
+"x1": 8,
+"y1": 424.1,
+"x2": 230,
+"y2": 424.1,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s33",
+"shape": "line",
+"x1": 8,
+"y1": 439.0,
+"x2": 230,
+"y2": 439.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s34",
+"shape": "line",
+"x1": 8,
+"y1": 453.8,
+"x2": 230,
+"y2": 453.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s35",
+"shape": "line",
+"x1": 8,
+"y1": 468.7,
+"x2": 230,
+"y2": 468.7,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s36",
+"shape": "line",
+"x1": 8,
+"y1": 483.6,
+"x2": 230,
+"y2": 483.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s37",
+"shape": "line",
+"x1": 8,
+"y1": 498.4,
+"x2": 230,
+"y2": 498.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s38",
+"shape": "line",
+"x1": 8,
+"y1": 513.2,
+"x2": 230,
+"y2": 513.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s39",
+"shape": "line",
+"x1": 8,
+"y1": 528.1,
+"x2": 230,
+"y2": 528.1,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s40",
+"shape": "line",
+"x1": 8,
+"y1": 543.0,
+"x2": 230,
+"y2": 543.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s41",
+"shape": "line",
+"x1": 8,
+"y1": 557.8,
+"x2": 230,
+"y2": 557.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s42",
+"shape": "line",
+"x1": 8,
+"y1": 572.6,
+"x2": 230,
+"y2": 572.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s43",
+"shape": "line",
+"x1": 8,
+"y1": 587.5,
+"x2": 230,
+"y2": 587.5,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s44",
+"shape": "line",
+"x1": 8,
+"y1": 602.3,
+"x2": 230,
+"y2": 602.3,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s45",
+"shape": "line",
+"x1": 8,
+"y1": 617.2,
+"x2": 230,
+"y2": 617.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s46",
+"shape": "line",
+"x1": 8,
+"y1": 632.0,
+"x2": 230,
+"y2": 632.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s47",
+"shape": "line",
+"x1": 8,
+"y1": 646.9,
+"x2": 230,
+"y2": 646.9,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s48",
+"shape": "line",
+"x1": 8,
+"y1": 661.8,
+"x2": 230,
+"y2": 661.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s49",
+"shape": "line",
+"x1": 8,
+"y1": 676.6,
+"x2": 230,
+"y2": 676.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s50",
+"shape": "line",
+"x1": 8,
+"y1": 691.4,
+"x2": 230,
+"y2": 691.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s51",
+"shape": "line",
+"x1": 8,
+"y1": 706.3,
+"x2": 230,
+"y2": 706.3,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s52",
+"shape": "line",
+"x1": 8,
+"y1": 721.1,
+"x2": 230,
+"y2": 721.1,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t1",
+"text": "Nr. Typ Querschn.",
+"x": 127.5,
+"y": 140,
+"folio": "$F"
+},
+{
+"op": "rotate_text",
+"index": "$t1",
+"angle": 270,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t2",
+"text": "Kabel",
+"x": 141.5,
+"y": 106,
+"folio": "$F"
+},
+{
+"op": "rotate_text",
+"index": "$t2",
+"angle": 270,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t3",
+"text": "Aderbe-",
+"x": 170.4,
+"y": 106.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t4",
+"text": "zeichnung",
+"x": 164.8,
+"y": 121.5,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s53",
+"shape": "rectangle",
+"x1": 242,
+"y1": 23,
+"x2": 716,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "set_shape",
+"index": "$s53",
+"property": "width",
+"value": "2",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s54",
+"shape": "line",
+"x1": 242,
+"y1": 67,
+"x2": 716,
+"y2": 67,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s55",
+"shape": "line",
+"x1": 242,
+"y1": 98,
+"x2": 392,
+"y2": 98,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s56",
+"shape": "line",
+"x1": 562,
+"y1": 98,
+"x2": 716,
+"y2": 98,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s57",
+"shape": "line",
+"x1": 392,
+"y1": 67,
+"x2": 392,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s58",
+"shape": "line",
+"x1": 476,
+"y1": 67,
+"x2": 476,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s59",
+"shape": "line",
+"x1": 502,
+"y1": 67,
+"x2": 502,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s60",
+"shape": "line",
+"x1": 562,
+"y1": 67,
+"x2": 562,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s61",
+"shape": "line",
+"x1": 242,
+"y1": 142.0,
+"x2": 716,
+"y2": 142.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s62",
+"shape": "line",
+"x1": 242,
+"y1": 156.8,
+"x2": 716,
+"y2": 156.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s63",
+"shape": "line",
+"x1": 242,
+"y1": 171.7,
+"x2": 716,
+"y2": 171.7,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s64",
+"shape": "line",
+"x1": 242,
+"y1": 186.6,
+"x2": 716,
+"y2": 186.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s65",
+"shape": "line",
+"x1": 242,
+"y1": 201.4,
+"x2": 716,
+"y2": 201.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s66",
+"shape": "line",
+"x1": 242,
+"y1": 216.2,
+"x2": 716,
+"y2": 216.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s67",
+"shape": "line",
+"x1": 242,
+"y1": 231.1,
+"x2": 716,
+"y2": 231.1,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s68",
+"shape": "line",
+"x1": 242,
+"y1": 245.9,
+"x2": 716,
+"y2": 245.9,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s69",
+"shape": "line",
+"x1": 242,
+"y1": 260.8,
+"x2": 716,
+"y2": 260.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s70",
+"shape": "line",
+"x1": 242,
+"y1": 275.6,
+"x2": 716,
+"y2": 275.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s71",
+"shape": "line",
+"x1": 242,
+"y1": 290.5,
+"x2": 716,
+"y2": 290.5,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s72",
+"shape": "line",
+"x1": 242,
+"y1": 305.4,
+"x2": 716,
+"y2": 305.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s73",
+"shape": "line",
+"x1": 242,
+"y1": 320.2,
+"x2": 716,
+"y2": 320.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s74",
+"shape": "line",
+"x1": 242,
+"y1": 335.0,
+"x2": 716,
+"y2": 335.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s75",
+"shape": "line",
+"x1": 242,
+"y1": 349.9,
+"x2": 716,
+"y2": 349.9,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s76",
+"shape": "line",
+"x1": 242,
+"y1": 364.8,
+"x2": 716,
+"y2": 364.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s77",
+"shape": "line",
+"x1": 242,
+"y1": 379.6,
+"x2": 716,
+"y2": 379.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s78",
+"shape": "line",
+"x1": 242,
+"y1": 394.4,
+"x2": 716,
+"y2": 394.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s79",
+"shape": "line",
+"x1": 242,
+"y1": 409.3,
+"x2": 716,
+"y2": 409.3,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s80",
+"shape": "line",
+"x1": 242,
+"y1": 424.1,
+"x2": 716,
+"y2": 424.1,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s81",
+"shape": "line",
+"x1": 242,
+"y1": 439.0,
+"x2": 716,
+"y2": 439.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s82",
+"shape": "line",
+"x1": 242,
+"y1": 453.8,
+"x2": 716,
+"y2": 453.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s83",
+"shape": "line",
+"x1": 242,
+"y1": 468.7,
+"x2": 716,
+"y2": 468.7,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s84",
+"shape": "line",
+"x1": 242,
+"y1": 483.6,
+"x2": 716,
+"y2": 483.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s85",
+"shape": "line",
+"x1": 242,
+"y1": 498.4,
+"x2": 716,
+"y2": 498.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s86",
+"shape": "line",
+"x1": 242,
+"y1": 513.2,
+"x2": 716,
+"y2": 513.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s87",
+"shape": "line",
+"x1": 242,
+"y1": 528.1,
+"x2": 716,
+"y2": 528.1,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s88",
+"shape": "line",
+"x1": 242,
+"y1": 543.0,
+"x2": 716,
+"y2": 543.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s89",
+"shape": "line",
+"x1": 242,
+"y1": 557.8,
+"x2": 716,
+"y2": 557.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s90",
+"shape": "line",
+"x1": 242,
+"y1": 572.6,
+"x2": 716,
+"y2": 572.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s91",
+"shape": "line",
+"x1": 242,
+"y1": 587.5,
+"x2": 716,
+"y2": 587.5,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s92",
+"shape": "line",
+"x1": 242,
+"y1": 602.3,
+"x2": 716,
+"y2": 602.3,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s93",
+"shape": "line",
+"x1": 242,
+"y1": 617.2,
+"x2": 716,
+"y2": 617.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s94",
+"shape": "line",
+"x1": 242,
+"y1": 632.0,
+"x2": 716,
+"y2": 632.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s95",
+"shape": "line",
+"x1": 242,
+"y1": 646.9,
+"x2": 716,
+"y2": 646.9,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s96",
+"shape": "line",
+"x1": 242,
+"y1": 661.8,
+"x2": 716,
+"y2": 661.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s97",
+"shape": "line",
+"x1": 242,
+"y1": 676.6,
+"x2": 716,
+"y2": 676.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s98",
+"shape": "line",
+"x1": 242,
+"y1": 691.4,
+"x2": 716,
+"y2": 691.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s99",
+"shape": "line",
+"x1": 242,
+"y1": 706.3,
+"x2": 716,
+"y2": 706.3,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s100",
+"shape": "line",
+"x1": 242,
+"y1": 721.1,
+"x2": 716,
+"y2": 721.1,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t5",
+"text": "Anschlußleiste",
+"x": 308,
+"y": 35.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t6",
+"text": "=1DA0.C1-X1",
+"x": 468,
+"y": 35.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t7",
+"text": "von",
+"x": 304.6,
+"y": 73.0,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t8",
+"text": "nach",
+"x": 623.8,
+"y": 73.0,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t9",
+"text": "=Anlage+Ort-BMK:Anschl",
+"x": 241,
+"y": 121.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t10",
+"text": "=Anlage+Ort-BMK:Anschl",
+"x": 561,
+"y": 121.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t11",
+"text": "Quer-",
+"x": 416.0,
+"y": 108.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t12",
+"text": "verweis",
+"x": 410.4,
+"y": 120.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t13",
+"text": "Klemmen-",
+"x": 500,
+"y": 108.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t14",
+"text": "Nr.",
+"x": 519.6,
+"y": 120.5,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s101",
+"shape": "ellipse",
+"x1": 480,
+"y1": 146.4,
+"x2": 486,
+"y2": 152.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s102",
+"shape": "ellipse",
+"x1": 480,
+"y1": 161.3,
+"x2": 486,
+"y2": 167.3,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s103",
+"shape": "ellipse",
+"x1": 480,
+"y1": 176.1,
+"x2": 486,
+"y2": 182.1,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s104",
+"shape": "ellipse",
+"x1": 480,
+"y1": 191.0,
+"x2": 486,
+"y2": 197.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s105",
+"shape": "ellipse",
+"x1": 480,
+"y1": 205.8,
+"x2": 486,
+"y2": 211.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s106",
+"shape": "ellipse",
+"x1": 480,
+"y1": 220.7,
+"x2": 486,
+"y2": 226.7,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s107",
+"shape": "ellipse",
+"x1": 480,
+"y1": 235.5,
+"x2": 486,
+"y2": 241.5,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s108",
+"shape": "ellipse",
+"x1": 480,
+"y1": 250.4,
+"x2": 486,
+"y2": 256.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s109",
+"shape": "ellipse",
+"x1": 480,
+"y1": 265.2,
+"x2": 486,
+"y2": 271.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s110",
+"shape": "ellipse",
+"x1": 480,
+"y1": 280.1,
+"x2": 486,
+"y2": 286.1,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s111",
+"shape": "ellipse",
+"x1": 480,
+"y1": 294.9,
+"x2": 486,
+"y2": 300.9,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s112",
+"shape": "ellipse",
+"x1": 480,
+"y1": 309.8,
+"x2": 486,
+"y2": 315.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s113",
+"shape": "ellipse",
+"x1": 480,
+"y1": 324.6,
+"x2": 486,
+"y2": 330.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s114",
+"shape": "ellipse",
+"x1": 480,
+"y1": 339.5,
+"x2": 486,
+"y2": 345.5,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s115",
+"shape": "ellipse",
+"x1": 480,
+"y1": 354.3,
+"x2": 486,
+"y2": 360.3,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s116",
+"shape": "ellipse",
+"x1": 480,
+"y1": 369.2,
+"x2": 486,
+"y2": 375.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s117",
+"shape": "ellipse",
+"x1": 480,
+"y1": 384.0,
+"x2": 486,
+"y2": 390.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s118",
+"shape": "ellipse",
+"x1": 480,
+"y1": 398.9,
+"x2": 486,
+"y2": 404.9,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s119",
+"shape": "ellipse",
+"x1": 480,
+"y1": 413.7,
+"x2": 486,
+"y2": 419.7,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s120",
+"shape": "ellipse",
+"x1": 480,
+"y1": 428.6,
+"x2": 486,
+"y2": 434.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s121",
+"shape": "ellipse",
+"x1": 480,
+"y1": 443.4,
+"x2": 486,
+"y2": 449.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s122",
+"shape": "ellipse",
+"x1": 480,
+"y1": 458.3,
+"x2": 486,
+"y2": 464.3,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s123",
+"shape": "ellipse",
+"x1": 480,
+"y1": 473.1,
+"x2": 486,
+"y2": 479.1,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s124",
+"shape": "ellipse",
+"x1": 480,
+"y1": 488.0,
+"x2": 486,
+"y2": 494.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s125",
+"shape": "ellipse",
+"x1": 480,
+"y1": 502.8,
+"x2": 486,
+"y2": 508.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s126",
+"shape": "ellipse",
+"x1": 480,
+"y1": 517.7,
+"x2": 486,
+"y2": 523.7,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s127",
+"shape": "ellipse",
+"x1": 480,
+"y1": 532.5,
+"x2": 486,
+"y2": 538.5,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s128",
+"shape": "ellipse",
+"x1": 480,
+"y1": 547.4,
+"x2": 486,
+"y2": 553.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s129",
+"shape": "ellipse",
+"x1": 480,
+"y1": 562.2,
+"x2": 486,
+"y2": 568.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s130",
+"shape": "ellipse",
+"x1": 480,
+"y1": 577.1,
+"x2": 486,
+"y2": 583.1,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s131",
+"shape": "ellipse",
+"x1": 480,
+"y1": 591.9,
+"x2": 486,
+"y2": 597.9,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s132",
+"shape": "ellipse",
+"x1": 480,
+"y1": 606.8,
+"x2": 486,
+"y2": 612.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s133",
+"shape": "ellipse",
+"x1": 480,
+"y1": 621.6,
+"x2": 486,
+"y2": 627.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s134",
+"shape": "ellipse",
+"x1": 480,
+"y1": 636.5,
+"x2": 486,
+"y2": 642.5,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s135",
+"shape": "ellipse",
+"x1": 480,
+"y1": 651.3,
+"x2": 486,
+"y2": 657.3,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s136",
+"shape": "ellipse",
+"x1": 480,
+"y1": 666.2,
+"x2": 486,
+"y2": 672.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s137",
+"shape": "ellipse",
+"x1": 480,
+"y1": 681.0,
+"x2": 486,
+"y2": 687.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s138",
+"shape": "ellipse",
+"x1": 480,
+"y1": 695.9,
+"x2": 486,
+"y2": 701.9,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s139",
+"shape": "ellipse",
+"x1": 480,
+"y1": 710.7,
+"x2": 486,
+"y2": 716.7,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s140",
+"shape": "ellipse",
+"x1": 480,
+"y1": 725.6,
+"x2": 486,
+"y2": 731.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s141",
+"shape": "line",
+"x1": 494,
+"y1": 149.4,
+"x2": 494,
+"y2": 179.1,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s142",
+"shape": "ellipse",
+"x1": 492,
+"y1": 147.4,
+"x2": 496,
+"y2": 151.4,
+"folio": "$F"
+},
+{
+"op": "set_shape",
+"index": "$s142",
+"property": "fill",
+"value": "black",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s143",
+"shape": "ellipse",
+"x1": 492,
+"y1": 162.3,
+"x2": 496,
+"y2": 166.3,
+"folio": "$F"
+},
+{
+"op": "set_shape",
+"index": "$s143",
+"property": "fill",
+"value": "black",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s144",
+"shape": "ellipse",
+"x1": 492,
+"y1": 177.1,
+"x2": 496,
+"y2": 181.1,
+"folio": "$F"
+},
+{
+"op": "set_shape",
+"index": "$s144",
+"property": "fill",
+"value": "black",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s145",
+"shape": "line",
+"x1": 494,
+"y1": 194.0,
+"x2": 494,
+"y2": 223.7,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s146",
+"shape": "ellipse",
+"x1": 492,
+"y1": 192.0,
+"x2": 496,
+"y2": 196.0,
+"folio": "$F"
+},
+{
+"op": "set_shape",
+"index": "$s146",
+"property": "fill",
+"value": "black",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s147",
+"shape": "ellipse",
+"x1": 492,
+"y1": 206.8,
+"x2": 496,
+"y2": 210.8,
+"folio": "$F"
+},
+{
+"op": "set_shape",
+"index": "$s147",
+"property": "fill",
+"value": "black",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s148",
+"shape": "ellipse",
+"x1": 492,
+"y1": 221.7,
+"x2": 496,
+"y2": 225.7,
+"folio": "$F"
+},
+{
+"op": "set_shape",
+"index": "$s148",
+"property": "fill",
+"value": "black",
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t15",
+"text": "=1DA0.C1-T1:230V",
+"x": 243,
+"y": 139.9,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t16",
+"text": "=1DA0.C1/1.3",
+"x": 392,
+"y": 139.9,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t17",
+"text": "1",
+"x": 525.2,
+"y": 139.9,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t18",
+"text": "=1DA0.C1-S2:6",
+"x": 563,
+"y": 139.9,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t19",
+"text": "=1DA0.E1/1.3",
+"x": 392,
+"y": 154.8,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t20",
+"text": "2",
+"x": 525.2,
+"y": 154.8,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t21",
+"text": "=1DA0.E1-M1:1",
+"x": 563,
+"y": 154.8,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t22",
+"text": "=1DA0.R1-K1:3",
+"x": 243,
+"y": 169.6,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t23",
+"text": "=1DB1.D1/1.4",
+"x": 392,
+"y": 169.6,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t24",
+"text": "3",
+"x": 525.2,
+"y": 169.6,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t25",
+"text": "=1DB1.U1-A1-X3:2",
+"x": 563,
+"y": 169.6,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t26",
+"text": "=1DA0.C1-T1:N",
+"x": 243,
+"y": 184.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t27",
+"text": "=1DA0.C1/1.2",
+"x": 392,
+"y": 184.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t28",
+"text": "4",
+"x": 525.2,
+"y": 184.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t29",
+"text": "=1DA0.C1-S2:2",
+"x": 563,
+"y": 184.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t30",
+"text": "=1DA0.E1/1.3",
+"x": 392,
+"y": 199.3,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t31",
+"text": "5",
+"x": 525.2,
+"y": 199.3,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t32",
+"text": "=1DA0.E1-M1:2",
+"x": 563,
+"y": 199.3,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t33",
+"text": "=1DA0.R1-K1:5",
+"x": 243,
+"y": 214.2,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t34",
+"text": "=1DB1.D1/1.4",
+"x": 392,
+"y": 214.2,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t35",
+"text": "6",
+"x": 525.2,
+"y": 214.2,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t36",
+"text": "=1DB1.U1-A1-X3:3",
+"x": 563,
+"y": 214.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s149",
+"shape": "rectangle",
+"x1": 728,
+"y1": 23,
+"x2": 950,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "set_shape",
+"index": "$s149",
+"property": "width",
+"value": "2",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s150",
+"shape": "line",
+"x1": 800,
+"y1": 23,
+"x2": 800,
+"y2": 142,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s151",
+"shape": "line",
+"x1": 830,
+"y1": 23,
+"x2": 830,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s152",
+"shape": "line",
+"x1": 842.0,
+"y1": 23,
+"x2": 842.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s153",
+"shape": "line",
+"x1": 854.0,
+"y1": 23,
+"x2": 854.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s154",
+"shape": "line",
+"x1": 866.0,
+"y1": 23,
+"x2": 866.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s155",
+"shape": "line",
+"x1": 878.0,
+"y1": 23,
+"x2": 878.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s156",
+"shape": "line",
+"x1": 890.0,
+"y1": 23,
+"x2": 890.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s157",
+"shape": "line",
+"x1": 902.0,
+"y1": 23,
+"x2": 902.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s158",
+"shape": "line",
+"x1": 914.0,
+"y1": 23,
+"x2": 914.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s159",
+"shape": "line",
+"x1": 926.0,
+"y1": 23,
+"x2": 926.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s160",
+"shape": "line",
+"x1": 938.0,
+"y1": 23,
+"x2": 938.0,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s161",
+"shape": "line",
+"x1": 728,
+"y1": 142.0,
+"x2": 950,
+"y2": 142.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s162",
+"shape": "line",
+"x1": 728,
+"y1": 156.8,
+"x2": 950,
+"y2": 156.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s163",
+"shape": "line",
+"x1": 728,
+"y1": 171.7,
+"x2": 950,
+"y2": 171.7,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s164",
+"shape": "line",
+"x1": 728,
+"y1": 186.6,
+"x2": 950,
+"y2": 186.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s165",
+"shape": "line",
+"x1": 728,
+"y1": 201.4,
+"x2": 950,
+"y2": 201.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s166",
+"shape": "line",
+"x1": 728,
+"y1": 216.2,
+"x2": 950,
+"y2": 216.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s167",
+"shape": "line",
+"x1": 728,
+"y1": 231.1,
+"x2": 950,
+"y2": 231.1,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s168",
+"shape": "line",
+"x1": 728,
+"y1": 245.9,
+"x2": 950,
+"y2": 245.9,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s169",
+"shape": "line",
+"x1": 728,
+"y1": 260.8,
+"x2": 950,
+"y2": 260.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s170",
+"shape": "line",
+"x1": 728,
+"y1": 275.6,
+"x2": 950,
+"y2": 275.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s171",
+"shape": "line",
+"x1": 728,
+"y1": 290.5,
+"x2": 950,
+"y2": 290.5,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s172",
+"shape": "line",
+"x1": 728,
+"y1": 305.4,
+"x2": 950,
+"y2": 305.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s173",
+"shape": "line",
+"x1": 728,
+"y1": 320.2,
+"x2": 950,
+"y2": 320.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s174",
+"shape": "line",
+"x1": 728,
+"y1": 335.0,
+"x2": 950,
+"y2": 335.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s175",
+"shape": "line",
+"x1": 728,
+"y1": 349.9,
+"x2": 950,
+"y2": 349.9,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s176",
+"shape": "line",
+"x1": 728,
+"y1": 364.8,
+"x2": 950,
+"y2": 364.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s177",
+"shape": "line",
+"x1": 728,
+"y1": 379.6,
+"x2": 950,
+"y2": 379.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s178",
+"shape": "line",
+"x1": 728,
+"y1": 394.4,
+"x2": 950,
+"y2": 394.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s179",
+"shape": "line",
+"x1": 728,
+"y1": 409.3,
+"x2": 950,
+"y2": 409.3,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s180",
+"shape": "line",
+"x1": 728,
+"y1": 424.1,
+"x2": 950,
+"y2": 424.1,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s181",
+"shape": "line",
+"x1": 728,
+"y1": 439.0,
+"x2": 950,
+"y2": 439.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s182",
+"shape": "line",
+"x1": 728,
+"y1": 453.8,
+"x2": 950,
+"y2": 453.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s183",
+"shape": "line",
+"x1": 728,
+"y1": 468.7,
+"x2": 950,
+"y2": 468.7,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s184",
+"shape": "line",
+"x1": 728,
+"y1": 483.6,
+"x2": 950,
+"y2": 483.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s185",
+"shape": "line",
+"x1": 728,
+"y1": 498.4,
+"x2": 950,
+"y2": 498.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s186",
+"shape": "line",
+"x1": 728,
+"y1": 513.2,
+"x2": 950,
+"y2": 513.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s187",
+"shape": "line",
+"x1": 728,
+"y1": 528.1,
+"x2": 950,
+"y2": 528.1,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s188",
+"shape": "line",
+"x1": 728,
+"y1": 543.0,
+"x2": 950,
+"y2": 543.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s189",
+"shape": "line",
+"x1": 728,
+"y1": 557.8,
+"x2": 950,
+"y2": 557.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s190",
+"shape": "line",
+"x1": 728,
+"y1": 572.6,
+"x2": 950,
+"y2": 572.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s191",
+"shape": "line",
+"x1": 728,
+"y1": 587.5,
+"x2": 950,
+"y2": 587.5,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s192",
+"shape": "line",
+"x1": 728,
+"y1": 602.3,
+"x2": 950,
+"y2": 602.3,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s193",
+"shape": "line",
+"x1": 728,
+"y1": 617.2,
+"x2": 950,
+"y2": 617.2,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s194",
+"shape": "line",
+"x1": 728,
+"y1": 632.0,
+"x2": 950,
+"y2": 632.0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s195",
+"shape": "line",
+"x1": 728,
+"y1": 646.9,
+"x2": 950,
+"y2": 646.9,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s196",
+"shape": "line",
+"x1": 728,
+"y1": 661.8,
+"x2": 950,
+"y2": 661.8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s197",
+"shape": "line",
+"x1": 728,
+"y1": 676.6,
+"x2": 950,
+"y2": 676.6,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s198",
+"shape": "line",
+"x1": 728,
+"y1": 691.4,
+"x2": 950,
+"y2": 691.4,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s199",
+"shape": "line",
+"x1": 728,
+"y1": 706.3,
+"x2": 950,
+"y2": 706.3,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s200",
+"shape": "line",
+"x1": 728,
+"y1": 721.1,
+"x2": 950,
+"y2": 721.1,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t37",
+"text": "Aderbe-",
+"x": 740.4,
+"y": 106.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t38",
+"text": "zeichnung",
+"x": 734.8,
+"y": 121.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t39",
+"text": "Nr. Typ Querschn.",
+"x": 799.5,
+"y": 140,
+"folio": "$F"
+},
+{
+"op": "rotate_text",
+"index": "$t39",
+"angle": 270,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t40",
+"text": "Kabel",
+"x": 813.5,
+"y": 106,
+"folio": "$F"
+},
+{
+"op": "rotate_text",
+"index": "$t40",
+"angle": 270,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s201",
+"shape": "rectangle",
+"x1": 962,
+"y1": 23,
+"x2": 1180,
+"y2": 736,
+"folio": "$F"
+},
+{
+"op": "set_shape",
+"index": "$s201",
+"property": "width",
+"value": "2",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s202",
+"shape": "line",
+"x1": 962,
+"y1": 51,
+"x2": 1180,
+"y2": 51,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "s203",
+"shape": "line",
+"x1": 962,
+"y1": 142,
+"x2": 1180,
+"y2": 142,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t41",
+"text": "Bemerkung",
+"x": 1041.8,
+"y": 27.5,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "t42",
+"text": "Funktionstext",
+"x": 1030.6,
+"y": 118.5,
+"folio": "$F"
+}
+]

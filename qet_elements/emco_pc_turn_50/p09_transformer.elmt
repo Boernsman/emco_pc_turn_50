@@ -1,0 +1,13 @@
+<definition version="0.100.0" type="element" link_type="simple" width="100" height="100" hotspot_x="30" hotspot_y="10"><uuid uuid="{E4826CB0-95CF-46EB-91C4-A20B0F0C54E6}"/><names><name lang="en">Transformer 230/110V-18V</name><name lang="de">Transformer 230/110V-18V</name><name lang="fr">Transformer 230/110V-18V</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>
+<ellipse x="-20" y="0" width="40" height="40" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<ellipse x="-20" y="28" width="40" height="40" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="0" y1="68" x2="0" y2="70" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<ellipse x="-2.5" y="-2.5" width="5" height="5" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="true"/>
+<ellipse x="-22.5" y="17.5" width="5" height="5" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="true"/>
+<ellipse x="-2.5" y="65.5" width="5" height="5" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="true"/>
+<text text="110V" x="6" y="-4" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text text="18V" x="5" y="80" rotation="0" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<dynamic_text x="32" y="18" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{C111ABD8-8C02-4270-8919-661B87352E29}" font="Liberation Sans,10,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<terminal uuid="{57BCC810-22FA-45F7-BC17-F5F8A00ED619}" name="110V" x="0" y="0" orientation="n" type="Generic"/>
+<terminal uuid="{CB3CCAB7-585D-47C5-8F8A-6B4F99E9B3D1}" name="230V" x="-20" y="20" orientation="w" type="Generic"/>
+<terminal uuid="{54070CF2-761C-4FAC-8079-30344891D9E2}" name="18V" x="0" y="70" orientation="s" type="Generic"/></description></definition>

@@ -1,0 +1,6 @@
+<definition version="0.100.0" type="element" link_type="simple" width="10" height="10" hotspot_x="5" hotspot_y="5"><uuid uuid="{8B0DCDC7-8DB8-5A2F-A96D-5AD4E158BC25}"/><names><name lang="en">Junction (filled dot)</name><name lang="de">Junction (filled dot)</name><name lang="fr">Junction (filled dot)</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>
+<ellipse x="-2.5" y="-2.5" width="5.0" height="5.0" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="true"/>
+<terminal uuid="{268E3261-586D-579E-88B9-8A506F0E5E1C}" name="n" x="0" y="0" orientation="n" type="Generic"/>
+<terminal uuid="{0F5E57DB-B76A-57D3-9C14-656AEC72728E}" name="e" x="0" y="0" orientation="e" type="Generic"/>
+<terminal uuid="{BAF0A9CE-46E2-540C-BCBE-8B08890E62FD}" name="s" x="0" y="0" orientation="s" type="Generic"/>
+<terminal uuid="{71D1129D-D491-560D-96B5-03CA67173EEA}" name="w" x="0" y="0" orientation="w" type="Generic"/></description></definition>

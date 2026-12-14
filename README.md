@@ -11,8 +11,8 @@ replaces its original control electronics with a **Mesa 7I76EU** Ethernet step/d
 
 It contains:
 
-1. **Wiring drawings** – an editable [QElectroTech](https://qelectrotech.org) project with the 11 folios the
-   retrofit changes or adds, in the style and numbering of the original EMCO documentation.
+1. **The complete machine schematic** – an editable [QElectroTech](https://qelectrotech.org) project of the
+   whole lathe with the retrofit (20 folios), in the style and numbering of the original EMCO documentation.
 2. **A signal map** – every 7I76EU terminal and the machine signal it connects to.
 3. **A LinuxCNC configuration** for the retrofit.
 4. **A 3D-printable mounting plate and cover** for the 7I76EU (SolidCraft design, STEP and STL).
@@ -24,24 +24,31 @@ It contains:
 
 ## The drawings
 
-`EMCO_PC_Turn_50_Retrofit_Mesa7I76EU.qet` (and the `.pdf` export), 11 folios, revision index B:
+`EMCO_PC_Turn_50_V2_Mesa7I76EU.qet` (and the `.pdf` export) – the complete machine, 20 folios. Folios the
+retrofit changes or adds carry revision index **B**, "(V2 Mesa 7I76EU)" in the title and today's revision date;
+the others are unchanged from the original documentation (Edition 93-5) and keep its dates.
 
-| # | Folio | What changes |
+| # | Folio | Retrofit |
 |---|---|---|
-| 1 | Montageplatte / mounting panel | -A2/-A3 removed; 7I76EU, level converter -A11 and pull-ups added |
-| 2 | Spannungsversorgung 24VDC Steuerung | 7I76EU field and logic power from the old fuses -F1/-F3 |
-| 3 | Mesa 7I76EU Anschlussbelegung | new: every terminal of TB1–TB6, the jumper table |
-| 4 | Kommunikation Ethernet | PC ↔ 7I76EU (192.168.1.121) instead of RS485 |
-| 5 | 7I76EU E/A-Belegung | the 32 inputs and 16 outputs, with LinuxCNC HAL names |
-| 6 | Not-Aus Kreis | the hardwired chain unchanged; 7I76EU only reads it |
-| 7 | Hauptantrieb Steuerung | main drive on step channel 2, spindle encoder on TB3 |
-| 8, 9 | Achsantrieb X / Z Steuerung | step/dir to the stepper boards, reference switches, sync Beros |
-| 10 | Werkzeugwender | turret motor and decoder on 7I76EU I/O |
-| 11 | Klemmenplan X2 | terminal strip with the new connections |
-
-The folios of the original documentation that the retrofit leaves unchanged (transformer and mains supply,
-24 V supply, fans, main drive power, axis power, other terminal strips) are **not** included, so cross-references
-such as `=1DA0.C1/1.6` point into the original EMCO documentation (Edition 93-5).
+| 1 | Montageplatte / mounting panel | **B** – -A2/-A3 removed; 7I76EU, level converter -A11, pull-ups added |
+| 2 | Einspeisung Hauptantrieb / power supply main drive | unchanged |
+| 3 | 24V Versorgung / 24 V supply | unchanged |
+| 4 | Einspeisung / power supply (transformer, rectifier) | unchanged |
+| 5 | Spannungsversorgung 24VDC Steuerung | **B** – 7I76EU field and logic power from -F1/-F3 |
+| 6 | Mesa 7I76EU Anschlussbelegung | **new** – every terminal of TB1–TB6, jumper table |
+| 7 | Kommunikation Ethernet | **B** – PC ↔ 7I76EU (192.168.1.121) instead of RS485 |
+| 8 | 7I76EU E/A-Belegung | **B** – 32 inputs, 16 outputs, LinuxCNC HAL names |
+| 9 | Verbraucher 230V / fans | unchanged |
+| 10 | Not-Aus Kreis / E-stop | **B** – hardwired chain unchanged, 7I76EU only reads it |
+| 11 | Hauptantrieb Leistung / main drive power | unchanged |
+| 12 | Hauptantrieb Steuerung / main drive control | **B** – step channel 2, spindle encoder on TB3 |
+| 13 | Achsenantrieb X-Achse Leistung / X axis power | unchanged |
+| 14 | Achsantrieb X-Achse Steuerung / X axis control | **B** – step/dir, reference switch, sync Bero |
+| 15 | Achsenantrieb Z-Achse / Z axis power | unchanged |
+| 16 | Achsantrieb Z-Achse Steuerung / Z axis control | **B** – step/dir, reference switch, sync Bero |
+| 17 | Werkzeugwender / tool turret | **B** – turret motor and decoder on 7I76EU I/O |
+| 18, 19 | Klemmenpläne / terminal strips PE, X1 | unchanged |
+| 20 | Klemmenplan X2 / terminal strip X2 | **B** – new connections |
 
 Open the `.qet` file with QElectroTech 0.200 or newer; all custom symbols are embedded.
 
@@ -49,10 +56,10 @@ Open the `.qet` file with QElectroTech 0.200 or newer; all custom symbols are em
 
 | Path | What |
 |---|---|
-| `EMCO_PC_Turn_50_Retrofit_Mesa7I76EU.qet` / `.pdf` | the retrofit drawings |
+| `EMCO_PC_Turn_50_V2_Mesa7I76EU.qet` / `.pdf` | the complete machine schematic with the retrofit |
 | `build/MESA_7I76EU_SIGNALMAP.md` | the binding pin/signal map |
 | `build/CONVENTIONS.md` | drawing conventions |
-| `build/sheets_v2/<folio>/` | per-folio generator script, `ops.json` (QElectroTech edit operations), `NOTES.md` |
+| `build/sheets/pNN/`, `build/sheets_v2/<folio>/` | per-folio generator scripts, `ops.json` (QElectroTech edit operations), `NOTES.md` (uncertain readings of the original); `sheets` = unchanged folios, `sheets_v2` = retrofit folios |
 | `qet_elements/emco_pc_turn_50/` | custom QElectroTech symbols used by the folios |
 | `linuxcnc/emco_pc_turn50_7i76eu/` | LinuxCNC 2.9.1+ config: INI, HAL, turret component, commissioning checklist |
 | `cad/` | 7I76EU mounting plate and cover: `.sc` (SolidCraft), `.step`, `.stl`, build scripts |
@@ -72,7 +79,8 @@ scripting support) and Python 3.9 or newer.
 mkdir -p ~/Library/Application\ Support/QElectroTech/QElectroTech/elements/emco_pc_turn_50
 cp qet_elements/emco_pc_turn_50/* ~/Library/Application\ Support/QElectroTech/QElectroTech/elements/emco_pc_turn_50/
 
-python3 tools/assemble.py          # -> EMCO_PC_Turn_50_Retrofit_Mesa7I76EU.qet
+python3 tools/assemble.py              # -> EMCO_PC_Turn_50_V2_Mesa7I76EU.qet (complete, 20 folios)
+python3 tools/assemble.py --retrofit   # only the 11 retrofit folios
 ```
 
 Once the project is edited by hand in QElectroTech, treat the `.qet` as the master – re-running the assembly
@@ -92,8 +100,8 @@ the board and wires leaving the terminal plugs upwards – check this against yo
 
 ## Reference material (not included)
 
-The original EMCO documentation and Mesa's 7I76EU manual are copyrighted by their owners and are not part of
-this repository (see [NOTICE.md](NOTICE.md)). The 7I76EU manual (V1.14) is available from
+The scans of the original EMCO documentation and Mesa's 7I76EU manual are copyrighted by their owners and are
+not part of this repository (see [NOTICE.md](NOTICE.md)). The 7I76EU manual (V1.14) is available from
 [mesanet.com](https://www.mesanet.com/pdf/parallel/7i76euman.pdf).
 
 ## License

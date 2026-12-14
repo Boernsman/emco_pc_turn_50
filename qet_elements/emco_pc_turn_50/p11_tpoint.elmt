@@ -1,0 +1,7 @@
+<definition version="0.100.0" type="element" link_type="simple" width="14" height="32" hotspot_x="6" hotspot_y="26"><uuid uuid="{1D4FBFB6-12A2-5ECA-A037-5DBFD26BF4C8}"/><names><name lang="en">Terminal point (open circle, T)</name><name lang="de">Terminal point (open circle, T)</name><name lang="fr">Terminal point (open circle, T)</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>
+<ellipse x="-4" y="-4" width="8" height="8" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<dynamic_text x="6" y="-24" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="false" text_from="ElementInfo" uuid="{D9BDBA12-54AA-554C-8071-BD0E555973EF}" font="Liberation Sans,8,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<terminal uuid="{7B77AF85-2908-5C11-9B2A-B69680F7B2D6}" name="n" x="0" y="-4" orientation="n" type="Generic"/>
+<terminal uuid="{A9E04126-99B8-5636-B8D4-83912EA1BFEE}" name="s" x="0" y="4" orientation="s" type="Generic"/>
+<terminal uuid="{947AB061-C430-5080-B462-3E9BE69D4A95}" name="e" x="4" y="0" orientation="e" type="Generic"/>
+<terminal uuid="{85CE3719-2CEC-5DB4-9AE5-008B72AD584F}" name="w" x="-4" y="0" orientation="w" type="Generic"/></description></definition>

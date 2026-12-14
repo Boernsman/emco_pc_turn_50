@@ -1,0 +1,44 @@
+<definition version="0.100.0" type="element" link_type="simple" width="174" height="104" hotspot_x="62" hotspot_y="2"><uuid uuid="{5037AF7E-E910-506F-A445-F4DBA5F8EEBA}"/><names><name lang="en">Transformer, tapped primary</name><name lang="de">Transformer, tapped primary</name><name lang="fr">Transformer, tapped primary</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>
+<line x1="-20" y1="10" x2="-20" y2="24" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="0" x2="0" y2="24" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="10" y1="10" x2="10" y2="24" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="40" y1="0" x2="40" y2="24" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="80" y1="0" x2="80" y2="24" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="100" y1="0" x2="100" y2="40" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<arc x="-20" y="19" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<arc x="-10" y="19" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<arc x="0" y="19" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<arc x="10" y="19" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<arc x="20" y="19" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<arc x="30" y="19" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<arc x="40" y="19" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<arc x="50" y="19" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<arc x="60" y="19" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<arc x="70" y="19" width="10" height="10" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="-30" y1="37" x2="110" y2="37" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="-30" y1="41" x2="110" y2="41" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<ellipse x="96" y="35" width="8" height="8" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<ellipse x="97.5" y="36.5" width="5.0" height="5.0" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="true"/>
+<arc x="20" y="50" width="10" height="10" start="0" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<arc x="30" y="50" width="10" height="10" start="0" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<arc x="40" y="50" width="10" height="10" start="0" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<arc x="50" y="50" width="10" height="10" start="0" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="20" y1="55" x2="20" y2="100" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="60" y1="55" x2="60" y2="100" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<dynamic_text x="-34" y="20" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="270" keep_visual_rotation="false" text_from="UserText" uuid="{C210A5AA-EEA9-57D2-8FCB-A10F25BF86CB}" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular"><text>+5%</text></dynamic_text>
+<dynamic_text x="-14" y="20" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="270" keep_visual_rotation="false" text_from="UserText" uuid="{8675F319-4955-53CC-A303-5B22563FDEB9}" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular"><text>0</text></dynamic_text>
+<dynamic_text x="-4" y="20" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="270" keep_visual_rotation="false" text_from="UserText" uuid="{DC02CF58-A0A4-5326-83F6-9A112C224333}" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular"><text>-5%</text></dynamic_text>
+<dynamic_text x="26" y="20" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="270" keep_visual_rotation="false" text_from="UserText" uuid="{CB8C024A-0375-5621-92E7-ACE8BB635E01}" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular"><text>110V</text></dynamic_text>
+<dynamic_text x="66" y="20" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="270" keep_visual_rotation="false" text_from="UserText" uuid="{79F8BC0D-4BFF-568F-ABBC-FDE0B6C43806}" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular"><text>230V</text></dynamic_text>
+<dynamic_text x="86" y="20" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="270" keep_visual_rotation="false" text_from="UserText" uuid="{20DD499E-CE06-557E-A451-AF6E484657BD}" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular"><text>PE</text></dynamic_text>
+<dynamic_text x="5" y="72" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="270" keep_visual_rotation="false" text_from="UserText" uuid="{4B7714D5-7915-5751-B6E7-BCD04BE000E3}" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular"><text>0V</text></dynamic_text>
+<dynamic_text x="63" y="72" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="270" keep_visual_rotation="false" text_from="UserText" uuid="{42D1E6C4-A373-5E6C-99DE-5EA5DE0381FC}" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular"><text>18V</text></dynamic_text>
+<dynamic_text x="-60" y="2" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="false" text_from="ElementInfo" uuid="{EDC840E0-9642-520F-8549-34A1D7EA951E}" font="Liberation Sans,12,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<terminal uuid="{4A47A4FB-5B94-5B51-9D13-BD9FA1BC8842}" name="p5" x="-20" y="10" orientation="n" type="Generic"/>
+<terminal uuid="{6191E45C-3E25-5442-A419-4C667A05EA48}" name="0" x="0" y="0" orientation="n" type="Generic"/>
+<terminal uuid="{AD671871-588E-5F22-943C-D84345F4C40F}" name="m5" x="10" y="10" orientation="n" type="Generic"/>
+<terminal uuid="{39470264-CC17-58B5-882B-37B77F17BF96}" name="110" x="40" y="0" orientation="n" type="Generic"/>
+<terminal uuid="{215DFD55-21F8-5CAC-B626-627A5D74308B}" name="230" x="80" y="0" orientation="n" type="Generic"/>
+<terminal uuid="{C45C9C1A-114E-565C-87DF-887B9A28A48D}" name="pe" x="100" y="0" orientation="n" type="Generic"/>
+<terminal uuid="{90F93E74-9589-5CEE-B06E-95AA9780A0F2}" name="0V" x="20" y="100" orientation="s" type="Generic"/>
+<terminal uuid="{F768CD1B-CDE6-5C53-9D10-292285818536}" name="18V" x="60" y="100" orientation="s" type="Generic"/></description></definition>

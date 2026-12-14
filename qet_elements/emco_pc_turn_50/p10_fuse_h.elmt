@@ -1,0 +1,10 @@
+<definition version="0.100.0" type="element" link_type="simple" width="58" height="34" hotspot_x="36" hotspot_y="26"><uuid uuid="{9D7FAF05-1BB0-5456-A75E-F8C7754438E0}"/><names><name lang="en">Fuse (horizontal)</name><name lang="de">Fuse (horizontal)</name><name lang="fr">Fuse (horizontal)</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>
+<line x1="-20" y1="0" x2="-14" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<rect x="-14" y="-4" width="28" height="8" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="14" y1="0" x2="20" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text x="-16" y="-6" text="1" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="12" y="-6" text="2" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<dynamic_text x="-34" y="-24" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="false" text_from="ElementInfo" uuid="{2625C988-079C-5A77-965B-363755D26DD3}" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<dynamic_text x="-18" y="6" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="false" text_from="ElementInfo" uuid="{2A910B33-7EAD-587A-97DF-E627396A547A}" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>comment</info_name></dynamic_text>
+<terminal uuid="{E7FC4CDC-CF4D-592A-B8C0-23093E779855}" name="1" x="-20" y="0" orientation="w" type="Generic"/>
+<terminal uuid="{A548AF91-F878-5DA6-B3D1-D139BAC7560D}" name="2" x="20" y="0" orientation="e" type="Generic"/></description></definition>

@@ -1,0 +1,8 @@
+<definition version="0.100.0" type="element" link_type="simple" width="20" height="30" hotspot_x="18" hotspot_y="2"><uuid uuid="{1BC4CF2B-3BFC-5051-9726-249965A79A3D}"/><names><name lang="en">Selector plug blade</name><name lang="de">Selector plug blade</name><name lang="fr">Selector plug blade</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>
+<line x1="0" y1="0" x2="0" y2="4" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="4" x2="0" y2="20" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:hight;filling:none;color:black" antialias="false"/>
+<dynamic_text x="-16" y="26" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="270" keep_visual_rotation="false" text_from="ElementInfo" uuid="{CEC022D2-B175-583F-8337-A561BD810604}" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>comment</info_name></dynamic_text>
+<terminal uuid="{A26CD668-723B-5D6D-8B7A-41094F63CE98}" name="tn" x="0" y="0" orientation="n" type="Generic"/>
+<terminal uuid="{9EE04350-9ED4-5D5B-AB63-839FBB7D53CD}" name="te" x="0" y="0" orientation="e" type="Generic"/>
+<terminal uuid="{141363A7-C310-52A3-B7C1-7100837E12EF}" name="tw" x="0" y="0" orientation="w" type="Generic"/>
+<terminal uuid="{265A0C69-2A7B-586A-ABC7-4B611145D79C}" name="b" x="0" y="20" orientation="s" type="Generic"/></description></definition>

@@ -1,0 +1,21 @@
+<definition version="0.100.0" type="element" link_type="simple" width="120" height="100" hotspot_x="40" hotspot_y="70"><uuid uuid="{EEE3D6D6-1463-4CF2-99EF-87D9AAEC346D}"/><names><name lang="en">Three-phase motor</name><name lang="de">Drehstrommotor</name><name lang="fr">Three-phase motor</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation (p17)</informations><description>
+<ellipse x="-30" y="-30" width="60" height="60" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<text x="-5" y="-4" text="M" font="Liberation Sans,10,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="-10" y="12" text="3~" font="Liberation Sans,10,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<line x1="-30" y1="-60" x2="-30" y2="-40" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="-30" y1="-40" x2="-17" y2="-25" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="-60" x2="0" y2="-30" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="30" y1="-60" x2="30" y2="-40" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="30" y1="-40" x2="17" y2="-25" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="60" y1="-60" x2="60" y2="-38" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="60" y1="-38" x2="44" y2="-20" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<arc x="40" y="-30" width="16" height="30" start="100" angle="160" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<text x="-27" y="-42" text="U1" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="3" y="-42" text="V1" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="33" y="-42" text="W1" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="63" y="-42" text="PE" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<dynamic_text x="-90" y="2" z="5" text_width="55" Halignment="AlignRight" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{532FD94E-489D-4642-8BCF-061FF1FA23B8}" font="Liberation Sans,10,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<terminal uuid="{99D720A4-F346-49A2-BC8D-C0F9886C691C}" name="U1" x="-30" y="-60" orientation="n" type="Generic"/>
+<terminal uuid="{8E6942A7-0B37-4443-A989-768A5EF53022}" name="V1" x="0" y="-60" orientation="n" type="Generic"/>
+<terminal uuid="{77DFA0B4-C140-40F0-B357-C7CEC7125F68}" name="W1" x="30" y="-60" orientation="n" type="Generic"/>
+<terminal uuid="{B617BC92-D804-4979-A4D8-22BECBE7DDE6}" name="PE" x="60" y="-60" orientation="n" type="Generic"/></description></definition>

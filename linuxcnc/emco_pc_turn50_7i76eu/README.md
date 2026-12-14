@@ -1,6 +1,6 @@
 # LinuxCNC configuration – EMCO PC Turn 50 with Mesa 7I76EU
 
-Matches the wiring in `EMCO_PC_Turn_50_Retrofit_Mesa7I76EU.qet` and `build/MESA_7I76EU_SIGNALMAP.md`.
+Matches the wiring in `EMCO_PC_Turn_50_V2_Mesa7I76EU.qet` and `build/MESA_7I76EU_SIGNALMAP.md`.
 LinuxCNC **2.9.1 or newer** (first version with 7I76EU support). The card shows up as board
 `7i76e`, so every HAL name starts with `hm2_7i76e.0.` — checked against a real 7I76EU
 `halcmd show all hm2` dump, including the 7I76EU-only parameters `output_source`, `output_sink`, `spinmode`.

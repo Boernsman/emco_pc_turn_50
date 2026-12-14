@@ -1,0 +1,9 @@
+<definition version="0.100.0" type="element" link_type="simple" width="41" height="45" hotspot_x="29" hotspot_y="22"><uuid uuid="{AE414F9E-72F4-5B01-ADE8-29852C9CFA0A}"/><names><name lang="en">Fuse (vertical)</name><name lang="de">Fuse (vertical)</name><name lang="fr">Fuse (vertical)</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>
+<line x1="0" y1="-20" x2="0" y2="-14" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<rect x="-4" y="-14" width="8" height="28" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="14" x2="0" y2="20" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text x="5" y="-9" text="1" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="5" y="21" text="2" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<dynamic_text x="-27" y="19" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="false" text_from="ElementInfo" uuid="{40E65B83-1F61-50CA-A3E6-AE46DAFFDBBD}" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>comment</info_name></dynamic_text>
+<terminal uuid="{68D1B808-844B-5689-AC70-D60BD7BE5408}" name="1" x="0" y="-20" orientation="n" type="Generic"/>
+<terminal uuid="{2972F37B-DCA2-5AD0-8535-F0724DA43229}" name="2" x="0" y="20" orientation="s" type="Generic"/></description></definition>

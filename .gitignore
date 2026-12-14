@@ -21,48 +21,26 @@ reference/mesa/*.pdf
 .vscode/
 .idea/
 
-# --- redrawing of the original EMCO documentation: kept locally, not published ---
-build/sheets/
+# --- original-documentation folios that the retrofit (V2) replaces: kept locally, not published ---
+build/sheets/*
+# unchanged original folios that are part of the complete V2 schematic:
+!build/sheets/p09/
+!build/sheets/p10/
+!build/sheets/p11/
+!build/sheets/p15/
+!build/sheets/p17/
+!build/sheets/p19/
+!build/sheets/p21/
+!build/sheets/p24/
+!build/sheets/p25/
+!build/sheets/p16/
+build/sheets/p16/*
+!build/sheets/p16/src/
 EMCO_PC_Turn_50.qet
 EMCO_PC_Turn_50.pdf
-EMCO_PC_Turn_50_V2_Mesa7I76EU.qet
-EMCO_PC_Turn_50_V2_Mesa7I76EU.pdf
+EMCO_PC_Turn_50_Retrofit_Mesa7I76EU.qet
+EMCO_PC_Turn_50_Retrofit_Mesa7I76EU.pdf
+# symbols used only by the folios above:
 qet_elements/emco_pc_turn_50/p08_mounting_panel.elmt
-qet_elements/emco_pc_turn_50/p09_contact_no.elmt
-qet_elements/emco_pc_turn_50/p09_keyswitch2.elmt
-qet_elements/emco_pc_turn_50/p09_motor.elmt
-qet_elements/emco_pc_turn_50/p09_transformer.elmt
-qet_elements/emco_pc_turn_50/p10_fuse_h.elmt
-qet_elements/emco_pc_turn_50/p10_fuse_v.elmt
-qet_elements/emco_pc_turn_50/p10_motor.elmt
-qet_elements/emco_pc_turn_50/p10_no.elmt
-qet_elements/emco_pc_turn_50/p10_node.elmt
-qet_elements/emco_pc_turn_50/p10_port_n.elmt
-qet_elements/emco_pc_turn_50/p10_port_s.elmt
-qet_elements/emco_pc_turn_50/p10_rectifier.elmt
-qet_elements/emco_pc_turn_50/p10_xref_w.elmt
-qet_elements/emco_pc_turn_50/p11_blade.elmt
-qet_elements/emco_pc_turn_50/p11_bridge.elmt
-qet_elements/emco_pc_turn_50/p11_cap.elmt
-qet_elements/emco_pc_turn_50/p11_fuse_h.elmt
-qet_elements/emco_pc_turn_50/p11_fuse_v.elmt
-qet_elements/emco_pc_turn_50/p11_keyswitch3.elmt
-qet_elements/emco_pc_turn_50/p11_node.elmt
-qet_elements/emco_pc_turn_50/p11_pe_rail_bot.elmt
-qet_elements/emco_pc_turn_50/p11_pe_rail_top.elmt
-qet_elements/emco_pc_turn_50/p11_sock_bot_pe.elmt
-qet_elements/emco_pc_turn_50/p11_sock_bot.elmt
-qet_elements/emco_pc_turn_50/p11_sock_top_pe.elmt
-qet_elements/emco_pc_turn_50/p11_sock_top.elmt
-qet_elements/emco_pc_turn_50/p11_tpoint.elmt
-qet_elements/emco_pc_turn_50/p11_trafo.elmt
 qet_elements/emco_pc_turn_50/p12_hpin.elmt
 qet_elements/emco_pc_turn_50/p13_dot.elmt
-qet_elements/emco_pc_turn_50/p15_fan_motor.elmt
-qet_elements/emco_pc_turn_50/p15_pe_rail_down.elmt
-qet_elements/emco_pc_turn_50/p15_xref_left.elmt
-qet_elements/emco_pc_turn_50/p15_xtap.elmt
-qet_elements/emco_pc_turn_50/p17_motor.elmt
-qet_elements/emco_pc_turn_50/p17_pe_rail.elmt
-qet_elements/emco_pc_turn_50/p19_stepper_board.elmt
-qet_elements/emco_pc_turn_50/p19_stepper_motor.elmt

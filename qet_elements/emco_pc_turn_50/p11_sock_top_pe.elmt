@@ -1,0 +1,9 @@
+<definition version="0.100.0" type="element" link_type="simple" width="46" height="36" hotspot_x="7" hotspot_y="24"><uuid uuid="{AEA4751F-7542-5236-A469-FE88EE5E42AE}"/><names><name lang="en">Socket contact (top)</name><name lang="de">Socket contact (top)</name><name lang="fr">Socket contact (top)</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>
+<arc x="-5" y="-5" width="10" height="10" start="0" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="0" y1="-2" x2="0" y2="10" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:hight;filling:none;color:black" antialias="false"/>
+<ellipse x="23" y="-22" width="14" height="14" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="30" y1="-20" x2="30" y2="-15" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="26" y1="-15" x2="34" y2="-15" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="27.5" y1="-13" x2="32.5" y2="-13" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="29" y1="-11" x2="31" y2="-11" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<terminal uuid="{B83F8769-8E91-5697-893C-C33928612E08}" name="s" x="0" y="10" orientation="s" type="Generic"/></description></definition>

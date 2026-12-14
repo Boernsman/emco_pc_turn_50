@@ -1,0 +1,1308 @@
+[
+{
+"op": "add_folio",
+"id": "F"
+},
+{
+"op": "set_folio_border",
+"property": "columns",
+"value": "8",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "column-width",
+"value": "150",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "rows",
+"value": "5",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "row-height",
+"value": "150",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "display-rows",
+"value": "false",
+"folio": "$F"
+},
+{
+"op": "set_conductor_default",
+"property": "displaytext",
+"value": "false",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "title",
+"value": "HAUPTANTRIEB LEISTUNG / MAIN DRIVE POWER",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "author",
+"value": "Schörghofer",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "plant",
+"value": "=1DB1.D1",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "locmach",
+"value": "+1DL1",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "folio",
+"value": "1",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "filename",
+"value": "A6./PC/ST/D",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "xl",
+"path": "custom://emco_pc_turn_50/xref.elmt",
+"x": 290,
+"y": 60,
+"folio": "$F"
+},
+{
+"op": "rotate_element",
+"element": "$xl",
+"angle": 180,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$xl",
+"label": "230VAC1/=1DA0.E1/1.5",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "xn",
+"path": "custom://emco_pc_turn_50/xref.elmt",
+"x": 290,
+"y": 110,
+"folio": "$F"
+},
+{
+"op": "rotate_element",
+"element": "$xn",
+"angle": 180,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$xn",
+"label": "N1/=1DA0.E1/1.5",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$xl",
+"index": 0,
+"property": "x",
+"value": "128",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$xl",
+"index": 0,
+"property": "y",
+"value": "7",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$xn",
+"index": 0,
+"property": "x",
+"value": "98",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$xn",
+"index": 0,
+"property": "y",
+"value": "7",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "n3",
+"path": "custom://emco_pc_turn_50/p16_node.elmt",
+"x": 440,
+"y": 60,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$n3",
+"label": "3",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "n6",
+"path": "custom://emco_pc_turn_50/p16_node.elmt",
+"x": 520,
+"y": 110,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$n6",
+"label": "6",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "k1a",
+"path": "custom://emco_pc_turn_50/p16_contact_no.elmt",
+"x": 610,
+"y": 180,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$k1a",
+"label": "-K1",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "k2a",
+"path": "custom://emco_pc_turn_50/p16_contact_no.elmt",
+"x": 610,
+"y": 240,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$k2a",
+"label": "-K2",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "k1b",
+"path": "custom://emco_pc_turn_50/p16_contact_no.elmt",
+"x": 720,
+"y": 180,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$k1b",
+"label": "-K1",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "k2b",
+"path": "custom://emco_pc_turn_50/p16_contact_no.elmt",
+"x": 720,
+"y": 240,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$k2b",
+"label": "-K2",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$k1a",
+"index": 0,
+"property": "y",
+"value": "4",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$k1a",
+"key": "comment",
+"value": "=1DA0.R1",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$k2a",
+"index": 0,
+"property": "y",
+"value": "4",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$k2a",
+"key": "comment",
+"value": "=1DA0.R1",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$k1b",
+"index": 0,
+"property": "y",
+"value": "4",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$k1b",
+"key": "comment",
+"value": "=1DA0.R1",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$k2b",
+"index": 0,
+"property": "y",
+"value": "4",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$k2b",
+"key": "comment",
+"value": "=1DA0.R1",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "pe",
+"path": "custom://emco_pc_turn_50/p17_pe_rail.elmt",
+"x": 320,
+"y": 240,
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "c1",
+"path": "custom://emco_pc_turn_50/p16_socket.elmt",
+"x": 320,
+"y": 330,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$c1",
+"label": "1",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "c2",
+"path": "custom://emco_pc_turn_50/p16_socket.elmt",
+"x": 440,
+"y": 330,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$c2",
+"label": "2",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "c3",
+"path": "custom://emco_pc_turn_50/p16_socket.elmt",
+"x": 520,
+"y": 330,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$c3",
+"label": "3",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "c4",
+"path": "custom://emco_pc_turn_50/p16_socket.elmt",
+"x": 610,
+"y": 330,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$c4",
+"label": "4",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "c5",
+"path": "custom://emco_pc_turn_50/p16_socket.elmt",
+"x": 720,
+"y": 330,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$c5",
+"label": "5",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "d2",
+"path": "custom://emco_pc_turn_50/p16_socket.elmt",
+"x": 420,
+"y": 530,
+"folio": "$F"
+},
+{
+"op": "rotate_element",
+"element": "$d2",
+"angle": 180,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$d2",
+"label": "2",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$d2",
+"index": 0,
+"property": "x",
+"value": "-4",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$d2",
+"index": 0,
+"property": "y",
+"value": "-2",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "d3",
+"path": "custom://emco_pc_turn_50/p16_socket.elmt",
+"x": 450,
+"y": 530,
+"folio": "$F"
+},
+{
+"op": "rotate_element",
+"element": "$d3",
+"angle": 180,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$d3",
+"label": "3",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$d3",
+"index": 0,
+"property": "x",
+"value": "-4",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$d3",
+"index": 0,
+"property": "y",
+"value": "-2",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "d4",
+"path": "custom://emco_pc_turn_50/p16_socket.elmt",
+"x": 480,
+"y": 530,
+"folio": "$F"
+},
+{
+"op": "rotate_element",
+"element": "$d4",
+"angle": 180,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$d4",
+"label": "4",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$d4",
+"index": 0,
+"property": "x",
+"value": "-4",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$d4",
+"index": 0,
+"property": "y",
+"value": "-2",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "d1",
+"path": "custom://emco_pc_turn_50/p16_socket.elmt",
+"x": 510,
+"y": 530,
+"folio": "$F"
+},
+{
+"op": "rotate_element",
+"element": "$d1",
+"angle": 180,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$d1",
+"label": "1",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$d1",
+"index": 0,
+"property": "x",
+"value": "-4",
+"folio": "$F"
+},
+{
+"op": "set_element_text",
+"element": "$d1",
+"index": 0,
+"property": "y",
+"value": "-2",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "m1",
+"path": "custom://emco_pc_turn_50/p17_motor.elmt",
+"x": 450,
+"y": 660,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$m1",
+"label": "-M1",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$m1",
+"key": "comment",
+"value": "0,37kW 220/380V 1370U/min IP54",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "f1",
+"path": "common://10_electric/10_allpole/200_fuses_protective_gears/10_fuses/pojistka1p.elmt",
+"x": 450,
+"y": 410,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$f1",
+"label": "-F1",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$f1",
+"key": "comment",
+"value": "100mAT",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "f2",
+"path": "common://10_electric/10_allpole/200_fuses_protective_gears/10_fuses/pojistka1p.elmt",
+"x": 510,
+"y": 410,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$f2",
+"label": "-F2",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$f2",
+"key": "comment",
+"value": "4AFF",
+"folio": "$F"
+},
+{
+"op": "place_element_texts",
+"elements": [
+"$f1",
+"$f2"
+],
+"where": "left",
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$xl",
+"from_terminal": 0,
+"to": "$n3",
+"to_terminal": 1,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$n3",
+"from_terminal": 2,
+"to": "$k1a",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$k1a",
+"from_terminal": 1,
+"to": "$k2a",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$k2a",
+"from_terminal": 1,
+"to": "$c4",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$n3",
+"from_terminal": 3,
+"to": "$c2",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$xn",
+"from_terminal": 0,
+"to": "$n6",
+"to_terminal": 1,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$n6",
+"from_terminal": 2,
+"to": "$k1b",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$k1b",
+"from_terminal": 1,
+"to": "$k2b",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$k2b",
+"from_terminal": 1,
+"to": "$c5",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$n6",
+"from_terminal": 3,
+"to": "$c3",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$pe",
+"from_terminal": 0,
+"to": "$c1",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$d2",
+"from_terminal": 0,
+"to": "$m1",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$d3",
+"from_terminal": 0,
+"to": "$m1",
+"to_terminal": 1,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$d4",
+"from_terminal": 0,
+"to": "$m1",
+"to_terminal": 2,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$d1",
+"from_terminal": 0,
+"to": "$m1",
+"to_terminal": 3,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "sh1",
+"shape": "rectangle",
+"x1": 250,
+"y1": 340,
+"x2": 810,
+"y2": 520,
+"folio": "$F"
+},
+{
+"op": "set_shape",
+"index": "$sh1",
+"property": "line-style",
+"value": "dashdot",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "sh2",
+"shape": "line",
+"x1": 320,
+"y1": 340,
+"x2": 320,
+"y2": 450,
+"folio": "$F"
+},
+{
+"op": "set_shape",
+"index": "$sh2",
+"property": "line-style",
+"value": "dashed",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "sh3",
+"shape": "line",
+"x1": 320,
+"y1": 450,
+"x2": 510,
+"y2": 450,
+"folio": "$F"
+},
+{
+"op": "set_shape",
+"index": "$sh3",
+"property": "line-style",
+"value": "dashed",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "sh4",
+"shape": "line",
+"x1": 510,
+"y1": 450,
+"x2": 510,
+"y2": 520,
+"folio": "$F"
+},
+{
+"op": "set_shape",
+"index": "$sh4",
+"property": "line-style",
+"value": "dashed",
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx5",
+"text": "=1DA0.C1",
+"x": 375,
+"y": 47,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx6",
+"text": "-X1",
+"x": 410,
+"y": 66,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx7",
+"text": "=1DA0.C1",
+"x": 463,
+"y": 92,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx8",
+"text": "-X1",
+"x": 498,
+"y": 110,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx9",
+"text": "230V 1/N/PE~50/60Hz",
+"x": 467,
+"y": 47,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx10",
+"text": "=1DA0.R1",
+"x": 541,
+"y": 161,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx11",
+"text": "=1DA0.R1",
+"x": 541,
+"y": 221,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx12",
+"text": "/1.2",
+"x": 569,
+"y": 204,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx13",
+"text": "/1.3",
+"x": 569,
+"y": 266,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx14",
+"text": "3",
+"x": 616,
+"y": 160,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx15",
+"text": "4",
+"x": 616,
+"y": 186,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx16",
+"text": "3",
+"x": 616,
+"y": 219,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx17",
+"text": "4",
+"x": 616,
+"y": 246,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx18",
+"text": "=1DA0.R1",
+"x": 645,
+"y": 161,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx19",
+"text": "=1DA0.R1",
+"x": 645,
+"y": 221,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx20",
+"text": "/1.2",
+"x": 673,
+"y": 204,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx21",
+"text": "/1.3",
+"x": 673,
+"y": 266,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx22",
+"text": "5",
+"x": 719,
+"y": 160,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx23",
+"text": "6",
+"x": 719,
+"y": 186,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx24",
+"text": "5",
+"x": 719,
+"y": 219,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx25",
+"text": "6",
+"x": 719,
+"y": 246,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx26",
+"text": "=.U1",
+"x": 284,
+"y": 308,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx27",
+"text": "-A1-X3",
+"x": 270,
+"y": 326,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx28",
+"text": "<1>",
+"x": 430,
+"y": 363,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx29",
+"text": "<1>",
+"x": 519,
+"y": 363,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx30",
+"text": "<2>",
+"x": 607,
+"y": 363,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx31",
+"text": "<2>",
+"x": 710,
+"y": 363,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx32",
+"text": "Y4A400000",
+"x": 569,
+"y": 414,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx33",
+"text": "=.U1",
+"x": 216,
+"y": 425,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx34",
+"text": "-A1",
+"x": 223,
+"y": 443,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx35",
+"text": "=.M1/1.1",
+"x": 188,
+"y": 455,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx36",
+"text": "<3>",
+"x": 262,
+"y": 439,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx37",
+"text": "=.U1",
+"x": 386,
+"y": 524,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx38",
+"text": "-A1-X2",
+"x": 372,
+"y": 542,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "sh39",
+"shape": "line",
+"x1": 401,
+"y1": 600,
+"x2": 536,
+"y2": 570,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "sh40",
+"shape": "line",
+"x1": 536,
+"y1": 570,
+"x2": 571,
+"y2": 570,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx41",
+"text": "3030",
+"x": 534,
+"y": 555,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx42",
+"text": "+1DU1",
+"x": 377,
+"y": 647,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx43",
+"text": "0,37kW",
+"x": 526,
+"y": 631,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx44",
+"text": "220/380V",
+"x": 526,
+"y": 643,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx45",
+"text": "1370U/min",
+"x": 526,
+"y": 656,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx46",
+"text": "Schutzart IP54",
+"x": 526,
+"y": 669,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx47",
+"text": "<4>",
+"x": 448,
+"y": 691,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx48",
+"text": "No. < >",
+"x": 1018,
+"y": 12,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx49",
+"text": "1",
+"x": 1025,
+"y": 45,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx50",
+"text": "Versorgung Steuerelekt.",
+"x": 1045,
+"y": 45,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx51",
+"text": "2",
+"x": 1025,
+"y": 75,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx52",
+"text": "Versorgung Leistungselekt.",
+"x": 1045,
+"y": 75,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx53",
+"text": "3",
+"x": 1025,
+"y": 105,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx54",
+"text": "Hauptantriebsplatine",
+"x": 1045,
+"y": 105,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx55",
+"text": "4",
+"x": 1025,
+"y": 135,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx56",
+"text": "Hauptmotor",
+"x": 1045,
+"y": 135,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx57",
+"text": "1",
+"x": 1025,
+"y": 347,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx58",
+"text": "supply control electronic",
+"x": 1045,
+"y": 347,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx59",
+"text": "2",
+"x": 1025,
+"y": 376,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx60",
+"text": "supply power electronic",
+"x": 1045,
+"y": 376,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx61",
+"text": "3",
+"x": 1025,
+"y": 405,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx62",
+"text": "main drive board",
+"x": 1045,
+"y": 405,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx63",
+"text": "4",
+"x": 1025,
+"y": 436,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx64",
+"text": "main motor",
+"x": 1045,
+"y": 436,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"id": "tx65",
+"text": "100",
+"x": 1020,
+"y": 675,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "sh66",
+"shape": "line",
+"x1": 1042,
+"y1": 20,
+"x2": 1042,
+"y2": 750,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "sh67",
+"shape": "line",
+"x1": 1013,
+"y1": 43,
+"x2": 1200,
+"y2": 43,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "sh68",
+"shape": "line",
+"x1": 1013,
+"y1": 343,
+"x2": 1200,
+"y2": 343,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"id": "sh69",
+"shape": "line",
+"x1": 1013,
+"y1": 673,
+"x2": 1200,
+"y2": 673,
+"folio": "$F"
+}
+]

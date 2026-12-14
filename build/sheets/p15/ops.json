@@ -1,0 +1,416 @@
+[
+{
+"op": "add_folio",
+"id": "F"
+},
+{
+"op": "set_folio_border",
+"property": "columns",
+"value": "8",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "column-width",
+"value": "150",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "rows",
+"value": "5",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "row-height",
+"value": "150",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "display-rows",
+"value": "false",
+"folio": "$F"
+},
+{
+"op": "set_conductor_default",
+"property": "displaytext",
+"value": "false",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "title",
+"value": "VERBRAUCHER 230V / CONSUMER 230V",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "author",
+"value": "Schörghofer",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "plant",
+"value": "=1DA0.E1",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "locmach",
+"value": "+1DL1",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "folio",
+"value": "1",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "filename",
+"value": "A6./PC/ST/D",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "xl",
+"path": "custom://emco_pc_turn_50/p15_xref_left.elmt",
+"x": 260,
+"y": 180,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$xl",
+"label": "230VAC/=.C1/1.5",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "xn",
+"path": "custom://emco_pc_turn_50/p15_xref_left.elmt",
+"x": 260,
+"y": 210,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$xn",
+"label": "N/=.C1/1.5",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "xl1",
+"path": "custom://emco_pc_turn_50/xref.elmt",
+"x": 750,
+"y": 180,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$xl1",
+"label": "230VAC1/=1DB1.D1/1.3",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "xn1",
+"path": "custom://emco_pc_turn_50/xref.elmt",
+"x": 750,
+"y": 210,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$xn1",
+"label": "N1/=1DB1.D1/1.3",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "t2",
+"path": "custom://emco_pc_turn_50/p15_xtap.elmt",
+"x": 420,
+"y": 180,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$t2",
+"label": "2",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "t5",
+"path": "custom://emco_pc_turn_50/p15_xtap.elmt",
+"x": 450,
+"y": 210,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$t5",
+"label": "5",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "m1",
+"path": "custom://emco_pc_turn_50/p15_fan_motor.elmt",
+"x": 420,
+"y": 600,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$m1",
+"label": "-M1",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$m1",
+"key": "comment",
+"value": "Lüfter 230VAC\n50/60Hz\n0.125A",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "m2",
+"path": "custom://emco_pc_turn_50/p15_fan_motor.elmt",
+"x": 560,
+"y": 600,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$m2",
+"label": "-M2",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$m2",
+"key": "comment",
+"value": "Lüfter 230VAC\n50/60Hz\n0.125A",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "pe",
+"path": "custom://emco_pc_turn_50/p15_pe_rail_down.elmt",
+"x": 480,
+"y": 490,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$pe",
+"label": "PE",
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$xl",
+"from_terminal": 0,
+"to": "$t2",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$t2",
+"from_terminal": 1,
+"to": "$xl1",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$xn",
+"from_terminal": 0,
+"to": "$t5",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$t5",
+"from_terminal": 1,
+"to": "$xn1",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$t2",
+"from_terminal": 2,
+"to": "$m1",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$t5",
+"from_terminal": 2,
+"to": "$m1",
+"to_terminal": 1,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$pe",
+"from_terminal": 0,
+"to": "$m1",
+"to_terminal": 2,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$m2",
+"from_terminal": 0,
+"to": "$m1",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$m2",
+"from_terminal": 1,
+"to": "$m1",
+"to_terminal": 1,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$m2",
+"from_terminal": 2,
+"to": "$m1",
+"to_terminal": 2,
+"folio": "$F"
+},
+{
+"op": "move_conductor_segment",
+"element": "$m2",
+"terminal": 0,
+"segment": 2,
+"dx": 0,
+"dy": 5,
+"folio": "$F"
+},
+{
+"op": "move_conductor_segment",
+"element": "$m2",
+"terminal": 1,
+"segment": 2,
+"dx": 0,
+"dy": -10,
+"folio": "$F"
+},
+{
+"op": "move_conductor_segment",
+"element": "$m2",
+"terminal": 2,
+"segment": 2,
+"dx": 0,
+"dy": -25,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "=.C1",
+"x": 382,
+"y": 140,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "-X1",
+"x": 386,
+"y": 158,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "230V 1/N/PE~50/60Hz",
+"x": 525,
+"y": 162,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "<1>",
+"x": 428,
+"y": 637,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "<2>",
+"x": 568,
+"y": 637,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "1",
+"x": 1073,
+"y": 47,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Lüfter",
+"x": 1098,
+"y": 47,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "2",
+"x": 1073,
+"y": 77,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Lüfter",
+"x": 1098,
+"y": 77,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "1",
+"x": 1073,
+"y": 355,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "fan",
+"x": 1098,
+"y": 355,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "2",
+"x": 1073,
+"y": 385,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "fan",
+"x": 1098,
+"y": 385,
+"folio": "$F"
+}
+]

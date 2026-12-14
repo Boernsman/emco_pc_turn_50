@@ -1,0 +1,10 @@
+<definition version="0.100.0" type="element" link_type="simple" width="54" height="44" hotspot_x="40" hotspot_y="22"><uuid uuid="{ED54B725-D5F0-55B1-AAA0-8C5CA864EE12}"/><names><name lang="en">Electrolytic capacitor (vertical)</name><name lang="de">Electrolytic capacitor (vertical)</name><name lang="fr">Electrolytic capacitor (vertical)</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>
+<line x1="0" y1="-20" x2="0" y2="-3" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<rect x="-6" y="-3" width="12" height="2.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<rect x="-6" y="1.5" width="12" height="2.5" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="false"/>
+<line x1="0" y1="4" x2="0" y2="20" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text x="2" y="-5" text="+" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<dynamic_text x="-38" y="-8" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="false" text_from="ElementInfo" uuid="{C5DFD3DF-491B-5854-9CEF-757A329DE788}" font="Liberation Sans,10,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<dynamic_text x="12" y="-5" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="false" text_from="ElementInfo" uuid="{F302F51F-EBDC-5CFA-81B1-58574233702C}" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>comment</info_name></dynamic_text>
+<terminal uuid="{0E13DC6D-6CD3-52A3-9557-32B811083E06}" name="p" x="0" y="-20" orientation="n" type="Generic"/>
+<terminal uuid="{1B69BAB7-B025-5367-8787-C21C3643B57E}" name="m" x="0" y="20" orientation="s" type="Generic"/></description></definition>

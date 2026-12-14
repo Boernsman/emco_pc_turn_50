@@ -1,0 +1,11 @@
+<definition version="0.100.0" type="element" link_type="simple" width="45" height="31" hotspot_x="6" hotspot_y="12"><uuid uuid="{4A363CCA-EFB8-527D-9FE1-DCC5B3F28258}"/><names><name lang="en">Socket contact (bottom, through)</name><name lang="de">Socket contact (bottom, through)</name><name lang="fr">Socket contact (bottom, through)</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>
+<line x1="0" y1="-10" x2="0" y2="2" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:hight;filling:none;color:black" antialias="false"/>
+<polygon x1="-4" y1="0" x2="4" y2="0" x3="0" y3="6" closed="true" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="true"/>
+<line x1="0" y1="6" x2="0" y2="10" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<ellipse x="23" y="3" width="14" height="14" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="30" y1="5" x2="30" y2="10" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="26" y1="10" x2="34" y2="10" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="27.5" y1="12" x2="32.5" y2="12" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="29" y1="14" x2="31" y2="14" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<terminal uuid="{0C198486-0CEA-5284-9BA5-A302AA47AAC7}" name="n" x="0" y="-10" orientation="n" type="Generic"/>
+<terminal uuid="{4202DB0E-54CD-5B35-B56B-11D8CD40CA16}" name="s" x="0" y="10" orientation="s" type="Generic"/></description></definition>

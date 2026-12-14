@@ -4,9 +4,10 @@
 Each sheet's ops start with add_folio id "F" and address the folio as "$F", so the sheets are
 applied one qet_edit run at a time, in page order, onto the growing project.
 
-    python3 tools/assemble.py [output.qet]          # retrofit folios only (build/sheets_v2)
-    python3 tools/assemble.py --v1 | --v2 [out.qet]  # full projects; need the original-documentation
-                                                     # sheets in build/sheets/ (not part of the repository)
+    python3 tools/assemble.py [output.qet]       # complete machine schematic with the Mesa 7I76EU retrofit
+    python3 tools/assemble.py --retrofit [out]   # only the folios the retrofit changes or adds
+    python3 tools/assemble.py --v1 [out]         # original documentation; needs all build/sheets/pNN
+                                                 # (not part of the published repository)
 """
 import json
 import re
@@ -44,8 +45,8 @@ def call(tool, args):
 
 
 def main():
-    mode = "v1" if "--v1" in sys.argv else "v2" if "--v2" in sys.argv else "retrofit"
-    args = [a for a in sys.argv[1:] if a not in ("--v1", "--v2")]
+    mode = "v1" if "--v1" in sys.argv else "retrofit" if "--retrofit" in sys.argv else "v2"
+    args = [a for a in sys.argv[1:] if a not in ("--v1", "--v2", "--retrofit")]
     pages, title, default = {
         "v1": (PAGES, TITLE, "EMCO_PC_Turn_50.qet"),
         "v2": (PAGES_V2, TITLE_V2, "EMCO_PC_Turn_50_V2_Mesa7I76EU.qet"),

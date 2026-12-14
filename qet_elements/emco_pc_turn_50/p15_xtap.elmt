@@ -1,0 +1,9 @@
+<definition version="0.100.0" type="element" link_type="simple" width="30" height="40" hotspot_x="10" hotspot_y="20"><uuid uuid="{7A1E2C31-5B0D-4F7A-9C11-15F0A1B2C401}"/><names><name lang="en">Terminal on a bus line with tap downwards</name><name lang="de">Klemme mit Abzweig</name><name lang="fr">Terminal tap</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation (p15)</informations><description>
+<dynamic_text x="4" y="-20" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{7A1E2C31-5B0D-4F7A-9C11-15F0A1B2C402}" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<line x1="-10" y1="0" x2="-3" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="3" y1="0" x2="10" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="3" x2="0" y2="10" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<ellipse x="-3" y="-3" width="6" height="6" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<terminal uuid="{7A1E2C31-5B0D-4F7A-9C11-15F0A1B2C411}" name="w" x="-10" y="0" orientation="w" type="Generic"/>
+<terminal uuid="{7A1E2C31-5B0D-4F7A-9C11-15F0A1B2C412}" name="e" x="10" y="0" orientation="e" type="Generic"/>
+<terminal uuid="{7A1E2C31-5B0D-4F7A-9C11-15F0A1B2C413}" name="s" x="0" y="10" orientation="s" type="Generic"/></description></definition>

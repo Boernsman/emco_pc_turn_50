@@ -1,0 +1,10 @@
+<definition version="0.100.0" type="element" link_type="simple" width="120" height="70" hotspot_x="10" hotspot_y="35"><uuid uuid="{7A1E2C31-5B0D-4F7A-9C11-15F0A1B2C501}"/><names><name lang="en">PE rail (terminal below)</name><name lang="de">PE-Schiene</name><name lang="fr">PE rail</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation (p15)</informations><description>
+<dynamic_text x="12" y="-24" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{7A1E2C31-5B0D-4F7A-9C11-15F0A1B2C502}" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<rect x="-7" y="-30" width="14" height="28" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<ellipse x="-3" y="-26" width="6" height="6" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<ellipse x="-3" y="-13" width="6" height="6" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="0" y1="-2" x2="0" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text x="12" y="1" text="PE-SCHIENE" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="12" y="14" text="protective earth" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="12" y="27" text="terminal" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<terminal uuid="{7A1E2C31-5B0D-4F7A-9C11-15F0A1B2C511}" name="PE" x="0" y="0" orientation="s" type="Generic"/></description></definition>

@@ -1,0 +1,31 @@
+<definition version="0.100.0" type="element" link_type="simple" width="170" height="82" hotspot_x="52" hotspot_y="4"><uuid uuid="{A754862C-1F1E-5788-B8F7-81AB79CE2469}"/><names><name lang="en">Bridge rectifier in dash-dot box</name><name lang="de">Bridge rectifier in dash-dot box</name><name lang="fr">Bridge rectifier in dash-dot box</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>
+<rect x="-14" y="6" width="130" height="60" style="line-style:dashdotted;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="20" x2="100" y2="20" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="50" x2="100" y2="50" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="20" x2="0" y2="70" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="100" y1="20" x2="100" y2="70" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="30" y1="0" x2="30" y2="20" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="70" y1="0" x2="70" y2="50" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<polygon x1="10" y1="15" x2="10" y2="25" x3="20" y3="20" closed="true" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="20" y1="15" x2="20" y2="25" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<polygon x1="80" y1="15" x2="80" y2="25" x3="90" y3="20" closed="true" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="90" y1="15" x2="90" y2="25" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<polygon x1="10" y1="45" x2="10" y2="55" x3="20" y3="50" closed="true" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="20" y1="45" x2="20" y2="55" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<polygon x1="80" y1="45" x2="80" y2="55" x3="90" y3="50" closed="true" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="90" y1="45" x2="90" y2="55" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<ellipse x="28" y="18" width="4" height="4" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="true"/>
+<ellipse x="68" y="48" width="4" height="4" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="true"/>
+<ellipse x="-2" y="48" width="4" height="4" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="true"/>
+<ellipse x="98" y="48" width="4" height="4" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="true"/>
+<text x="19" y="5" text="1~" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="73" y="5" text="2" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="-8" y="76" text="-" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="3" y="76" text="3" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="93" y="76" text="+" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="103" y="76" text="4" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<dynamic_text x="-50" y="8" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="false" text_from="ElementInfo" uuid="{D20ED0BF-0C86-5B5C-BF15-AB4FE9636EB5}" font="Liberation Sans,12,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<terminal uuid="{2EDA273E-D6C5-5A98-BBD7-FD682B210AA8}" name="1" x="30" y="0" orientation="n" type="Generic"/>
+<terminal uuid="{73C583B2-9291-51F7-B870-F53085C408C9}" name="2" x="70" y="0" orientation="n" type="Generic"/>
+<terminal uuid="{8B852133-5AB7-5D19-9258-985ABBCA5B8D}" name="3" x="0" y="70" orientation="s" type="Generic"/>
+<terminal uuid="{D0E8CE63-BA81-5F0F-BE92-5D365DC34FC4}" name="4" x="100" y="70" orientation="s" type="Generic"/></description></definition>

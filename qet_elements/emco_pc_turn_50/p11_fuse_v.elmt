@@ -1,0 +1,14 @@
+<definition version="0.100.0" type="element" link_type="simple" width="55" height="64" hotspot_x="42" hotspot_y="32"><uuid uuid="{7A35B260-2679-57D6-B8F2-2C94B1EC475B}"/><names><name lang="en">Fuse in holder (vertical)</name><name lang="de">Fuse in holder (vertical)</name><name lang="fr">Fuse in holder (vertical)</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>
+<line x1="0" y1="-30" x2="0" y2="-24" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<arc x="-4" y="-26" width="8" height="8" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="0" y1="-18" x2="0" y2="-14" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<rect x="-4" y="-14" width="8" height="28" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="14" x2="0" y2="18" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<arc x="-4" y="18" width="8" height="8" start="0" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="0" y1="24" x2="0" y2="30" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text x="6" y="-10" text="1" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="6" y="19" text="2" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<dynamic_text x="-36" y="-14" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="false" text_from="ElementInfo" uuid="{C98A60A1-F8A8-53D4-B0F8-46D88C275115}" font="Liberation Sans,10,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<dynamic_text x="-40" y="0" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="false" text_from="ElementInfo" uuid="{7FADEDB9-111A-5C77-A688-5FF60648E6E4}" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>comment</info_name></dynamic_text>
+<terminal uuid="{F5DD1DC7-79D7-55AC-97DD-2F2FBD5267DD}" name="1" x="0" y="-30" orientation="n" type="Generic"/>
+<terminal uuid="{B82468C5-D8A8-588B-BF57-2DFB83E19BBF}" name="2" x="0" y="30" orientation="s" type="Generic"/></description></definition>

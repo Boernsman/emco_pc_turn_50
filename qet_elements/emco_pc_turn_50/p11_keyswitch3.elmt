@@ -1,0 +1,27 @@
+<definition version="0.100.0" type="element" link_type="simple" width="203" height="44" hotspot_x="112" hotspot_y="2"><uuid uuid="{B7C8BF78-7035-5157-B6CD-0403CFF0A36A}"/><names><name lang="en">Key main switch, 3 NO poles</name><name lang="de">Key main switch, 3 NO poles</name><name lang="fr">Key main switch, 3 NO poles</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>
+<line x1="0" y1="0" x2="0" y2="10" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="-9" y1="11" x2="0" y2="30" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="30" x2="0" y2="40" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text x="4" y="8" text="3" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="4" y="40" text="4" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<line x1="40" y1="0" x2="40" y2="10" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="31" y1="11" x2="40" y2="30" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="40" y1="30" x2="40" y2="40" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text x="44" y="8" text="3" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="44" y="40" text="4" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<line x1="80" y1="0" x2="80" y2="10" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="71" y1="11" x2="80" y2="30" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="80" y1="30" x2="80" y2="40" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<text x="84" y="8" text="3" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<text x="84" y="40" text="4" font="Liberation Sans,7,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+<line x1="-40" y1="20" x2="75" y2="20" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:dashed;line-weight:normal;filling:none;color:black" antialias="false"/>
+<arc x="-62" y="15" width="8" height="8" start="45" angle="270" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<line x1="-54" y1="19" x2="-50" y2="19" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<polygon x1="-50" y1="19" x2="-46" y2="24" x3="-42" y3="15" x4="-38" y4="24" x5="-35" y5="15" closed="false" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+<dynamic_text x="-110" y="10" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="false" text_from="ElementInfo" uuid="{5F237684-EB13-50DC-AD0C-35E17E6F7EC1}" font="Liberation Sans,11,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<terminal uuid="{ACA02AF9-F417-5F3C-8541-09A8905CB674}" name="3_0" x="0" y="0" orientation="n" type="Generic"/>
+<terminal uuid="{183CEBE2-825C-54DD-A81B-4FCF3F98A6AD}" name="4_0" x="0" y="40" orientation="s" type="Generic"/>
+<terminal uuid="{E14AD9C7-DDB7-5F37-B6C2-35E91A643F71}" name="3_1" x="40" y="0" orientation="n" type="Generic"/>
+<terminal uuid="{3ACE38ED-6108-538B-8CD3-7F39BDC2A5DB}" name="4_1" x="40" y="40" orientation="s" type="Generic"/>
+<terminal uuid="{6C48A287-E5D1-546D-B902-5671CA36A4BF}" name="3_2" x="80" y="0" orientation="n" type="Generic"/>
+<terminal uuid="{A75A779F-F0C1-5FF2-BFB3-7513F207990C}" name="4_2" x="80" y="40" orientation="s" type="Generic"/></description></definition>

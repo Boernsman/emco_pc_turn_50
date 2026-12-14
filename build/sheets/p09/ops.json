@@ -1,0 +1,811 @@
+[
+{
+"op": "add_folio",
+"id": "F"
+},
+{
+"op": "set_folio_border",
+"property": "columns",
+"value": "8",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "column-width",
+"value": "150",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "rows",
+"value": "5",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "row-height",
+"value": "150",
+"folio": "$F"
+},
+{
+"op": "set_folio_border",
+"property": "display-rows",
+"value": "false",
+"folio": "$F"
+},
+{
+"op": "set_conductor_default",
+"property": "displaytext",
+"value": "false",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "title",
+"value": "EINSPEISUNG HAUPTANTRIEB / POWER SUPPLY MAIN DRIVE",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "author",
+"value": "Schörghofer",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "plant",
+"value": "=1DA0.B1",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "locmach",
+"value": "+1DL1",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "folio",
+"value": "1",
+"folio": "$F"
+},
+{
+"op": "set_folio",
+"property": "filename",
+"value": "A6./PC/ST/D",
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "110V/230V/ 1/N/PE~50/60Hz",
+"x": 128,
+"y": 30,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 200,
+"y1": 54,
+"x2": 200,
+"y2": 79,
+"id": "s14"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "rectangle",
+"x1": 152,
+"y1": 68,
+"x2": 237,
+"y2": 142,
+"id": "s15"
+},
+{
+"op": "set_shape",
+"index": "$s15",
+"property": "line-style",
+"value": "dashed",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "fa8",
+"path": "common://10_electric/11_singlepole/200_fuses_protective_gears/10_fuses/fusible.elmt",
+"x": 200,
+"y": 100,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "6,3AT",
+"x": 156,
+"y": 92,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "1",
+"x": 205,
+"y": 72,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "2",
+"x": 205,
+"y": 114,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "=.M1\n-A8",
+"x": 112,
+"y": 82,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "<1>",
+"x": 80,
+"y": 95,
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "s2",
+"path": "custom://emco_pc_turn_50/p09_keyswitch2.elmt",
+"x": 180,
+"y": 160,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$s2",
+"label": "=C1\n-S2",
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "<2>",
+"x": 80,
+"y": 207,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$fa8",
+"from_terminal": 1,
+"to": "$s2",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "move_conductor_segment",
+"element": "$s2",
+"terminal": 0,
+"segment": 2,
+"dx": 0,
+"dy": -8,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 200,
+"y1": 130,
+"x2": 220,
+"y2": 130,
+"id": "s28"
+},
+{
+"op": "set_shape",
+"index": "$s28",
+"property": "line-style",
+"value": "dashed",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "line",
+"x1": 220,
+"y1": 130,
+"x2": 220,
+"y2": 160,
+"id": "s30"
+},
+{
+"op": "set_shape",
+"index": "$s30",
+"property": "line-style",
+"value": "dashed",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "t1",
+"path": "custom://emco_pc_turn_50/p09_transformer.elmt",
+"x": 220,
+"y": 220,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$t1",
+"label": "=.C1\n-M1",
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "<3>",
+"x": 304,
+"y": 250,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "230V",
+"x": 182,
+"y": 210,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$s2",
+"from_terminal": 3,
+"to": "$t1",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$s2",
+"from_terminal": 2,
+"to": "$t1",
+"to_terminal": 1,
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "x18",
+"path": "custom://emco_pc_turn_50/xref.elmt",
+"x": 310,
+"y": 310,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$x18",
+"label": "18V/2.1",
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$t1",
+"from_terminal": 2,
+"to": "$x18",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "k1",
+"path": "custom://emco_pc_turn_50/p09_contact_no.elmt",
+"x": 180,
+"y": 380,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$k1",
+"label": "=1DA0.R1\n-K1",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "k2",
+"path": "custom://emco_pc_turn_50/p09_contact_no.elmt",
+"x": 180,
+"y": 430,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$k2",
+"label": "=1DA0.R1\n-K2",
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$s2",
+"from_terminal": 2,
+"to": "$k1",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$k1",
+"from_terminal": 1,
+"to": "$k2",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "rectangle",
+"x1": 120,
+"y1": 490,
+"x2": 256,
+"y2": 550,
+"id": "s47"
+},
+{
+"op": "set_shape",
+"index": "$s47",
+"property": "line-style",
+"value": "dashed",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "fu1",
+"path": "common://10_electric/11_singlepole/200_fuses_protective_gears/10_fuses/fusible.elmt",
+"x": 180,
+"y": 520,
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "fu2",
+"path": "common://10_electric/11_singlepole/200_fuses_protective_gears/10_fuses/fusible.elmt",
+"x": 240,
+"y": 520,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "4AFF",
+"x": 142,
+"y": 514,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "100mAT",
+"x": 186,
+"y": 514,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "1",
+"x": 185,
+"y": 494,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "2",
+"x": 185,
+"y": 532,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "1",
+"x": 245,
+"y": 494,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "2",
+"x": 245,
+"y": 532,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "=1DB1.U1\n-A1",
+"x": 52,
+"y": 497,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "<4>",
+"x": 124,
+"y": 556,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$k2",
+"from_terminal": 1,
+"to": "$fu1",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$s2",
+"from_terminal": 2,
+"to": "$fu2",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "230V",
+"x": 197,
+"y": 335,
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "m1",
+"path": "custom://emco_pc_turn_50/p09_motor.elmt",
+"x": 180,
+"y": 620,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$m1",
+"label": "+1DU1\n=1DB1.D1\n-M1",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$m1",
+"key": "comment",
+"value": "3~",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "m2",
+"path": "custom://emco_pc_turn_50/p09_motor.elmt",
+"x": 350,
+"y": 620,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$m2",
+"label": "+1DU1\n=1DA0.E1\n-M1",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$m2",
+"key": "comment",
+"value": "1~",
+"folio": "$F"
+},
+{
+"op": "add_element",
+"id": "m3",
+"path": "custom://emco_pc_turn_50/p09_motor.elmt",
+"x": 470,
+"y": 620,
+"folio": "$F"
+},
+{
+"op": "set_label",
+"element": "$m3",
+"label": "+1DU1\n=1DA0.E1\n-M2",
+"folio": "$F"
+},
+{
+"op": "set_info",
+"element": "$m3",
+"key": "comment",
+"value": "1~",
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "<5>",
+"x": 172,
+"y": 672,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "<6>",
+"x": 343,
+"y": 672,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "<6>",
+"x": 463,
+"y": 672,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$fu1",
+"from_terminal": 1,
+"to": "$m1",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$s2",
+"from_terminal": 2,
+"to": "$m2",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "add_conductor",
+"from": "$s2",
+"from_terminal": 2,
+"to": "$m3",
+"to_terminal": 0,
+"folio": "$F"
+},
+{
+"op": "move_conductor_segment",
+"element": "$m2",
+"terminal": 0,
+"segment": 2,
+"dx": 0,
+"dy": -60,
+"folio": "$F"
+},
+{
+"op": "move_conductor_segment",
+"element": "$m3",
+"terminal": 0,
+"segment": 2,
+"dx": 0,
+"dy": -60,
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "ellipse",
+"x1": 177.5,
+"y1": 347.5,
+"x2": 182.5,
+"y2": 352.5,
+"id": "s79"
+},
+{
+"op": "set_shape",
+"index": "$s79",
+"property": "fill",
+"value": "black",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "ellipse",
+"x1": 237.5,
+"y1": 347.5,
+"x2": 242.5,
+"y2": 352.5,
+"id": "s81"
+},
+{
+"op": "set_shape",
+"index": "$s81",
+"property": "fill",
+"value": "black",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "ellipse",
+"x1": 347.5,
+"y1": 347.5,
+"x2": 352.5,
+"y2": 352.5,
+"id": "s83"
+},
+{
+"op": "set_shape",
+"index": "$s83",
+"property": "fill",
+"value": "black",
+"folio": "$F"
+},
+{
+"op": "add_shape",
+"folio": "$F",
+"shape": "ellipse",
+"x1": 177.5,
+"y1": 237.5,
+"x2": 182.5,
+"y2": 242.5,
+"id": "s85"
+},
+{
+"op": "set_shape",
+"index": "$s85",
+"property": "fill",
+"value": "black",
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "1",
+"x": 1043,
+"y": 38,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Gerätesteckdose",
+"x": 1062,
+"y": 38,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "2",
+"x": 1043,
+"y": 68,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Schlüsselhauptschalter",
+"x": 1062,
+"y": 68,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "3",
+"x": 1043,
+"y": 98,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Transformator",
+"x": 1062,
+"y": 98,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "4",
+"x": 1043,
+"y": 128,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Frequenzumrichter Hauptm.",
+"x": 1062,
+"y": 128,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "5",
+"x": 1043,
+"y": 158,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Hauptantrieb",
+"x": 1062,
+"y": 158,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "6",
+"x": 1043,
+"y": 188,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "Lüfter",
+"x": 1062,
+"y": 188,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "1",
+"x": 1043,
+"y": 338,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "device socket",
+"x": 1062,
+"y": 338,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "2",
+"x": 1043,
+"y": 368,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "key main switch",
+"x": 1062,
+"y": 368,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "3",
+"x": 1043,
+"y": 398,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "transformer",
+"x": 1062,
+"y": 398,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "4",
+"x": 1043,
+"y": 428,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "FRC main drive",
+"x": 1062,
+"y": 428,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "5",
+"x": 1043,
+"y": 458,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "main drive",
+"x": 1062,
+"y": 458,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "6",
+"x": 1043,
+"y": 488,
+"folio": "$F"
+},
+{
+"op": "add_text",
+"text": "fan",
+"x": 1062,
+"y": 488,
+"folio": "$F"
+}
+]

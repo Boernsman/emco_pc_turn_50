@@ -1,0 +1,7 @@
+<definition version="0.100.0" type="element" link_type="simple" width="100" height="40" hotspot_x="80" hotspot_y="0"><uuid uuid="{03EE1D7C-9BA5-43D6-89D0-0FF24DEE2E0F}"/><names><name lang="en">NO contact</name><name lang="de">NO contact</name><name lang="fr">NO contact</name></names><kindInformations><kindInformation name="type">generic</kindInformation></kindInformations><informations>EMCO PC Turn 50 recreation</informations><description>
+<line x1="0" y1="0" x2="0" y2="8" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="30" x2="0" y2="40" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<line x1="0" y1="30" x2="-7" y2="8" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+<dynamic_text x="-75" y="-2" z="5" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{A94E9A9F-AEFD-4561-9EFC-7AB22160DF59}" font="Liberation Sans,10,-1,5,50,0,0,0,0,0,Regular"><text></text><info_name>label</info_name></dynamic_text>
+<terminal uuid="{8ADBBBFD-F837-4707-8CDB-24F86A003781}" name="1" x="0" y="0" orientation="n" type="Generic"/>
+<terminal uuid="{DDD99363-0DDA-455D-9D8A-3B85919F0C1C}" name="2" x="0" y="40" orientation="s" type="Generic"/></description></definition>
