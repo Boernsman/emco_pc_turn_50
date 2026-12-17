@@ -1,5 +1,11 @@
 # bitcrush_lathe: QtVCP screen for the EMCO PC Turn 50 retrofit
 
+![Layout preview](../../../../../docs/images/bitcrush_lathe_preview.png)
+
+*Rendering of this layout and stylesheet with sample values. Regenerate it after layout changes:
+`python3 build/qtvcp/render_preview.py` (needs PyQt5, no LinuxCNC). It also writes the Settings page,
+`docs/images/bitcrush_lathe_settings.png`. The toolpath preview and program listing are drawn by the script.*
+
 This is a 1280×800 touch screen for LinuxCNC **2.9.x** QtVCP (PyQt5). It follows the
 `Main.dc.html` mockup: a top bar, three columns (DRO and spindle | preview and
 program | tool, overrides and jog step) and a bottom action bar. The colours are a dark

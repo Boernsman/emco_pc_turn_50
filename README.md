@@ -14,7 +14,8 @@ It contains:
 1. **The complete machine schematic** – an editable [QElectroTech](https://qelectrotech.org) project of the
    whole lathe with the retrofit (20 folios), in the style and numbering of the original EMCO documentation.
 2. **A signal map** – every 7I76EU terminal and the machine signal it connects to.
-3. **A LinuxCNC configuration** for the retrofit, with a simulation mode, a status panel and a PC setup script.
+3. **A LinuxCNC configuration** for the retrofit, with a 1280×800 touch screen, a job status web page,
+   a simulation mode and a PC setup script.
 4. **A parts list and pin-by-pin cable lists** (`docs/`).
 5. **A 3D-printable mounting plate and cover** for the 7I76EU (SolidCraft design, STEP and STL).
 
@@ -22,6 +23,19 @@ It contains:
 > **not been tested on a machine**. Every item marked **PRÜFEN / VERIFY** on the drawings and in
 > `linuxcnc/emco_pc_turn50_7i76eu/README.md` must be measured before anything is connected. The E-stop chain
 > stays hardwired. Use at your own risk – see the warranty disclaimer in [LICENSE](LICENSE).
+
+## The control panel
+
+![bitcrush_lathe QtVCP screen: DRO, spindle, toolpath preview, tool and overrides](docs/images/bitcrush_lathe_preview.png)
+
+The QtVCP screen `bitcrush_lathe` (1280×800 touch) during a finishing pass. The **Settings** page shows the
+machine status: E-stop chain, door, limits, references, turret and drive.
+
+![Settings page with the machine status grid](docs/images/bitcrush_lathe_settings.png)
+
+These are renderings of the real layout and stylesheet with sample values (`build/qtvcp/render_preview.py`). The
+toolpath preview and program listing are drawn by that script, because the real ones (OpenGL backplot,
+QScintilla editor) need a running LinuxCNC. See the [screen's README](linuxcnc/emco_pc_turn50_7i76eu/qtvcp/screens/bitcrush_lathe/README.md).
 
 ## The drawings
 
@@ -63,7 +77,7 @@ Open the `.qet` file with QElectroTech 0.200 or newer; all custom symbols are em
 | `build/sheets/pNN/`, `build/sheets_v2/<folio>/` | per-folio generator scripts, `ops.json` (QElectroTech edit operations), `NOTES.md` (uncertain readings of the original); `sheets` = unchanged folios, `sheets_v2` = retrofit folios |
 | `qet_elements/emco_pc_turn_50/` | custom QElectroTech symbols used by the folios |
 | `linuxcnc/emco_pc_turn50_7i76eu/` | LinuxCNC 2.9.1+ config: INI, HAL, turret component, QtVCP touch screen `bitcrush_lathe` (AXIS + pyVCP panel as fallback), job status web page (software STOP), systemd autostart, simulation (`sim.ini`), `setup.sh`, commissioning checklist |
-| `build/qtvcp/gen_ui.py` | generator for the QtVCP screen layout (`bitcrush_lathe.ui`) |
+| `build/qtvcp/` | `gen_ui.py` generates the QtVCP screen layout (`bitcrush_lathe.ui`); `render_preview.py` renders `docs/images/` |
 | `docs/BOM.md` | parts the retrofit adds |
 | `docs/CABLES.md` | pin-by-pin cable and breakout lists |
 | `cad/` | 7I76EU mounting plate and cover: `.sc` (SolidCraft), `.step`, `.stl`, build scripts |

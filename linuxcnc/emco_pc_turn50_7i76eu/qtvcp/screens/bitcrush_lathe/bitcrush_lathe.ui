@@ -1395,7 +1395,7 @@
                <item>
                 <widget class="QPushButton" name="btn_belt1">
                  <property name="text">
-                  <string>1 · 130–1300</string>
+                  <string>1 · 1300</string>
                  </property>
                  <property name="role" stdset="0">
                   <string notr="true">belt</string>
@@ -1432,7 +1432,7 @@
                <item>
                 <widget class="QPushButton" name="btn_belt2">
                  <property name="text">
-                  <string>2 · 200–2000</string>
+                  <string>2 · 2000</string>
                  </property>
                  <property name="role" stdset="0">
                   <string notr="true">belt</string>
@@ -1469,7 +1469,7 @@
                <item>
                 <widget class="QPushButton" name="btn_belt3">
                  <property name="text">
-                  <string>3 · 300–3000</string>
+                  <string>3 · 3000</string>
                  </property>
                  <property name="role" stdset="0">
                   <string notr="true">belt</string>

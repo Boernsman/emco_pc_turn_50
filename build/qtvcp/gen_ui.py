@@ -168,7 +168,7 @@ spindle_card = card('card_spindle', V([
     SPV(),
     # belt step selector -> handler HAL pins belt2 / belt3 -> mux-belt (CLK pulses per spindle rev)
     H([label('lbl_belt_title', 'BELT', 'sectionTitle'), SPH()]
-      + [btn('btn_belt%d' % n, '%d · %d–%d' % (n, lo, hi), 'belt',
+      + [btn('btn_belt%d' % n, '%d · %d' % (n, hi), 'belt',
              B('checkable', True) + B('autoExclusive', True) + B('checked', n == 1) + FIXH(44)
              + S('toolTip', 'Belt step %d: %d–%d rpm' % (n, lo, hi)))
          for n, lo, hi in ((1, 130, 1300), (2, 200, 2000), (3, 300, 3000))], spacing=6),
