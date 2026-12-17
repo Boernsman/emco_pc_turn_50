@@ -160,7 +160,7 @@
  {
   "op": "add_text",
   "folio": "$F",
-  "text": "IP 192.168.1.100/24",
+  "text": "IP 10.10.10.100/24",
   "x": 92,
   "y": 238
  },
@@ -188,7 +188,7 @@
  {
   "op": "add_text",
   "folio": "$F",
-  "text": "board_ip=192.168.1.121",
+  "text": "board_ip=10.10.10.10",
   "x": 78,
   "y": 436
  },
@@ -230,14 +230,14 @@
  {
   "op": "add_text",
   "folio": "$F",
-  "text": "IP 192.168.1.121 fest / fixed",
+  "text": "IP 10.10.10.10 aus / from EEPROM",
   "x": 502,
   "y": 446
  },
  {
   "op": "add_text",
   "folio": "$F",
-  "text": "(W13/W14 unten / down)",
+  "text": "(W13 unten / down, W14 oben / up)",
   "x": 502,
   "y": 462
  },
@@ -1167,21 +1167,21 @@
  {
   "op": "add_text",
   "folio": "$F",
-  "text": "W13/W14",
+  "text": "W13 / W14",
   "x": 514,
   "y": 689
  },
  {
   "op": "add_text",
   "folio": "$F",
-  "text": "unten / down",
+  "text": "unten / oben",
   "x": 614,
   "y": 689
  },
  {
   "op": "add_text",
   "folio": "$F",
-  "text": "IP 192.168.1.121",
+  "text": "IP EEPROM 10.10.10.10",
   "x": 704,
   "y": 689
  },

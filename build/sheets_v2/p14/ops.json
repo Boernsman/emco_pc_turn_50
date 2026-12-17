@@ -3522,7 +3522,7 @@
 {
 "op": "add_text",
 "id": "t328",
-"text": "   loadrt hm2_eth board_ip=192.168.1.121 \\",
+"text": "   loadrt hm2_eth board_ip=10.10.10.10 \\",
 "x": 10,
 "y": 651.5,
 "folio": "$F"

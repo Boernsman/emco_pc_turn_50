@@ -21,7 +21,7 @@ net tool-number    iocontrol.0.tool-prep-number => emco-turret.0.tool-number
 net tool-change    iocontrol.0.tool-change      => emco-turret.0.tool-change
 net tool-changed   emco-turret.0.tool-changed   => iocontrol.0.tool-changed
 
-# status for the panel (postgui.hal)
+# status for the screen / AXIS panel (postgui.hal / postgui_axis.hal)
 net turret-station    emco-turret.0.station
 net turret-referenced emco-turret.0.referenced
 net turret-fault      emco-turret.0.fault

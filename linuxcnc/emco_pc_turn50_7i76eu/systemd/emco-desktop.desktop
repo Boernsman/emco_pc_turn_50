@@ -1,0 +1,9 @@
+[Desktop Entry]
+# Installed to ~/.config/autostart/. Hands the display to the systemd user manager and starts
+# emco-desktop.target, which starts emco-linuxcnc.service (if enabled).
+Type=Application
+Name=EMCO PC Turn 50 session
+Comment=Start LinuxCNC (systemd user service emco-linuxcnc)
+Exec=sh -c 'systemctl --user import-environment DISPLAY XAUTHORITY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DBUS_SESSION_BUS_ADDRESS && systemctl --user start emco-desktop.target'
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

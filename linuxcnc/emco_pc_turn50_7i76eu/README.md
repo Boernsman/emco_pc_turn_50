@@ -7,17 +7,36 @@ LinuxCNC **2.9.1 or newer** (first version with 7I76EU support). The card shows 
 
 | File | Content |
 |---|---|
-| `emco_pc_turn50_7i76eu.ini` | machine: X radius 0..48 mm, Z −228..0 mm, lathe display, 7I76EU at 192.168.1.121 |
+| `emco_pc_turn50_7i76eu.ini` | machine: X radius 0..48 mm, Z −228..0 mm, lathe display, 7I76EU at 10.10.10.10 |
 | `emco_pc_turn50_7i76eu.hal` | hostmot2/hm2_eth, stepgens X/Z/spindle, encoder, E-stop monitoring, output modes |
 | `turret.hal` + `emco_turret.comp` | tool turret sequencing (realtime component) |
-| `panel.xml` + `postgui.hal` | pyVCP status panel: E-stop chain, door, limits, references, turret, spindle; spindle belt selector |
+| `qtvcp/screens/bitcrush_lathe/` + `postgui.hal` | QtVCP touch screen (1280×800, default GUI): DRO, spindle with belt selector, preview, turret, overrides, light, machine status. See its README |
+| `job_status_server.py` | job status web page with a software STOP button, port 8080 (systemd service `emco-job-status`) |
+| `systemd/` | user services: `emco-job-status` (web page, from boot) and `emco-linuxcnc` (LinuxCNC after desktop login), default settings |
+| `panel.xml` + `postgui_axis.hal` | AXIS fallback: pyVCP status panel (E-stop chain, door, limits, references, turret, spindle, belt selector) |
 | `sim.ini`, `sim.hal`, `sim_turret.hal`, `emco_turret_sim.comp` | simulation without the card: same machine values, simulated turret decoder and spindle |
 | `tool.tbl` | 6 turret stations |
 | `setup.sh` | PC setup: packages, network port, card check, config install |
 
 ## Install
 
-On the LinuxCNC PC (LinuxCNC 2.9.1+ ISO, Debian 12), with the 7I76EU powered and cabled to its own network port:
+**Operating system.** linuxcnc.org's PC image is `linuxcnc_2.9.9-amd64.hybrid.iso` (Debian 13 Trixie, PREEMPT_RT,
+4.3 GB, https://www.linuxcnc.org/iso/). It has no published checksum. Write it to a USB stick (`dd` to the raw
+device, or balenaEtcher), boot the PC from it and install. The installer needs an internet connection. Then
+update to 2.9.10: `sudo apt update && sudo apt full-upgrade`. The packages apt installs are signed.
+
+
+**Card address.** The 7I76EU gets its own subnet, 10.10.10.0/24, so it cannot collide with a 192.168.1.x
+home or company network. Set jumper **W13 down, W14 up**: the card then takes its IP from the EEPROM, which is
+10.10.10.10 as shipped (manual p.4). The PC's Mesa port gets 10.10.10.100/24. To use another subnet (e.g. if the
+company network uses 10.10.10.x), run `mesaflash --device 7i76eu --addr 10.10.10.10 --set ip=<new>`, power-cycle the
+card, change `[HOSTMOT2]IPADDR` in the INI and run `setup.sh` again. It reads the address from the INI and refuses to
+continue if another port of the PC is already in that subnet. If the EEPROM address is unknown, set W13/W14 both down
+(the card answers at the fixed 192.168.1.121), give the Mesa port a temporary 192.168.1.100/24 with the company
+network unplugged, and write the address with `mesaflash --device 7i76eu --addr 192.168.1.121 --set ip=10.10.10.10`.
+Then put W14 back up and power-cycle the card.
+
+On the LinuxCNC PC (LinuxCNC 2.9.x ISO, Debian 13 Trixie or 12 Bookworm), with the 7I76EU powered and cabled to its own network port:
 
 ```sh
 git clone https://github.com/Boernsman/emco_pc_turn_50.git
@@ -27,7 +46,7 @@ ip -br link                      # find the port the 7I76EU is plugged into
 ```
 
 `setup.sh` checks the LinuxCNC version, installs `mesaflash` and `linuxcnc-uspace-dev`, gives the port
-192.168.1.100/24 (NetworkManager connection `mesa-7i76eu`, no gateway, interrupt coalescing off), pings the card
+10.10.10.100/24 (NetworkManager connection `mesa-7i76eu`, no gateway, interrupt coalescing off), pings the card
 and reads its firmware, copies this config to `~/linuxcnc/configs/emco_pc_turn50_7i76eu` and compiles the turret
 component. It asks before touching an existing connection or config. Then:
 
@@ -37,19 +56,76 @@ linuxcnc ~/linuxcnc/configs/emco_pc_turn50_7i76eu/emco_pc_turn50_7i76eu.ini   # 
 ```
 
 The firmware check should show 5 step generators, 1 encoder and 1 smart-serial channel; otherwise flash the
-standard image from Mesa's `7i76eu.zip` (`mesaflash --device 7i76eu --addr 192.168.1.121 --write <file>.bin`).
+standard image from Mesa's `7i76eu.zip` (`mesaflash --device 7i76eu --addr 10.10.10.10 --write <file>.bin`).
 
 ## Simulation
 
 `linuxcnc ~/linuxcnc/configs/emco_pc_turn50_7i76eu/sim.ini` runs the same machine configuration without the
 7I76EU: axes and spindle are simulated, homing happens in place, all safety inputs read "OK", and the real
-turret component drives a simulated decoder (one STROBE per station, SYNC at station 1). Use it to try the GUI,
-the status panel, the belt selector and `T`/`M6` tool changes before the card arrives.
+turret component drives a simulated decoder (one STROBE per station, SYNC at station 1). Use it to try the
+screen, the belt selector, the job status page and `T`/`M6` tool changes before the card arrives.
+
+## Screen
+
+The GUI is the QtVCP screen `bitcrush_lathe` (`DISPLAY = qtvcp bitcrush_lathe`), built for a 1280×800 touch
+display. Belt selector: spindle card. Light: bottom bar. E-stop chain, door, limits, references, turret and
+drive status: **Settings** page. To go back to AXIS with the pyVCP panel, set `DISPLAY = axis`, add
+`PYVCP = panel.xml` and use `POSTGUI_HALFILE = postgui_axis.hal` (comment in `[DISPLAY]`).
+
+## Job status web page
+
+`job_status_server.py` runs as the systemd user service `emco-job-status` (see below) and serves `http://<LinuxCNC PC>:8080/`:
+program, progress (line / total), run time, part count, machine state, X/Z position, spindle, tool and
+overrides, refreshed every second. JSON for other tools: `/api/status`. Status is only read (`linuxcnc.stat()`
+and HAL pin values); the GUI's error channel is never touched.
+
+**STOP button** (`--allow-estop`, set in the INI): one tap puts LinuxCNC into E-STOP, the same as the screen's
+E-STOP button. `drives-enable` (OUTPUT1), the spindle and the coolant go off. This is a **software stop, not an
+emergency stop**: it does not open the hardwired chain S1 → K1/K2, and it depends on the network, the browser,
+the server and LinuxCNC. The red E-stop buttons on the machine stay the emergency stop. The page can only stop:
+there is no reset, machine-on or start, so the machine can only be restarted at the machine. Every request is
+logged with the client address in the LinuxCNC terminal. Cross-site requests are refused (JSON body + same-origin
+check), so a foreign web page opened on the shop network cannot trigger it. Without `--allow-estop` the button
+is hidden and the server is read-only (every method except GET/HEAD → 405). The options are set in
+`~/.config/emco-pc-turn50/job-status.env`.
+
+There is no login: anyone who can reach port 8080 can see the status and press STOP. Only serve it on a trusted
+shop network (the 7I76EU port has no gateway, so the page is served on the PC's normal network). `--host
+127.0.0.1` limits it to the PC itself, and `systemctl --user disable --now emco-job-status` turns it off. To try
+the page without LinuxCNC: `./job_status_server.py --demo --allow-estop`.
+
+## Autostart (systemd)
+
+`setup.sh` installs systemd **user** services. They run as the LinuxCNC user, because LinuxCNC is a desktop
+program and the web page reads LinuxCNC's shared memory:
+
+| Unit | Starts | Does |
+|---|---|---|
+| `emco-job-status.service` | at boot (lingering is on: `loginctl enable-linger`) | job status web page. Shows "offline" until LinuxCNC runs. Restarts if it dies |
+| `emco-desktop.target` | after desktop login, by `~/.config/autostart/emco-desktop.desktop` | marks the desktop as up (XFCE on the LinuxCNC ISO does not start `graphical-session.target`). The autostart entry first hands `DISPLAY` etc. to systemd |
+| `emco-linuxcnc.service` | with `emco-desktop.target`, if enabled | `linuxcnc <INI>`. **No automatic restart**: after an exit or crash the machine stays stopped (7I76EU watchdog) until someone starts LinuxCNC again, and it always comes up in E-STOP |
+
+Settings (created once by `setup.sh`, never overwritten):
+
+- `~/.config/emco-pc-turn50/linuxcnc.env`: `LINUXCNC_INI=`, the real config by default, or `sim.ini`.
+- `~/.config/emco-pc-turn50/job-status.env`: `JOB_STATUS_ARGS=--port 8080 --allow-estop`.
+
+```sh
+systemctl --user status emco-linuxcnc emco-job-status
+journalctl --user -u emco-linuxcnc -f            # LinuxCNC terminal output
+systemctl --user stop emco-linuxcnc              # e.g. before starting sim.ini by hand
+systemctl --user disable emco-linuxcnc           # no LinuxCNC at login (setup.sh --no-autostart)
+systemctl --user restart emco-job-status         # after editing job-status.env
+```
+
+For LinuxCNC to come up after power-on without anyone logging in, the desktop needs automatic login:
+`./setup.sh --autologin` sets it up for LightDM (the LinuxCNC ISO's display manager) after asking. Anybody at the
+PC then gets this user's desktop without a password.
 
 ## Spindle belt steps
 
 The FRC main drive is speed-controlled by its CLK frequency, so the pulses per spindle revolution depend on the
-belt step. Select the fitted belt on the status panel (belt 1 after start-up); `[SPINDLE_0]BELT1/2/3_SCALE`
+belt step. Select the fitted belt in the spindle card of the screen (belt 1 after start-up; locked while the spindle turns); `[SPINDLE_0]BELT1/2/3_SCALE`
 hold the CLK pulses per spindle revolution for each step (placeholders, measure with a tachometer).
 
 ## Limit switches
@@ -73,7 +149,7 @@ stops the axis when the chain opens; a broken wire looks like a tripped switch.
 | INPUT10/11 | drive-ni, drive-ia-md | main drive status via -A11 |
 | INPUT12/13 | joint.0/1 pos/neg-lim-sw-in (via input-NN-not) | X / Z end-of-travel switches (NC chains) |
 | OUTPUT8 (sourcing) | iocontrol.0.coolant-flood (M8/M9) | coolant pump relay -K10 |
-| OUTPUT10 (sourcing) | panel button "Licht / light" | 24 V LED strip -E1 (max. 400 mA) |
+| OUTPUT10 (sourcing) | screen button "Light" | 24 V LED strip -E1 (max. 400 mA) |
 | TB3 ENCB+ | encoder.00 count direction | jumper from DIR2+ (spindle direction) |
 | OUTPUT0 (sourcing) | emco-turret.0.fwd | turret relay (motor forward) |
 | OUTPUT1 (sinking + pull-up) | drives-enable | E-Achse X201:16 |

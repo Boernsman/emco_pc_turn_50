@@ -57,8 +57,9 @@ bus at idle with high mains; if it exceeds 28 V, feed the chain's 24VDC1 from `2
 
 ## Host link (sheet p13 V2)
 
-`+1DP1 -PC1` LinuxCNC PC, dedicated NIC 192.168.1.100/24 → `-W1` CAT5e → `-A10` RJ45. Driver `hm2_eth`,
-board IP 192.168.1.121. RS-422 TB3:15–20 free (spare for sserial expansion, e.g. 7I84).
+`+1DP1 -PC1` LinuxCNC PC, dedicated NIC 10.10.10.100/24 → `-W1` CAT5e → `-A10` RJ45. Driver `hm2_eth`,
+board IP 10.10.10.10 (W13 down, W14 up = IP from EEPROM, as shipped; own subnet so that it cannot collide
+with a 192.168.1.x shop network). RS-422 TB3:15–20 free (spare for sserial expansion, e.g. 7I84).
 
 ## Ribbon breakouts
 
@@ -145,7 +146,7 @@ Sensor supply (24VDC / GND for references and Beros, formerly from -A2 X113/X114
 | TB6:24 | OUTPUT7 | sinking + `-R16` 2k2 to +5VP | SR M-NEG → X1:14 (inverted in HAL) **verify** | -A2-X107:14 | p18 |
 | TB5:17 | OUTPUT8 | sourcing 24 V | coolant pump relay `=1DA0.E1 -K10` coil A1 (A2 → GND); M8 on / M9 off | new | p15 |
 | TB5:18 | OUTPUT9 | | spare, reserved for mist (M7) | | |
-| TB5:19 | OUTPUT10 | sourcing 24 V | interior LED strip `=1DA0.E1 -E1` (24 V, ≤ 400 mA) via `=1DA0.M1-X2:12`, return X2:13 → GND; panel switch "Licht / light" | new | p15 |
+| TB5:19 | OUTPUT10 | sourcing 24 V | interior LED strip `=1DA0.E1 -E1` (24 V, ≤ 400 mA) via `=1DA0.M1-X2:12`, return X2:13 → GND; screen button "Light" | new | p15 |
 | TB5:20–24 | OUTPUT11–15 | | spare | | |
 
 ### 5 V logic outputs
@@ -182,4 +183,4 @@ pump is not in the hardwired chain.
 | + | 7I76EU OUTPUT10 (TB5:19, sourcing, powered from VFIELD = 24VDC-F / -G10) → `=1DA0.M1-X2:12` (free terminal) → -E1 + |
 | − | -E1 − → `=1DA0.M1-X2:13` (free terminal) → GND bus |
 
-Switched by LinuxCNC (status panel button); off when LinuxCNC is not running (watchdog).
+Switched by LinuxCNC (screen button "Light"); off when LinuxCNC is not running (watchdog).

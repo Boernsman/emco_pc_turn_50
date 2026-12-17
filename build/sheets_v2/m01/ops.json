@@ -4555,7 +4555,7 @@
 "op": "set_info",
 "element": "$r134",
 "key": "comment",
-"value": "W13 + W14 unten: IP 192.168.1.121",
+"value": "W13 unten + W14 oben: IP aus EEPROM",
 "folio": "$F"
 },
 {
@@ -4576,14 +4576,14 @@
 "op": "set_info",
 "element": "$r135",
 "key": "function",
-"value": "unten / down",
+"value": "oben / up",
 "folio": "$F"
 },
 {
 "op": "set_info",
 "element": "$r135",
 "key": "comment",
-"value": "(fest / fixed, default)",
+"value": "(IP from EEPROM: 10.10.10.10)",
 "folio": "$F"
 },
 {

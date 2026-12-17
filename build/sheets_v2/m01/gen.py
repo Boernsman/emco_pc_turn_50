@@ -124,8 +124,8 @@ JMP = [("W1", "links / left", "VIN = VFIELD"),
        ("W6", "links / left", "RS-422 Abschluss ein / termination on"),
        ("W7", "oben / up", "Primär-Flash / primary flash"),
        ("W11", "links / left", "W11, W12, W16: Encoder single-ended"),
-       ("W13", "unten / down", "W13 + W14 unten: IP 192.168.1.121"),
-       ("W14", "unten / down", "(fest / fixed, default)")]
+       ("W13", "unten / down", "W13 unten + W14 oben: IP aus EEPROM"),
+       ("W14", "oben / up", "(IP from EEPROM: 10.10.10.10)")]
 
 # ---------------------------------------------------------------- drawing
 BX1, BY1, BX2, BY2 = 6, 28, 1194, 744

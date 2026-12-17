@@ -1,37 +1,36 @@
-# Post-GUI HAL file: connects the pyVCP status panel (panel.xml). Shared by the real and the sim config;
-# every signal used here is created in emco_pc_turn50_7i76eu.hal / turret.hal or sim.hal / sim_turret.hal.
+# Post-GUI HAL file for the QtVCP screen bitcrush_lathe (qtvcp/screens/bitcrush_lathe). Shared by the real and
+# the sim config; every signal used here is created in emco_pc_turn50_7i76eu.hal / turret.hal or sim.hal /
+# sim_turret.hal. The pins bitcrush_lathe.* are created by the screen handler.
+# AXIS fallback with the pyVCP panel: postgui_axis.hal (see the [DISPLAY] comment in the INI).
 
 # spindle belt selector -> pulses per revolution (mux-belt: belt1 = in0, belt2 = in1, belt3 = in2)
-net belt2-selected pyvcp.belt.belt2 => mux-belt.sel0
-net belt3-selected pyvcp.belt.belt3 => mux-belt.sel1
+net belt2-selected bitcrush_lathe.belt2 => mux-belt.sel0
+net belt3-selected bitcrush_lathe.belt3 => mux-belt.sel1
 
-# interior LED strip (OUTPUT10) and coolant (OUTPUT8)
-net work-light     pyvcp.light
-net coolant-flood  => pyvcp.coolant
+# interior LED strip (OUTPUT10); coolant (OUTPUT8) is the screen's Coolant button (M8/M9)
+net work-light     bitcrush_lathe.light
 
 # safety
-net estop-chain-ok   => pyvcp.estop-ok
-net estop-s1-aux     => pyvcp.estop-s1
-net gearcover-closed => pyvcp.gearcover
-net door-closed      => pyvcp.door
-net x-limit-ok       => pyvcp.x-limit-ok
-net z-limit-ok       => pyvcp.z-limit-ok
+net estop-chain-ok   => bitcrush_lathe.estop-ok
+net estop-s1-aux     => bitcrush_lathe.estop-s1
+net gearcover-closed => bitcrush_lathe.gearcover
+net door-closed      => bitcrush_lathe.door
+net x-limit-ok       => bitcrush_lathe.x-limit-ok
+net z-limit-ok       => bitcrush_lathe.z-limit-ok
 
 # reference
-net x-home-sw   => pyvcp.x-home
-net x-sync-bero => pyvcp.x-bero
-net z-home-sw   => pyvcp.z-home
-net z-sync-bero => pyvcp.z-bero
+net x-home-sw   => bitcrush_lathe.x-home
+net x-sync-bero => bitcrush_lathe.x-bero
+net z-home-sw   => bitcrush_lathe.z-home
+net z-sync-bero => bitcrush_lathe.z-bero
 
 # turret
-net turret-station    => pyvcp.turret-station
-net turret-referenced => pyvcp.turret-referenced
-net turret-fault      => pyvcp.turret-fault
-net turret-strobe     => pyvcp.turret-strobe
-net turret-sync       => pyvcp.turret-sync
+net turret-station    => bitcrush_lathe.turret-station
+net turret-referenced => bitcrush_lathe.turret-referenced
+net turret-fault      => bitcrush_lathe.turret-fault
+net turret-strobe     => bitcrush_lathe.turret-strobe
+net turret-sync       => bitcrush_lathe.turret-sync
 
-# spindle
-net spindle-fb-rpm   => pyvcp.spindle-rpm
-net spindle-at-speed => pyvcp.spindle-at-speed
-net drive-ni         => pyvcp.drive-ni
-net drive-ia-md      => pyvcp.drive-ia-md
+# spindle drive status (rpm and at-speed come from the motion spindle pins)
+net drive-ni    => bitcrush_lathe.drive-ni
+net drive-ia-md => bitcrush_lathe.drive-ia-md

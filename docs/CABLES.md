@@ -115,4 +115,4 @@ map, Power).
 
 | Cable | From | To |
 |---|---|---|
-| `-W1` CAT5e | PC Mesa port (192.168.1.100/24) | 7I76EU RJ45 (192.168.1.121, W13/W14 down) |
+| `-W1` CAT5e | PC Mesa port (10.10.10.100/24) | 7I76EU RJ45 (10.10.10.10 from EEPROM: W13 down, W14 up) |

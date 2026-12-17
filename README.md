@@ -37,7 +37,7 @@ the others are unchanged from the original documentation (Edition 93-5) and keep
 | 4 | Einspeisung / power supply (transformer, rectifier) | unchanged |
 | 5 | Spannungsversorgung 24VDC Steuerung | **B** – 7I76EU field and logic power from -F1/-F3 |
 | 6 | Mesa 7I76EU Anschlussbelegung | **new** – every terminal of TB1–TB6, jumper table |
-| 7 | Kommunikation Ethernet | **B** – PC ↔ 7I76EU (192.168.1.121) instead of RS485 |
+| 7 | Kommunikation Ethernet | **B** – PC ↔ 7I76EU (10.10.10.10, own subnet) instead of RS485 |
 | 8 | 7I76EU E/A-Belegung | **B** – 32 inputs, 16 outputs, LinuxCNC HAL names |
 | 9 | Verbraucher 230V / consumers | **B** – fans unchanged; coolant pump -M3 (relay -K10 on OUTPUT8, M8/M9) and 24 V LED strip -E1 (OUTPUT10) added |
 | 10 | Not-Aus Kreis / E-stop | **B** – hardwired chain unchanged, 7I76EU only reads it |
@@ -62,7 +62,8 @@ Open the `.qet` file with QElectroTech 0.200 or newer; all custom symbols are em
 | `build/CONVENTIONS.md` | drawing conventions |
 | `build/sheets/pNN/`, `build/sheets_v2/<folio>/` | per-folio generator scripts, `ops.json` (QElectroTech edit operations), `NOTES.md` (uncertain readings of the original); `sheets` = unchanged folios, `sheets_v2` = retrofit folios |
 | `qet_elements/emco_pc_turn_50/` | custom QElectroTech symbols used by the folios |
-| `linuxcnc/emco_pc_turn50_7i76eu/` | LinuxCNC 2.9.1+ config: INI, HAL, turret component, status panel, simulation (`sim.ini`), `setup.sh`, commissioning checklist |
+| `linuxcnc/emco_pc_turn50_7i76eu/` | LinuxCNC 2.9.1+ config: INI, HAL, turret component, QtVCP touch screen `bitcrush_lathe` (AXIS + pyVCP panel as fallback), job status web page (software STOP), systemd autostart, simulation (`sim.ini`), `setup.sh`, commissioning checklist |
+| `build/qtvcp/gen_ui.py` | generator for the QtVCP screen layout (`bitcrush_lathe.ui`) |
 | `docs/BOM.md` | parts the retrofit adds |
 | `docs/CABLES.md` | pin-by-pin cable and breakout lists |
 | `cad/` | 7I76EU mounting plate and cover: `.sc` (SolidCraft), `.step`, `.stl`, build scripts |

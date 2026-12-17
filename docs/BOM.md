@@ -44,7 +44,7 @@ ordering. Requirements in the last column are the binding part.
 
 | Qty | Part | Requirement / note |
 |---|---|---|
-| 1 | x86-64 PC | runs the LinuxCNC 2.9.x ISO (Debian 12, PREEMPT_RT); good latency (test with `latency-histogram`) |
+| 1 | x86-64 PC | runs the LinuxCNC 2.9.x ISO (Debian 13 Trixie, PREEMPT_RT; Debian 12 installs work too); good latency (test with `latency-histogram`) |
 | 1 | network interface for the 7I76EU | dedicated port, Intel chipset preferred (i210 / i350 / e1000e). A PCIe Intel card if the onboard port is Realtek |
 
 ## Mounting plate and cover (3D printed, `cad/`)

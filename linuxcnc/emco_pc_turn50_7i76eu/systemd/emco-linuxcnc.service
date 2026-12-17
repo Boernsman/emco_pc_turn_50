@@ -1,0 +1,27 @@
+# EMCO PC Turn 50 - LinuxCNC with the QtVCP screen as a systemd USER service.
+# The GUI needs the graphical desktop, so this is started by emco-desktop.target, which the desktop
+# autostart entry emco-desktop.desktop starts after login (it hands DISPLAY etc. to systemd first).
+#   systemctl --user enable|disable emco-linuxcnc   start at login or not
+#   journalctl --user -u emco-linuxcnc              LinuxCNC terminal output
+# INI file: ~/.config/emco-pc-turn50/linuxcnc.env (LINUXCNC_INI=..., e.g. sim.ini for the simulation)
+#
+# No automatic restart: if LinuxCNC exits or crashes the 7I76EU watchdog drops the outputs and the
+# machine stays stopped until somebody starts LinuxCNC again (it always comes up in E-STOP).
+[Unit]
+Description=EMCO PC Turn 50 LinuxCNC (bitcrush_lathe screen)
+PartOf=emco-desktop.target
+After=emco-desktop.target
+
+[Service]
+Type=simple
+Environment=LINUXCNC_INI=%h/linuxcnc/configs/emco_pc_turn50_7i76eu/emco_pc_turn50_7i76eu.ini
+EnvironmentFile=-%h/.config/emco-pc-turn50/linuxcnc.env
+WorkingDirectory=%h/linuxcnc/configs/emco_pc_turn50_7i76eu
+ExecStart=/usr/bin/linuxcnc ${LINUXCNC_INI}
+Restart=no
+# SIGTERM only to the linuxcnc script: it shuts HAL and realtime down in order; leftovers are killed after the timeout
+KillMode=mixed
+TimeoutStopSec=30
+
+[Install]
+WantedBy=emco-desktop.target

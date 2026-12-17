@@ -1,0 +1,38 @@
+# Post-GUI HAL file for the AXIS fallback: connects the pyVCP status panel (panel.xml). Shared by the real and
+# the sim config; every signal used here is created in emco_pc_turn50_7i76eu.hal / turret.hal or sim.hal / sim_turret.hal.
+# Used only with DISPLAY = axis + PYVCP = panel.xml; the default QtVCP screen uses postgui.hal.
+
+# spindle belt selector -> pulses per revolution (mux-belt: belt1 = in0, belt2 = in1, belt3 = in2)
+net belt2-selected pyvcp.belt.belt2 => mux-belt.sel0
+net belt3-selected pyvcp.belt.belt3 => mux-belt.sel1
+
+# interior LED strip (OUTPUT10) and coolant (OUTPUT8)
+net work-light     pyvcp.light
+net coolant-flood  => pyvcp.coolant
+
+# safety
+net estop-chain-ok   => pyvcp.estop-ok
+net estop-s1-aux     => pyvcp.estop-s1
+net gearcover-closed => pyvcp.gearcover
+net door-closed      => pyvcp.door
+net x-limit-ok       => pyvcp.x-limit-ok
+net z-limit-ok       => pyvcp.z-limit-ok
+
+# reference
+net x-home-sw   => pyvcp.x-home
+net x-sync-bero => pyvcp.x-bero
+net z-home-sw   => pyvcp.z-home
+net z-sync-bero => pyvcp.z-bero
+
+# turret
+net turret-station    => pyvcp.turret-station
+net turret-referenced => pyvcp.turret-referenced
+net turret-fault      => pyvcp.turret-fault
+net turret-strobe     => pyvcp.turret-strobe
+net turret-sync       => pyvcp.turret-sync
+
+# spindle
+net spindle-fb-rpm   => pyvcp.spindle-rpm
+net spindle-at-speed => pyvcp.spindle-at-speed
+net drive-ni         => pyvcp.drive-ni
+net drive-ia-md      => pyvcp.drive-ia-md

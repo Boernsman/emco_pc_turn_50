@@ -1,0 +1,4 @@
+# Reached when the graphical desktop of the LinuxCNC user is up (started by emco-desktop.desktop).
+# XFCE (LinuxCNC ISO) does not activate graphical-session.target, so this target replaces it.
+[Unit]
+Description=EMCO PC Turn 50 desktop session is up

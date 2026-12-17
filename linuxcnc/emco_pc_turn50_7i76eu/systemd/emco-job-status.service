@@ -1,0 +1,22 @@
+# EMCO PC Turn 50 - job status web page (job_status_server.py) as a systemd USER service.
+# Runs as the LinuxCNC user (it reads LinuxCNC's status and HAL shared memory). Started at boot when
+# lingering is on (setup.sh: loginctl enable-linger), shows "offline" until LinuxCNC runs.
+#   systemctl --user status emco-job-status      journalctl --user -u emco-job-status
+# Options (port, --allow-estop, --host): ~/.config/emco-pc-turn50/job-status.env
+[Unit]
+Description=EMCO PC Turn 50 job status web page
+After=network-online.target
+
+[Service]
+Type=simple
+Environment=EMCO_CONFIG_DIR=%h/linuxcnc/configs/emco_pc_turn50_7i76eu
+Environment=JOB_STATUS_ARGS=--port 8080
+EnvironmentFile=-%h/.config/emco-pc-turn50/job-status.env
+WorkingDirectory=%h
+ExecStart=/usr/bin/python3 ${EMCO_CONFIG_DIR}/job_status_server.py $JOB_STATUS_ARGS
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

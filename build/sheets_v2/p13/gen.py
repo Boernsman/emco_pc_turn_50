@@ -80,11 +80,11 @@ t("+1DP1", 20, 196)
 t("-PC1", 28, 212)
 t("LinuxCNC-PC", 92, 200)
 t("NIC (dediziert / dedicated)", 78, 222)
-t("IP 192.168.1.100/24", 92, 238)
+t("IP 10.10.10.100/24", 92, 238)
 t("RJ45", 200, 262)
 t("Treiber / driver:", 78, 400)
 t("hm2_eth", 92, 416)
-t("board_ip=192.168.1.121", 78, 436)
+t("board_ip=10.10.10.10", 78, 436)
 
 # 7I76EU
 t("=1DA0.M1", 420, 196)
@@ -92,8 +92,8 @@ t("-A10", 440, 212)
 t("Mesa 7I76EU", 640, 206)
 t("Ethernet STEP/DIR + I/O", 620, 222)
 t("RJ45 Host", 502, 262)
-t("IP 192.168.1.121 fest / fixed", 502, 446)
-t("(W13/W14 unten / down)", 502, 462)
+t("IP 10.10.10.10 aus / from EEPROM", 502, 446)
+t("(W13 unten / down, W14 oben / up)", 502, 462)
 t("Spannungsversorgung / power: Blatt / sheet 1", 502, 482)
 
 # ---------------- RJ45 pins and cable -W1 ----------------
@@ -137,7 +137,7 @@ jrows = [("W1", "links / left", "VIN = VFIELD"),
          ("W6", "links / left", "RS-422 Abschl. ein / term. on"),
          ("W7", "oben / up", "Primär-Flash / primary flash"),
          ("W11/W12/W16", "links / left", "Geber single-ended (TTL)"),
-         ("W13/W14", "unten / down", "IP 192.168.1.121")]
+         ("W13 / W14", "unten / oben", "IP EEPROM 10.10.10.10")]
 nrows = len(jrows) + 1
 TY1 = TY0 + RH * nrows
 t("Jumper-Stellungen / jumper settings", TX1, TY0 - 22)

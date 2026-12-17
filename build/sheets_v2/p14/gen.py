@@ -127,7 +127,7 @@ m_bot = table(OX, out_bot + 8, "STEP/DIR, ENCODER, SPINDEL / SPINDLE   (TB2, TB3
 LN = ["* HAL (LinuxCNC 2.9.1+, hm2_eth; geprüft an 7I76EU-Pinliste / checked against 7I76EU pin dump):",
       "   E/A-Präfix  hm2_7i76e.0.7i76.0.0.   (input-NN, input-NN-not, output-NN)",
       "   Step/Enc-Präfix  hm2_7i76e.0.   (stepgen.NN.*, encoder.00.*)",
-      "   loadrt hm2_eth board_ip=192.168.1.121 \\",
+      "   loadrt hm2_eth board_ip=10.10.10.10 \\",
       "      config=\"num_encoders=1 num_stepgens=5 sserial_port_0=0XXXXX\"",
       "   input-12-not -> joint.0.pos/neg-lim-sw-in,  input-13-not -> joint.1.pos/neg-lim-sw-in",
       "   Ausgangsmodus: setp hm2_7i76e.0.7i76.0.0.output_source 0xFF01",

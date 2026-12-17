@@ -1,0 +1,413 @@
+/* ==========================================================================
+   bitcrush_lathe.qss  -  QtVCP lathe screen, dark theme
+   Palette (from mockup Main.dc.html):
+     bg #0F1115   topbar #13161B   panel #171A21   border #262A33
+     button #1E222A / border #333844   text #E6E8EC   text2 #C9CED6
+     muted #9AA1AD   dim #6E7681   accent #F5A524   accent-bg #2A2418
+     green #56D364 / #2EA043   blue #79B8FF   red #F85149 / #DA3633 / #FF7B72
+   Widgets are selected by the dynamic "role" property set in the .ui file.
+   ========================================================================== */
+
+* {
+    font-family: "Inter";
+    font-size: 13px;
+    color: #E6E8EC;
+}
+
+QMainWindow, QWidget#centralwidget, QDialog {
+    background: #0F1115;
+}
+
+/* ------------------------------------------------------------- top bar --- */
+QFrame#topBar {
+    background: #13161B;
+    border: none;
+    border-bottom: 1px solid #262A33;
+}
+QLabel[role="logo"] {
+    background: #F5A524;
+    border-radius: 6px;
+}
+QLabel[role="brandTitle"] { font-size: 14px; font-weight: 700; }
+QLabel[role="muted11"]    { font-size: 11px; color: #9AA1AD; }
+
+QFrame#tabNav {
+    background: #0F1115;
+    border: 1px solid #262A33;
+    border-radius: 10px;
+}
+QPushButton[role="tab"] {
+    min-height: 44px;
+    padding: 0px 14px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #9AA1AD;
+    font-size: 13px;
+    font-weight: 600;
+}
+QPushButton[role="tab"]:hover   { color: #E6E8EC; }
+QPushButton[role="tab"]:checked { background: #F5A524; color: #111111; }
+
+/* status pills - state is set by the handler */
+QLabel[role="pill"] {
+    padding: 6px 10px;
+    border-radius: 13px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #1E222A;
+    color: #9AA1AD;
+}
+QLabel[role="pill"][state="ok"]     { background: #1C2B20; color: #56D364; }
+QLabel[role="pill"][state="info"]   { background: #1C2433; color: #79B8FF; }
+QLabel[role="pill"][state="accent"] { background: #2A2418; color: #F5A524; }
+QLabel[role="pill"][state="warn"]   { background: #2A2418; color: #F5A524; }
+QLabel[role="pill"][state="err"]    { background: #2D1517; color: #FF7B72; }
+
+ActionButton[role="estop"] {
+    min-height: 40px;
+    padding: 0px 16px;
+    border: 2px solid #F85149;
+    border-radius: 8px;
+    background: #2D1517;
+    color: #FF7B72;
+    font-size: 13px;
+    font-weight: 700;
+}
+/* checked = machine is in E-stop */
+ActionButton[role="estop"]:checked { background: #DA3633; color: #FFFFFF; }
+
+ActionButton[role="power"] {
+    min-height: 40px;
+    padding: 0px 14px;
+    border: 1px solid #333844;
+    border-radius: 8px;
+    background: #1E222A;
+    color: #C9CED6;
+    font-size: 13px;
+    font-weight: 700;
+}
+ActionButton[role="power"]:checked  { border-color: #2E5A37; background: #1C2B20; color: #56D364; }
+ActionButton[role="power"]:disabled { color: #5C6370; }
+
+/* -------------------------------------------------------------- cards --- */
+QFrame[role="card"] {
+    background: #171A21;
+    border: 1px solid #262A33;
+    border-radius: 12px;
+}
+QFrame[role="card"] QLabel { background: transparent; border: none; }
+
+QLabel[role="sectionTitle"] { font-size: 12px; font-weight: 600; color: #9AA1AD; }
+QLabel[role="muted13"]      { font-size: 13px; color: #9AA1AD; }
+QLabel[role="muted12"]      { font-size: 12px; color: #9AA1AD; }
+QLabel[role="fileTitle"]    { font-size: 14px; font-weight: 600; }
+
+/* --------------------------------------------------------------- DRO ---- */
+QLabel[role="axisName"] { font-size: 22px; font-weight: 700; }
+QLabel[role="axisMode"] { font-size: 11px; font-weight: 600; color: #9AA1AD; }
+
+DROLabel[role="droBig"] {
+    font-family: "JetBrains Mono";
+    font-size: 56px;
+    font-weight: 500;
+    color: #E6E8EC;
+}
+DROLabel[role="droBig"][isHomed=false] { color: #9AA1AD; }
+QLabel[role="droSmall"], DROLabel[role="droSmall"] {
+    font-family: "JetBrains Mono";
+    font-size: 12px;
+    color: #9AA1AD;
+}
+
+/* small secondary buttons: Touch off / Zero / XZ / Fit / Clear / Files */
+QPushButton[role="small"], QToolButton[role="small"] {
+    min-height: 44px;
+    padding: 0px 10px;
+    border: 1px solid #333844;
+    border-radius: 6px;
+    background: #1E222A;
+    color: #C9CED6;
+    font-size: 12px;
+    font-weight: 600;
+}
+QPushButton[role="small"]:pressed, QToolButton[role="small"]:pressed { background: #262A33; }
+QPushButton[role="small"]:checked, QToolButton[role="small"]:checked {
+    border-color: #F5A524; background: #2A2418; color: #F5A524;
+}
+QPushButton[role="small"]:disabled, QToolButton[role="small"]:disabled { color: #5C6370; }
+QToolButton[role="small"]::menu-indicator { image: none; width: 0px; }
+
+/* ----------------------------------------------------------- spindle ---- */
+QFrame[role="segment"] { background: #0F1115; border: none; border-radius: 8px; }
+QLabel[role="segItem"] {
+    padding: 0px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #9AA1AD;
+    background: transparent;
+}
+QFrame[role="card"] QLabel[role="segItem"][active="true"] { background: #262A33; color: #E6E8EC; }
+
+QLabel[role="spindleBig"] {
+    font-family: "JetBrains Mono";
+    font-size: 44px;
+    font-weight: 500;
+}
+QProgressBar[role="spindleBar"], QProgressBar[role="programBar"] {
+    background: #262A33;
+    border: none;
+    border-radius: 3px;
+}
+QProgressBar[role="spindleBar"]::chunk { background: #56D364; border-radius: 3px; }
+QProgressBar[role="programBar"] { border-radius: 2px; }
+QProgressBar[role="programBar"]::chunk { background: #F5A524; border-radius: 2px; }
+
+ActionButton[role="spindle"], ActionButton[role="spindleFwd"] {
+    min-height: 44px;
+    border: 1px solid #333844;
+    border-radius: 8px;
+    background: #1E222A;
+    color: #E6E8EC;
+    font-size: 13px;
+    font-weight: 600;
+}
+ActionButton[role="spindleFwd"] { border-color: #2E5A37; background: #1C2B20; color: #56D364; }
+ActionButton[role="spindle"]:checked    { border-color: #F5A524; background: #2A2418; color: #F5A524; }
+ActionButton[role="spindleFwd"]:checked { border-color: #56D364; background: #234A2C; color: #FFFFFF; }
+ActionButton[role="spindle"]:disabled, ActionButton[role="spindleFwd"]:disabled { color: #5C6370; }
+
+/* ------------------------------------------------- preview / program ---- */
+QStackedWidget[role="gcodeCard"] {
+    background: #171A21;
+    border: 1px solid #262A33;
+    border-radius: 12px;
+}
+EditorBase {
+    qproperty-styleColorBackground: #171A21;
+    qproperty-styleColorMarginBackground: #171A21;
+    qproperty-styleColorMarginText: #6E7681;
+    qproperty-styleColorMarkerBackground: #2A2418;      /* current line */
+    qproperty-styleColorSelectionBackground: #2A2418;
+    qproperty-styleColorSelectionText: #FFFFFF;
+    qproperty-styleFont: "JetBrains Mono,10,-1,5,50,0,0,0,0,0";
+    qproperty-styleFont0: "JetBrains Mono,10,-1,5,50,0,0,0,0,0";
+    qproperty-styleFont1: "JetBrains Mono,10,-1,5,50,1,0,0,0,0";
+    qproperty-styleFont2: "JetBrains Mono,10,-1,5,63,0,0,0,0,0";
+    qproperty-styleFont3: "JetBrains Mono,10,-1,5,63,0,0,0,0,0";
+    qproperty-styleFont4: "JetBrains Mono,10,-1,5,50,0,0,0,0,0";
+    qproperty-styleFont5: "JetBrains Mono,10,-1,5,50,0,0,0,0,0";
+    qproperty-styleFont6: "JetBrains Mono,10,-1,5,50,0,0,0,0,0";
+    qproperty-styleFont7: "JetBrains Mono,10,-1,5,50,0,0,0,0,0";
+    qproperty-styleFontMargin: "JetBrains Mono,10,-1,5,50,0,0,0,0,0";
+    qproperty-styleColor0: #C9CED6;   /* default */
+    qproperty-styleColor1: #6E7681;   /* line numbers & comments */
+    qproperty-styleColor2: #79B8FF;   /* G codes */
+    qproperty-styleColor3: #56D364;   /* M codes */
+    qproperty-styleColor4: #F5A524;   /* axis words */
+    qproperty-styleColor5: #C9CED6;   /* other words (F, S, T, ...) */
+    qproperty-styleColor6: #E6E8EC;   /* axis values */
+    qproperty-styleColor7: #E6E8EC;   /* other values */
+}
+
+/* ---------------------------------------------------------------- tool --- */
+QLabel[role="toolNumber"] {
+    font-family: "JetBrains Mono";
+    font-size: 32px;
+    font-weight: 700;
+    color: #F5A524;
+}
+QLabel[role="toolComment"] { font-size: 13px; color: #C9CED6; }
+QFrame[role="card"] QFrame[role="well"] { background: #0F1115; border: none; border-radius: 6px; }
+QLabel[role="wellTitle"] { font-size: 11px; color: #9AA1AD; }
+QLabel[role="wellValue"] { font-family: "JetBrains Mono"; font-size: 13px; }
+
+/* ----------------------------------------------------------- overrides --- */
+QLabel[role="ovLabel"] { font-size: 13px; color: #C9CED6; }
+QLabel[role="ovValue"] { font-family: "JetBrains Mono"; font-size: 13px; font-weight: 700; }
+
+QSlider { background: transparent; }
+QSlider::groove:horizontal {
+    height: 10px;
+    background: #262A33;
+    border: none;
+    border-radius: 5px;
+}
+QSlider::sub-page:horizontal { background: #F5A524; border-radius: 5px; }
+QSlider[role="ovFeed"]::sub-page:horizontal  { background: #56D364; }
+QSlider[role="ovRapid"]::sub-page:horizontal { background: #79B8FF; }
+QSlider[role="ovSpindle"]::sub-page:horizontal { background: #F5A524; }
+QSlider::handle:horizontal {
+    width: 24px;
+    margin: -7px 0px;
+    border-radius: 12px;
+    background: #E6E8EC;
+}
+QSlider::handle:horizontal:disabled { background: #5C6370; }
+QSlider::sub-page:horizontal:disabled { background: #3A3F4A; }
+/* StatusSlider alertState: over 100 % */
+StatusSlider[alertState="over"]::handle:horizontal { background: #F5A524; }
+
+/* jog step selector */
+ActionButton[role="step"] {
+    min-height: 44px;
+    border: 1px solid #333844;
+    border-radius: 8px;
+    background: #1E222A;
+    color: #C9CED6;
+    font-family: "JetBrains Mono";
+    font-size: 13px;
+    font-weight: 600;
+}
+ActionButton[role="step"]:checked { border-color: #F5A524; background: #2A2418; color: #F5A524; }
+
+/* ------------------------------------------------- manual / settings ---- */
+ActionButton[role="jog"] {
+    min-height: 64px;
+    border: 1px solid #333844;
+    border-radius: 10px;
+    background: #1E222A;
+    color: #E6E8EC;
+    font-family: "JetBrains Mono";
+    font-size: 18px;
+    font-weight: 700;
+}
+ActionButton[role="jog"]:pressed  { border-color: #F5A524; background: #2A2418; color: #F5A524; }
+ActionButton[role="jog"]:disabled { color: #5C6370; }
+
+QPushButton[role="medium"] {
+    min-height: 52px;
+    padding: 0px 16px;
+    border: 1px solid #333844;
+    border-radius: 10px;
+    background: #1E222A;
+    color: #C9CED6;
+    font-size: 13px;
+    font-weight: 600;
+}
+QPushButton[role="medium"]:pressed  { background: #262A33; }
+QPushButton[role="medium"]:disabled { color: #5C6370; }
+
+/* ---------------------------------------------------------- bottom bar --- */
+ActionButton[role="cycleStart"], ActionButton[role="feedHold"], ActionButton[role="stop"] {
+    min-height: 64px;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+}
+ActionButton[role="cycleStart"]          { background: #2EA043; color: #FFFFFF; }
+ActionButton[role="cycleStart"]:pressed  { background: #3FB950; }
+ActionButton[role="cycleStart"]:disabled { background: #1F3A27; color: #6E7681; }
+ActionButton[role="feedHold"]            { background: #F5A524; color: #111111; }
+ActionButton[role="feedHold"]:checked    { background: #FFC14D; border: 3px solid #FFFFFF; }
+ActionButton[role="feedHold"]:disabled   { background: #3A3020; color: #6E7681; }
+ActionButton[role="stop"]                { background: #DA3633; color: #FFFFFF; }
+ActionButton[role="stop"]:pressed        { background: #F85149; }
+ActionButton[role="stop"]:disabled       { background: #3A1E1E; color: #6E7681; }
+
+QPushButton[role="option"] {
+    min-height: 52px;
+    padding: 0px 16px;
+    border: 1px solid #333844;
+    border-radius: 10px;
+    background: #1E222A;
+    color: #C9CED6;
+    font-size: 13px;
+    font-weight: 600;
+}
+QPushButton[role="option"]:checked  { border-color: #F5A524; background: #2A2418; color: #F5A524; }
+QPushButton[role="option"]:disabled { color: #5C6370; }
+
+/* ------------------------------------------- tables, lists, editors ----- */
+QTableView, QListView, QTreeView, QTextEdit, MachineLog {
+    background: #0F1115;
+    alternate-background-color: #13161B;
+    border: 1px solid #262A33;
+    border-radius: 8px;
+    gridline-color: #262A33;
+    selection-background-color: #2A2418;
+    selection-color: #FFFFFF;
+    font-family: "JetBrains Mono";
+    font-size: 13px;
+}
+QTableView::item { min-height: 36px; }
+QHeaderView::section {
+    background: #171A21;
+    color: #9AA1AD;
+    border: none;
+    border-bottom: 1px solid #262A33;
+    padding: 6px;
+    font-family: "Inter";
+    font-size: 12px;
+    font-weight: 600;
+}
+QTableCornerButton::section { background: #171A21; border: none; }
+
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+    min-height: 44px;
+    padding: 0px 10px;
+    background: #0F1115;
+    border: 1px solid #333844;
+    border-radius: 8px;
+    font-family: "JetBrains Mono";
+    font-size: 15px;
+    selection-background-color: #2A2418;
+}
+QLineEdit:focus, QComboBox:focus { border-color: #F5A524; }
+QComboBox QAbstractItemView { background: #171A21; border: 1px solid #262A33; }
+
+/* generic buttons inside qtvcp dialogs / file manager */
+QPushButton {
+    min-height: 44px;
+    padding: 0px 12px;
+    border: 1px solid #333844;
+    border-radius: 8px;
+    background: #1E222A;
+    color: #C9CED6;
+    font-weight: 600;
+}
+QPushButton:pressed  { background: #262A33; }
+QPushButton:disabled { color: #5C6370; }
+
+QMenu { background: #171A21; border: 1px solid #262A33; padding: 4px; }
+QMenu::item { padding: 12px 28px; border-radius: 6px; color: #E6E8EC; }
+QMenu::item:selected { background: #2A2418; color: #F5A524; }
+QMenu::item:disabled { color: #5C6370; }
+
+QScrollBar:vertical   { background: transparent; width: 14px; margin: 2px; }
+QScrollBar:horizontal { background: transparent; height: 14px; margin: 2px; }
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background: #333844; border-radius: 5px; min-height: 40px; min-width: 40px;
+}
+QScrollBar::add-line, QScrollBar::sub-line { width: 0px; height: 0px; }
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
+
+QToolTip { background: #171A21; color: #E6E8EC; border: 1px solid #262A33; }
+
+/* ------------------------------------- EMCO: belt selector, machine status --- */
+QPushButton[role="belt"] {
+    min-height: 44px;
+    padding: 0px 8px;
+    border: 1px solid #333844;
+    border-radius: 8px;
+    background: #1E222A;
+    color: #C9CED6;
+    font-family: "JetBrains Mono";
+    font-size: 12px;
+}
+QPushButton[role="belt"]:checked  { border-color: #F5A524; background: #2A2418; color: #F5A524; }
+QPushButton[role="belt"]:disabled { color: #5C6370; }
+
+QLabel[role="status"] {
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #1E222A;
+    color: #6E7681;
+}
+QLabel[role="status"][state="ok"]  { background: #1C2B20; color: #56D364; }
+QLabel[role="status"][state="on"]  { background: #1C2433; color: #79B8FF; }
+QLabel[role="status"][state="err"] { background: #2D1517; color: #FF7B72; }
