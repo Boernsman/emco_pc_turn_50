@@ -22,8 +22,26 @@ LinuxCNC **2.9.1 or newer** (first version with 7I76EU support). The card shows 
 
 **Operating system.** linuxcnc.org's PC image is `linuxcnc_2.9.9-amd64.hybrid.iso` (Debian 13 Trixie, PREEMPT_RT,
 4.3 GB, https://www.linuxcnc.org/iso/). It has no published checksum. Write it to a USB stick (`dd` to the raw
-device, or balenaEtcher), boot the PC from it and install. The installer needs an internet connection. Then
-update to 2.9.10: `sudo apt update && sudo apt full-upgrade`. The packages apt installs are signed.
+device, or balenaEtcher), boot the PC from it and install. The stick holds everything the install needs, so
+the installer does not need the internet: if it cannot reach a mirror ("Bad archive mirror" / "Fehlerhafter
+Archiv-Spiegel"), go back and answer **No** to "Use a network mirror?" ("Einen Netzwerkspiegel verwenden?").
+With two network ports, plug the internet cable in, not the Mesa cable, and pick that port as the primary
+interface. After the install, connect to the internet and give apt the Debian sources if it has only the
+stick (`/etc/apt/sources.list`):
+
+    deb http://deb.debian.org/debian trixie main contrib non-free-firmware
+    deb http://deb.debian.org/debian trixie-updates main contrib non-free-firmware
+    deb http://security.debian.org/debian-security trixie-security main contrib non-free-firmware
+
+Comment out the `deb cdrom:` line. The image also adds the QtPyVCP and EtherLab (EtherCAT) package sources,
+whose signing keys are stale or expired, so `apt update` fails with "missing key" or "Expired" and the
+installer reports a bad mirror. This machine needs neither (the screen is QtVCP, which ships with LinuxCNC; the
+Mesa card is not EtherCAT): switch them off with
+`for f in $(sudo grep -rliE 'qtpyvcp|etherlab' /etc/apt/sources.list.d/); do sudo mv "$f" "$f.disabled"; done`.
+During the install, do the same on `/target/etc/apt/sources.list.d/` from the Ctrl+Alt+F2 shell, then
+`rm -f /var/run/chroot-setup.lock` and repeat the failed step. Then update to 2.9.10: `sudo apt update && sudo apt full-upgrade`.
+`setup.sh` also needs the internet, for `mesaflash` and `linuxcnc-uspace-dev`. The packages apt installs are
+signed.
 
 
 **Card address.** The 7I76EU gets its own subnet, 10.10.10.0/24, so it cannot collide with a 192.168.1.x
@@ -120,7 +138,13 @@ systemctl --user restart emco-job-status         # after editing job-status.env
 
 For LinuxCNC to come up after power-on without anyone logging in, the desktop needs automatic login:
 `./setup.sh --autologin` sets it up for LightDM (the LinuxCNC ISO's display manager) after asking. Anybody at the
-PC then gets this user's desktop without a password.
+PC then gets this user's desktop without a password. It also offers to make the PC a kiosk that never locks or
+sleeps: screen saver, screen lock and blanking off (XFCE, for this user) and `sleep`/`suspend`/`hibernate`
+targets masked (`sudo systemctl unmask ...` undoes it).
+
+Without the 7I76EU on its port (no link, so no 10.10.10.100), LinuxCNC stops at start-up with
+`hm2_eth: ERROR: can't connect: Network is unreachable`. Connect and power the card, or
+`systemctl --user disable emco-linuxcnc` until it is.
 
 ## Spindle belt steps
 

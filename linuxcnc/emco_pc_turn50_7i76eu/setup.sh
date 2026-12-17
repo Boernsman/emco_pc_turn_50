@@ -18,7 +18,8 @@
 #      emco-linuxcnc (LinuxCNC + screen, started after desktop login; --no-autostart leaves it disabled).
 #      Settings: ~/.config/emco-pc-turn50/*.env (created once, never overwritten).
 #      --autologin also logs the current user into the desktop automatically (LightDM), so LinuxCNC
-#      comes up after power-on without a login.
+#      comes up after power-on without a login, and (after asking) turns off the screen saver, screen
+#      lock and blanking (XFCE) and masks the sleep targets, so the control PC never locks or sleeps.
 # Nothing is overwritten without asking. --dry-run prints the commands instead of running them.
 
 set -euo pipefail
@@ -115,6 +116,19 @@ if [ "$SKIP_NET" = 0 ]; then
         r8169|r8168) warn "Realtek NIC: usually works, but if hm2_eth reports read errors try an Intel NIC." ;;
         *) warn "untested NIC driver '${drv:-unknown}' – Intel NICs (igb/igc/e1000e) work best with hm2_eth." ;;
     esac
+    # The Debian installer writes the install-time port into /etc/network/interfaces (ifupdown);
+    # NetworkManager then leaves it "unmanaged" and cannot bring mesa-7i76eu up on it.
+    if grep -qsE "^[[:space:]]*(auto|allow-hotplug|iface)[[:space:]]+$IFACE([[:space:]]|$)" /etc/network/interfaces; then
+        warn "$IFACE is configured in /etc/network/interfaces, so NetworkManager does not manage it."
+        ask "Comment out its lines there (backup: /etc/network/interfaces.emco-bak) and hand $IFACE to NetworkManager?" \
+            || die "aborted; remove $IFACE from /etc/network/interfaces by hand"
+        run sudo cp -n /etc/network/interfaces /etc/network/interfaces.emco-bak
+        run sudo sed -i -E "/^[[:space:]]*(auto|allow-hotplug|iface)[[:space:]]+$IFACE([[:space:]]|$)/s/^/# (setup.sh) /" /etc/network/interfaces
+        run sudo ip addr flush dev "$IFACE" || true
+        run sudo systemctl restart NetworkManager
+        [ "$DRY" = 1 ] || sleep 3
+    fi
+    run sudo nmcli dev set "$IFACE" managed yes || true
     other="$(nmcli -t -f NAME,DEVICE con show --active | awk -F: -v i="$IFACE" '$2==i{print $1}')"
     if [ -n "$other" ] && [ "$other" != "$CON_NAME" ]; then
         warn "$IFACE is currently used by connection '$other'."
@@ -130,8 +144,12 @@ if [ "$SKIP_NET" = 0 ]; then
     run sudo nmcli con mod "$CON_NAME" \
         ipv4.method manual ipv4.addresses "$HOST_IP" ipv4.gateway "" ipv4.dns "" ipv4.never-default yes \
         ipv6.method disabled connection.autoconnect yes ethtool.coalesce-rx-usecs 0
-    run sudo nmcli con up "$CON_NAME"
-    run sudo ethtool -C "$IFACE" rx-usecs 0 || warn "ethtool could not set rx-usecs on $IFACE (some drivers don't support it)"
+    if [ "$DRY" != 1 ] && [ "$(cat /sys/class/net/"$IFACE"/carrier 2>/dev/null)" != 1 ]; then
+        warn "$IFACE has no link (7I76EU not connected or not powered). '$CON_NAME' comes up by itself once it is."
+    else
+        run sudo nmcli con up "$CON_NAME" || warn "could not activate '$CON_NAME' now; it comes up by itself once $IFACE has a link"
+        run sudo ethtool -C "$IFACE" rx-usecs 0 || warn "ethtool could not set rx-usecs on $IFACE (some drivers don't support it)"
+    fi
 else
     say "3/6 network: skipped"
 fi
@@ -221,6 +239,39 @@ if [ "$SKIP_SERVICES" = 0 ]; then
             fi
         else
             warn "no LightDM found: set up automatic login in your display manager by hand"
+        fi
+        # An unattended control PC must never lock, blank or sleep: the screen is the machine panel.
+        if ask "Never lock, blank or suspend this PC (screen saver/lock off for $USER, sleep targets masked)?"; then
+            run sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
+            if command -v xfconf-query >/dev/null; then
+                xfset() {  # channel property type value
+                    xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4" 2>/dev/null || xfconf-query -c "$1" -p "$2" -s "$4"
+                }
+                xfce_no_lock() {
+                    xfset xfce4-screensaver /saver/enabled bool false
+                    xfset xfce4-screensaver /saver/idle-activation/enabled bool false
+                    xfset xfce4-screensaver /lock/enabled bool false
+                    xfset xfce4-screensaver /lock/saver-activation/enabled bool false
+                    xfset xfce4-screensaver /lock/sleep-activation bool false
+                    xfset xfce4-power-manager /xfce4-power-manager/dpms-enabled bool false
+                    xfset xfce4-power-manager /xfce4-power-manager/blank-on-ac int 0
+                    xfset xfce4-power-manager /xfce4-power-manager/inactivity-on-ac int 14   # 14 = never
+                    xfset xfce4-power-manager /xfce4-power-manager/lock-screen-suspend-hibernate bool false
+                    xfset xfce4-session /shutdown/LockScreen bool false
+                }
+                if [ "$DRY" = 1 ]; then
+                    echo "  [dry-run] xfconf-query: xfce4-screensaver saver/lock off, xfce4-power-manager DPMS/blank/suspend off"
+                elif [ -S "/run/user/$(id -u)/bus" ]; then
+                    # running desktop session: change its live settings (also saved to the profile)
+                    DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus" xfce_no_lock
+                else
+                    # no session yet: a private xfconfd writes the profile files when it exits
+                    export -f xfset xfce_no_lock
+                    dbus-run-session -- bash -c xfce_no_lock
+                fi
+            else
+                warn "no XFCE (xfconf-query): turn off the screen lock and blanking in your desktop by hand"
+            fi
         fi
     fi
 else
