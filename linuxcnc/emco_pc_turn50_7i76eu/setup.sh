@@ -212,6 +212,10 @@ if [ "$SKIP_INSTALL" = 0 ]; then
         run mkdir -p "$DST_DIR/qtvcp/screens"
         run cp -r "$SRC_DIR/qtvcp/screens/bitcrush_lathe" "$DST_DIR/qtvcp/screens/"
         run chmod +x "$DST_DIR/job_status_server.py"
+        # bin/emco-qtvcp: the [DISPLAY] program, starts the screen scaled to the monitor
+        run mkdir -p "$DST_DIR/bin"
+        run cp "$SRC_DIR"/bin/* "$DST_DIR/bin/"
+        run chmod +x "$DST_DIR"/bin/*
     fi
     # EMCO machine keyboard (USB): hidraw access for the plugdev group, used by emco_panel.py
     if [ ! -f /etc/udev/rules.d/60-emco-panel.rules ] || ! cmp -s "$SRC_DIR/udev/60-emco-panel.rules" /etc/udev/rules.d/60-emco-panel.rules; then

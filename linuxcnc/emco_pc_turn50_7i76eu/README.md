@@ -85,8 +85,10 @@ screen, the belt selector, the job status page and `T`/`M6` tool changes before 
 
 ## Screen
 
-The GUI is the QtVCP screen `bitcrush_lathe` (`DISPLAY = qtvcp -f bitcrush_lathe`, fullscreen), built for a 1280×800 touch
-display. Belt selector: spindle card. Light: bottom bar. E-stop chain, door, limits, references, turret and
+The GUI is the QtVCP screen `bitcrush_lathe`, fullscreen, built for a 1280×800 touch display. It is started by
+`bin/emco-qtvcp` (`DISPLAY = emco-qtvcp -f bitcrush_lathe`), which scales the whole layout to the monitor with
+`QT_SCALE_FACTOR`: `[DISPLAY]SCREEN_SCALE = auto` takes the largest factor that keeps 1280×800 on screen
+(2560×1440 → 1.8), a number fixes it, `1` turns it off. The handler adapts the OpenGL preview to the scale. Belt selector: spindle card. Light: bottom bar. E-stop chain, door, limits, references, turret and
 drive status: **Settings** page. To go back to AXIS with the pyVCP panel, set `DISPLAY = axis`, add
 `PYVCP = panel.xml` and use `POSTGUI_HALFILE = postgui_axis.hal` (comment in `[DISPLAY]`).
 

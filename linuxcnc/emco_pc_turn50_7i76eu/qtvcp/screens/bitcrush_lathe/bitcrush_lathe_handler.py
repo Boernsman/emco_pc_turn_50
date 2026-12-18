@@ -214,7 +214,17 @@ class HandlerClass:
         self._softkey_timer.timeout.connect(self._poll_softkeys)
         self._softkey_timer.start(20)
 
+        # offset tables: QtVCP sizes the columns once, before the values are in -> keep the value
+        # columns fitted to their content, the last (name / comment) column takes the rest
+        for view in (self.w.originoffsetview, self.w.tooloffsetview):
+            hh = view.horizontalHeader()
+            for col in range(hh.count() - 1):
+                hh.setSectionResizeMode(col, QtWidgets.QHeaderView.ResizeToContents)
+            hh.setStretchLastSection(True)
+
         # preview header
+        self._fix_preview_scaling()
+        self._fit_machine_without_program()
         self.w.btn_view_fit.clicked.connect(self._view_fit)
         self.w.btn_files.toggled.connect(lambda state: self.w.stack_auto.setCurrentIndex(1 if state else 0))
         self.w.btn_mdi_send.clicked.connect(self.w.mdihistory.run_command)
@@ -404,6 +414,13 @@ class HandlerClass:
     def select_page(self, index, change_mode=True):
         self._tab_buttons[index].setChecked(True)
         self.w.stack_pages.setCurrentIndex(index)
+        # A QStackedWidget is as tall as its tallest page (Settings), even while a short one is shown.
+        # On the pages with the preview that does not fit under it: only the shown page may count.
+        stack = self.w.stack_pages
+        for i in range(stack.count()):
+            policy = QtWidgets.QSizePolicy.Expanding if i == index else QtWidgets.QSizePolicy.Ignored
+            stack.widget(i).setSizePolicy(policy, policy)
+        stack.updateGeometry()
         self.w.card_preview.setVisible(index in PREVIEW_PAGES)
         if not change_mode:
             return
@@ -435,6 +452,73 @@ class HandlerClass:
                     self.w.btn_files.toggle()
             elif i == 7:                              # F8: fit the preview to the program
                 self._view_fit()
+
+    def _fix_preview_scaling(self):
+        """With QT_SCALE_FACTOR (bin/emco-qtvcp scales the 1280x800 layout to the monitor) the OpenGL
+        preview passes its size in logical pixels to glViewport and only fills a corner. Give it the
+        size in physical pixels and convert the mouse positions it uses for pan, zoom and picking."""
+        g = self.w.gcodegraphics
+        try:
+            ratio = float(g.devicePixelRatioF())
+        except Exception:
+            return
+        if abs(ratio - 1.0) < 0.01:
+            return
+        g.winfo_width = lambda: int(round(g.geometry().width() * ratio))
+        g.winfo_height = lambda: int(round(g.geometry().height() * ratio))
+        def scaled_xy(fn):
+            return lambda x, y, *a: fn(int(round(x * ratio)), int(round(y * ratio)), *a)
+        def scaled_y(fn):
+            return lambda y, *a: fn(int(round(y * ratio)), *a)
+        for name in ('select_prime', 'recordMouse', 'translateOrRotate', 'rotateOrTranslate', 'set_prime'):
+            if hasattr(g, name):
+                setattr(g, name, scaled_xy(getattr(g, name)))
+        for name in ('startZoom', 'continueZoom'):
+            if hasattr(g, name):
+                setattr(g, name, scaled_y(getattr(g, name)))
+        LOG.info('preview scaled for device pixel ratio {:.2f}'.format(ratio))
+
+    def _fit_machine_without_program(self):
+        """Fit of the XZ preview. Without a program LinuxCNC fits a fixed 3-unit box around the origin;
+        on this lathe Z runs from 0 to -228 mm, so the machine envelope ran off the left edge: fit the
+        soft limits instead (a loaded program still fits to the program). Also corrects the zoom for
+        the lathe view, see below."""
+        g = self.w.gcodegraphics
+        original = g.extents_info
+
+        def extents_info():
+            if getattr(g, 'canon', None):
+                return original()
+            try:
+                lo, hi = g.soft_limits()
+            except Exception:
+                return original()
+            mid, size = [], []
+            for a, b in zip(lo[:3], hi[:3]):
+                if abs(a) > 1e6 or abs(b) > 1e6 or b <= a:   # axis without limits (Y on a lathe)
+                    mid.append(0.0)
+                    size.append(0.0)
+                else:
+                    mid.append((a + b) / 2.0)
+                    size.append(b - a)
+            return mid, size
+        g.extents_info = extents_info
+
+        # glnav's fit treats the second extent as the vertical one; in the lathe views (y, y2) Z is
+        # horizontal and X vertical, so a long part (or the 228 mm Z travel) came out about 4x too small.
+        # Ortho half width k = distance ** 0.5556 (qt5_graphics.redraw_ortho), so distance = k ** 1.8.
+        original_fit = g.set_eyepoint_from_extents
+
+        def set_eyepoint_from_extents(e_x, e_z):
+            if getattr(g, 'current_view', 'y') not in ('y', 'y2'):
+                return original_fit(e_x, e_z)
+            w = max(1, g.winfo_width())
+            h = max(1, g.winfo_height())
+            k = max(e_z / 2.0, e_x / 2.0 * w / h) * 1.2      # 20 % margin: room for the axis arrows
+            k = max(k, 0.5)                       # internal units (inch): at least +/- 12 mm
+            g.set_eyepoint(k ** 1.8)
+        g.set_eyepoint_from_extents = set_eyepoint_from_extents
+        QtCore.QTimer.singleShot(0, self._view_fit)
 
     def _view_fit(self):
         # re-apply the current view; this re-zooms to the program extents

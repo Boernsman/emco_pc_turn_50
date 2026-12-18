@@ -1,0 +1,37 @@
+#!/bin/sh
+# Starts QtVCP scaled to the monitor: [DISPLAY]DISPLAY = emco-qtvcp -f bitcrush_lathe
+# LinuxCNC puts <config>/bin on PATH and calls "<DISPLAY program> -ini <file> <args>".
+#
+# bitcrush_lathe is laid out for 1280x800. Qt scales fonts, widgets, spacing and the preview by
+# QT_SCALE_FACTOR, which this script sets before the screen starts:
+#   [DISPLAY]SCREEN_SCALE = auto     largest factor that keeps 1280x800 on the monitor (2560x1440 -> 1.8)
+#   [DISPLAY]SCREEN_SCALE = 1.5      fixed factor;  1 = no scaling
+# QT_SCALE_FACTOR already set in the environment wins over both.
+
+ini=""
+prev=""
+for a in "$@"; do
+    [ "$prev" = "-ini" ] && ini="$a"
+    prev="$a"
+done
+
+scale="$(inivar -ini "$ini" -var SCREEN_SCALE -sec DISPLAY 2>/dev/null || true)"
+[ -n "$scale" ] || scale=auto
+
+if [ -z "${QT_SCALE_FACTOR:-}" ]; then
+    if [ "$scale" = auto ]; then
+        res="$(xrandr 2>/dev/null | awk '/\*/{print $1; exit}')"
+        w="${res%x*}"; h="${res#*x}"
+        case "$w$h" in
+            ''|*[!0-9]*) scale=1 ;;
+            *) scale="$(awk -v w="$w" -v h="$h" 'BEGIN { s = w / 1280; if (h / 800 < s) s = h / 800;
+                                                       s = int(s * 20) / 20; if (s < 1) s = 1; print s }')" ;;
+        esac
+    fi
+    if [ "$scale" != 1 ]; then
+        QT_SCALE_FACTOR="$scale"
+        export QT_SCALE_FACTOR
+    fi
+fi
+echo "emco-qtvcp: screen ${res:-?}, QT_SCALE_FACTOR=${QT_SCALE_FACTOR:-1}" >&2
+exec qtvcp "$@"

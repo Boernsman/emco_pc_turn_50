@@ -251,7 +251,7 @@ StatusSlider[alertState="over"]::handle:horizontal { background: #F5A524; }
 
 /* jog step selector */
 ActionButton[role="step"] {
-    min-height: 44px;
+    min-height: 42px;           /* + 2 x 1 px border = the 44 px the layout gives the buttons */
     border: 1px solid #333844;
     border-radius: 8px;
     background: #1E222A;
@@ -344,6 +344,16 @@ QHeaderView::section {
     font-weight: 600;
 }
 QTableCornerButton::section { background: #171A21; border: none; }
+/* header background below the last row (otherwise Qt paints it white) and the row header cells */
+QHeaderView { background: #171A21; border: none; }
+QHeaderView::section:vertical {
+    border-bottom: 1px solid #262A33;
+    border-right: 1px solid #262A33;
+    padding: 0px 8px;
+}
+/* QtVCP marks the active coordinate system / current tool with its own colour (default cyan) */
+OriginOffsetView, ToolOffsetView { qproperty-styleColorHighlight: #3A2E14; }
+ToolOffsetView { qproperty-styleColorSelection: #2A2418; }
 
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
     min-height: 44px;
