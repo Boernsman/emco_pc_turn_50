@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=EMCO PC Turn 50
+Description=Boot splash of the EMCO PC Turn 50 control: the desktop wallpaper with a progress bar
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/emco-pc-turn50
+ScriptFile=/usr/share/plymouth/themes/emco-pc-turn50/emco-pc-turn50.script

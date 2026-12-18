@@ -1,0 +1,3 @@
+# EMCO X9B000 machine keyboard (Rafi, USB 05bd:1379): hidraw access for the plugdev group,
+# used by the HAL component emco_panel.py. Installed by setup.sh to /etc/udev/rules.d/.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="05bd", ATTRS{idProduct}=="1379", MODE="0660", GROUP="plugdev"

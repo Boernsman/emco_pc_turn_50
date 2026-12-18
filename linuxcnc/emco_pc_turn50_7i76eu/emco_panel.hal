@@ -1,0 +1,82 @@
+# EMCO X9B000 machine keyboard (Sinumerik 840D/810D style) on USB: keys, mode selector, feed override, LEDs.
+# Component: emco_panel.py (pin list in its header), protocol: tools/emco_panel.md in the repository.
+# Loaded as a [HAL]HALFILE after halui (real and sim config). Without the panel everything stays idle
+# (emco-panel.connected = 0); plugging it in later is picked up within a second.
+# Access to /dev/hidraw*: udev rule udev/60-emco-panel.rules (setup.sh installs it).
+
+loadusr -Wn emco-panel python3 emco_panel.py
+
+# ---------------------------------------------------------------- mode selector -> LinuxCNC mode
+net panel-mode-manual   emco-panel.mode-manual  => halui.mode.manual
+net panel-mode-auto     emco-panel.mode-auto    => halui.mode.auto
+net panel-mode-mdi      emco-panel.mode-mdi     => halui.mode.mdi
+net panel-is-teleop     halui.mode.is-teleop    => emco-panel.is-teleop
+
+# ---------------------------------------------------------------- jog (X = joint 0, Z = joint 1)
+# before homing LinuxCNC jogs joints, afterwards axes; the component drives the matching set
+net panel-jog-speed     emco-panel.jog-speed     => halui.axis.jog-speed halui.joint.jog-speed
+net panel-jog-increment emco-panel.jog-increment => halui.axis.x.increment halui.axis.z.increment halui.joint.0.increment halui.joint.1.increment
+net panel-x-plus        emco-panel.axis.x.plus       => halui.axis.x.plus
+net panel-x-minus       emco-panel.axis.x.minus      => halui.axis.x.minus
+net panel-z-plus        emco-panel.axis.z.plus       => halui.axis.z.plus
+net panel-z-minus       emco-panel.axis.z.minus      => halui.axis.z.minus
+net panel-x-inc-plus    emco-panel.axis.x.inc-plus   => halui.axis.x.increment-plus
+net panel-x-inc-minus   emco-panel.axis.x.inc-minus  => halui.axis.x.increment-minus
+net panel-z-inc-plus    emco-panel.axis.z.inc-plus   => halui.axis.z.increment-plus
+net panel-z-inc-minus   emco-panel.axis.z.inc-minus  => halui.axis.z.increment-minus
+net panel-j0-plus       emco-panel.joint.0.plus      => halui.joint.0.plus
+net panel-j0-minus      emco-panel.joint.0.minus     => halui.joint.0.minus
+net panel-j1-plus       emco-panel.joint.1.plus      => halui.joint.1.plus
+net panel-j1-minus      emco-panel.joint.1.minus     => halui.joint.1.minus
+net panel-j0-inc-plus   emco-panel.joint.0.inc-plus  => halui.joint.0.increment-plus
+net panel-j0-inc-minus  emco-panel.joint.0.inc-minus => halui.joint.0.increment-minus
+net panel-j1-inc-plus   emco-panel.joint.1.inc-plus  => halui.joint.1.increment-plus
+net panel-j1-inc-minus  emco-panel.joint.1.inc-minus => halui.joint.1.increment-minus
+
+# ---------------------------------------------------------------- homing (selector on REF)
+net panel-home-x        emco-panel.home-x   => halui.joint.0.home
+net panel-home-z        emco-panel.home-z   => halui.joint.1.home
+net panel-home-all      emco-panel.home-all => halui.home-all
+
+# ---------------------------------------------------------------- program
+net panel-run           emco-panel.program-run    => halui.program.run
+net panel-pause         emco-panel.program-pause  => halui.program.pause
+net panel-resume        emco-panel.program-resume => halui.program.resume
+net panel-stop          emco-panel.program-stop   => halui.program.stop
+net panel-step          emco-panel.program-step   => halui.program.step
+net panel-bd-on         emco-panel.block-delete-on   => halui.program.block-delete.on
+net panel-bd-off        emco-panel.block-delete-off  => halui.program.block-delete.off
+net panel-os-on         emco-panel.optional-stop-on  => halui.program.optional-stop.on
+net panel-os-off        emco-panel.optional-stop-off => halui.program.optional-stop.off
+
+# ---------------------------------------------------------------- spindle, coolant
+net panel-spindle-fwd   emco-panel.spindle-forward => halui.spindle.0.forward
+net panel-spindle-stop  emco-panel.spindle-stop    => halui.spindle.0.stop
+net panel-flood-on      emco-panel.flood-on        => halui.flood.on
+net panel-flood-off     emco-panel.flood-off       => halui.flood.off
+
+# ---------------------------------------------------------------- overrides (percent counts)
+# The knob sets the feed override directly (0 % on the knob = everything stands still, as on the
+# Siemens control). halui only acts when the counts change, so without the panel nothing happens.
+setp halui.feed-override.scale           0.01
+setp halui.feed-override.direct-value    1
+setp halui.feed-override.count-enable    1
+net panel-feed-counts   emco-panel.feed-override-counts => halui.feed-override.counts
+setp halui.spindle.0.override.scale        0.01
+setp halui.spindle.0.override.direct-value 1
+setp halui.spindle.0.override.count-enable 1
+net panel-spindle-counts emco-panel.spindle-override-counts => halui.spindle.0.override.counts
+
+# ---------------------------------------------------------------- state -> component and key LEDs
+net panel-prog-running  halui.program.is-running => emco-panel.led.cycle-start
+net panel-prog-paused   halui.program.is-paused  => emco-panel.is-paused emco-panel.led.cycle-stop emco-panel.led.feed-stop
+net panel-bd-is-on      halui.program.block-delete.is-on  => emco-panel.block-delete-is-on emco-panel.led.skip
+net panel-os-is-on      halui.program.optional-stop.is-on => emco-panel.optional-stop-is-on emco-panel.led.opt-stop
+net panel-flood-is-on   halui.flood.is-on        => emco-panel.flood-is-on emco-panel.led.coolant
+net panel-spindle-is-on halui.spindle.0.is-on    => emco-panel.led.spindle-start
+
+# ---------------------------------------------------------------- softkeys -> screen pages
+# F1..F6 = Manual, MDI, Auto, Tools, Offsets, Settings; F7 = file browser; F8 = fit preview
+# (bitcrush_lathe_handler.py). The screen's pins exist only once the GUI is up, so these nets are made in
+# postgui.hal.
+

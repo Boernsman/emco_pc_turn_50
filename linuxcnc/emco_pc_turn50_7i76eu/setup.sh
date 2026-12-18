@@ -2,7 +2,8 @@
 # Sets up a LinuxCNC PC for the EMCO PC Turn 50 / Mesa 7I76EU configuration.
 #
 #   ./setup.sh --iface <network interface for the 7I76EU> [--dry-run] [--skip-net] [--skip-install]
-#              [--skip-services] [--no-autostart] [--autologin] [--host-ip a.b.c.d/24]
+#              [--skip-services] [--no-autostart] [--autologin] [--branding] [--host-ip a.b.c.d/24]
+#   ./setup.sh --only-branding        # just step 7 (look of the PC), no --iface needed
 #
 # Run it on the LinuxCNC PC (LinuxCNC 2.9.x ISO, Debian 13 Trixie or 12 Bookworm) as a normal user; it asks for sudo where needed.
 # Steps:
@@ -14,12 +15,18 @@
 #   4. pings the card and reads its firmware (mesaflash --readhmid)
 #   5. copies this config (incl. the QtVCP screen qtvcp/screens/bitcrush_lathe and the job status
 #      web server) to ~/linuxcnc/configs/emco_pc_turn50_7i76eu and installs emco_turret.comp
+#      and the udev rule for the EMCO USB machine keyboard (udev/60-emco-panel.rules, group plugdev)
 #   6. systemd user services (systemd/): emco-job-status (web page, from boot: lingering on) and
 #      emco-linuxcnc (LinuxCNC + screen, started after desktop login; --no-autostart leaves it disabled).
 #      Settings: ~/.config/emco-pc-turn50/*.env (created once, never overwritten).
 #      --autologin also logs the current user into the desktop automatically (LightDM), so LinuxCNC
 #      comes up after power-on without a login, and (after asking) turns off the screen saver, screen
 #      lock and blanking (XFCE) and masks the sleep targets, so the control PC never locks or sleeps.
+#   7. --branding: makes the PC look like a machine control instead of a Debian desktop (branding/):
+#      wallpaper (bitcrush logo over a neon horizon, picked to match the screen), dark theme, no desktop
+#      icons, no notification pop-ups, auto-hiding panels, mouse pointer hidden while idle (unclutter);
+#      with sudo (asked): same picture on the login screen (LightDM), boot splash (Plymouth theme
+#      emco-pc-turn50) and a hidden GRUB menu (Esc during boot still shows it).
 # Nothing is overwritten without asking. --dry-run prints the commands instead of running them.
 
 set -euo pipefail
@@ -32,7 +39,7 @@ BOARD_IP="$(sed -n 's/^IPADDR *= *"\{0,1\}\([0-9.]*\)"\{0,1\}.*/\1/p' "$SRC_DIR/
 HOST_IP=""
 DST_DIR="$HOME/linuxcnc/configs/$CFG_NAME"
 
-IFACE=""; DRY=0; SKIP_NET=0; SKIP_INSTALL=0; SKIP_SERVICES=0; AUTOSTART=1; AUTOLOGIN=0
+IFACE=""; DRY=0; SKIP_NET=0; SKIP_INSTALL=0; SKIP_SERVICES=0; AUTOSTART=1; AUTOLOGIN=0; BRANDING=0; ONLY_BRANDING=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --iface) IFACE="${2:-}"; shift 2 ;;
@@ -42,8 +49,10 @@ while [ $# -gt 0 ]; do
         --skip-services) SKIP_SERVICES=1; shift ;;
         --no-autostart) AUTOSTART=0; shift ;;
         --autologin) AUTOLOGIN=1; shift ;;
+        --branding) BRANDING=1; shift ;;
+        --only-branding) BRANDING=1; ONLY_BRANDING=1; shift ;;
         --host-ip) HOST_IP="${2:-}"; shift 2 ;;
-        -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,28p' "$0"; exit 0 ;;
         *) echo "unknown option: $1" >&2; exit 2 ;;
     esac
 done
@@ -53,7 +62,24 @@ warn() { printf '\033[33mWARNING: %s\033[0m\n' "$*" >&2; }
 die()  { printf '\033[31mERROR: %s\033[0m\n' "$*" >&2; exit 1; }
 run()  { if [ "$DRY" = 1 ]; then printf '  [dry-run] %s\n' "$*"; else "$@"; fi; }
 ask()  { [ "$DRY" = 1 ] && return 0; read -r -p "$1 [y/N] " a; [ "$a" = y ] || [ "$a" = Y ]; }
+# XFCE settings: create the property if missing, else set it
+xfset() {  # channel property type value
+    xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4" 2>/dev/null || xfconf-query -c "$1" -p "$2" -s "$4"
+}
+# run a shell function against the desktop session's settings daemon (live), or, without a running
+# session, against a private one that writes the profile files when it exits
+xfce_apply() {  # function name
+    if [ "$DRY" = 1 ]; then
+        echo "  [dry-run] xfconf-query: $1"
+    elif [ -S "/run/user/$(id -u)/bus" ]; then
+        DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus" "$1" || warn "some XFCE settings could not be set ($1)"
+    else
+        export -f xfset "$1"
+        dbus-run-session -- bash -c "$1" || warn "some XFCE settings could not be set ($1)"
+    fi
+}
 
+if [ "$ONLY_BRANDING" = 0 ]; then
 # ---------------------------------------------------------------- addresses
 printf '%s' "$BOARD_IP" | grep -Eq '^([0-9]{1,3}\.){3}[0-9]{1,3}$' || die "no valid IPADDR in $SRC_DIR/$CFG_NAME.ini"
 if [ -z "$HOST_IP" ]; then
@@ -68,7 +94,7 @@ printf '%s' "$HOST_IP" | grep -Eq '^([0-9]{1,3}\.){3}[0-9]{1,3}/24$' || die "--h
 echo "7I76EU at $BOARD_IP, Mesa port of this PC: $HOST_IP"
 
 # ---------------------------------------------------------------- 1. LinuxCNC version
-say "1/6 LinuxCNC version"
+say "1/7 LinuxCNC version"
 ver="$(dpkg-query -W -f='${Version}' linuxcnc-uspace 2>/dev/null || true)"
 [ -n "$ver" ] || die "linuxcnc-uspace is not installed. Install the LinuxCNC 2.9.x ISO from linuxcnc.org first."
 echo "linuxcnc-uspace $ver"
@@ -78,7 +104,7 @@ if ! printf '%s\n%s\n' "2.9.1" "$base" | sort -V -C; then
 fi
 
 # ---------------------------------------------------------------- 2. packages
-say "2/6 packages: mesaflash, linuxcnc-uspace-dev, screen fonts"
+say "2/7 packages: mesaflash, linuxcnc-uspace-dev, screen fonts"
 missing=()
 for p in mesaflash linuxcnc-uspace-dev ethtool; do
     dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q "install ok installed" || missing+=("$p")
@@ -99,7 +125,7 @@ fi
 
 # ---------------------------------------------------------------- 3. network
 if [ "$SKIP_NET" = 0 ]; then
-    say "3/6 network interface for the 7I76EU"
+    say "3/7 network interface for the 7I76EU"
     if [ -z "$IFACE" ]; then
         echo "Available interfaces:"; ip -br link | grep -v '^lo ' || true
         die "give the interface the 7I76EU is plugged into: --iface <name> (use one NOT on your normal network)"
@@ -151,11 +177,11 @@ if [ "$SKIP_NET" = 0 ]; then
         run sudo ethtool -C "$IFACE" rx-usecs 0 || warn "ethtool could not set rx-usecs on $IFACE (some drivers don't support it)"
     fi
 else
-    say "3/6 network: skipped"
+    say "3/7 network: skipped"
 fi
 
 # ---------------------------------------------------------------- 4. card
-say "4/6 7I76EU at $BOARD_IP"
+say "4/7 7I76EU at $BOARD_IP"
 if [ "$DRY" = 1 ]; then
     echo "  [dry-run] ping -c 3 $BOARD_IP; mesaflash --device 7i76eu --addr $BOARD_IP --readhmid"
 elif ping -c 3 -W 1 "$BOARD_IP" >/dev/null 2>&1; then
@@ -172,30 +198,37 @@ fi
 
 # ---------------------------------------------------------------- 5. config
 if [ "$SKIP_INSTALL" = 0 ]; then
-    say "5/6 install config to $DST_DIR"
+    say "5/7 install config to $DST_DIR"
     if [ -e "$DST_DIR" ] && [ "$(cd "$DST_DIR" && pwd)" != "$SRC_DIR" ]; then
         ask "$DST_DIR exists. Overwrite the files that come from this repository (others are kept)?" || die "aborted"
     fi
     run mkdir -p "$DST_DIR"
     if [ "$(cd "$DST_DIR" 2>/dev/null && pwd)" != "$SRC_DIR" ]; then
         for f in "$SRC_DIR"/*.ini "$SRC_DIR"/*.hal "$SRC_DIR"/*.comp "$SRC_DIR"/panel.xml "$SRC_DIR"/tool.tbl "$SRC_DIR"/README.md \
-                 "$SRC_DIR"/job_status_server.py; do
+                 "$SRC_DIR"/job_status_server.py "$SRC_DIR"/emco_panel.py; do
             run cp "$f" "$DST_DIR/"
         done
         run mkdir -p "$DST_DIR/qtvcp/screens"
         run cp -r "$SRC_DIR/qtvcp/screens/bitcrush_lathe" "$DST_DIR/qtvcp/screens/"
         run chmod +x "$DST_DIR/job_status_server.py"
     fi
+    # EMCO machine keyboard (USB): hidraw access for the plugdev group, used by emco_panel.py
+    if [ ! -f /etc/udev/rules.d/60-emco-panel.rules ] || ! cmp -s "$SRC_DIR/udev/60-emco-panel.rules" /etc/udev/rules.d/60-emco-panel.rules; then
+        run sudo install -m 644 "$SRC_DIR/udev/60-emco-panel.rules" /etc/udev/rules.d/60-emco-panel.rules
+        run sudo udevadm control --reload
+        run sudo udevadm trigger --subsystem-match=hidraw || true
+    fi
+    id -nG "$USER" | grep -qw plugdev || run sudo usermod -aG plugdev "$USER"
     run sudo halcompile --install "$SRC_DIR/emco_turret.comp"
     run sudo halcompile --install "$SRC_DIR/emco_turret_sim.comp"
     run mkdir -p "$HOME/linuxcnc/nc_files"
 else
-    say "5/6 config install: skipped"
+    say "5/7 config install: skipped"
 fi
 
 # ---------------------------------------------------------------- 6. systemd user services
 if [ "$SKIP_SERVICES" = 0 ]; then
-    say "6/6 systemd user services"
+    say "6/7 systemd user services"
     UNIT_DIR="$HOME/.config/systemd/user"
     ENV_DIR="$HOME/.config/emco-pc-turn50"
     AUTOSTART_DIR="$HOME/.config/autostart"
@@ -244,9 +277,6 @@ if [ "$SKIP_SERVICES" = 0 ]; then
         if ask "Never lock, blank or suspend this PC (screen saver/lock off for $USER, sleep targets masked)?"; then
             run sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
             if command -v xfconf-query >/dev/null; then
-                xfset() {  # channel property type value
-                    xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4" 2>/dev/null || xfconf-query -c "$1" -p "$2" -s "$4"
-                }
                 xfce_no_lock() {
                     xfset xfce4-screensaver /saver/enabled bool false
                     xfset xfce4-screensaver /saver/idle-activation/enabled bool false
@@ -259,26 +289,118 @@ if [ "$SKIP_SERVICES" = 0 ]; then
                     xfset xfce4-power-manager /xfce4-power-manager/lock-screen-suspend-hibernate bool false
                     xfset xfce4-session /shutdown/LockScreen bool false
                 }
-                if [ "$DRY" = 1 ]; then
-                    echo "  [dry-run] xfconf-query: xfce4-screensaver saver/lock off, xfce4-power-manager DPMS/blank/suspend off"
-                elif [ -S "/run/user/$(id -u)/bus" ]; then
-                    # running desktop session: change its live settings (also saved to the profile)
-                    DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus" xfce_no_lock
-                else
-                    # no session yet: a private xfconfd writes the profile files when it exits
-                    export -f xfset xfce_no_lock
-                    dbus-run-session -- bash -c xfce_no_lock
-                fi
+                xfce_apply xfce_no_lock   # screen saver/lock off, DPMS/blank/suspend off
             else
                 warn "no XFCE (xfconf-query): turn off the screen lock and blanking in your desktop by hand"
             fi
         fi
     fi
 else
-    say "6/6 systemd services: skipped"
+    say "6/7 systemd services: skipped"
+fi
+fi  # ONLY_BRANDING
+
+# ---------------------------------------------------------------- 7. branding
+if [ "$BRANDING" = 1 ]; then
+    say "7/7 branding: wallpaper, dark theme, boot splash"
+    BR="$SRC_DIR/branding"
+    [ -d "$BR" ] || die "no $BR"
+    # wallpaper matching the screen, else the largest one (shown zoomed)
+    res="$(DISPLAY="${DISPLAY:-:0}" xrandr 2>/dev/null | awk '/\*/{print $1; exit}' || true)"
+    WP="$BR/wallpaper_${res:-none}.png"
+    [ -f "$WP" ] || WP="$(ls -S "$BR"/wallpaper_*.png | head -n 1)"
+    echo "screen ${res:-unknown}, wallpaper $(basename "$WP")"
+    WP_DIR="$HOME/.local/share/backgrounds/emco-pc-turn50"
+    run mkdir -p "$WP_DIR"
+    run cp "$WP" "$WP_DIR/wallpaper.png"
+    if command -v xfconf-query >/dev/null; then
+        WP_FILE="$WP_DIR/wallpaper.png"
+        MONITORS="$(DISPLAY="${DISPLAY:-:0}" xrandr 2>/dev/null | awk '/ connected/{print $1}' | tr '\n' ' ' || true)"
+        export WP_FILE MONITORS
+        xfce_branding() {
+            # wallpaper on every monitor and workspace (xfdesktop 4.18+ names monitors, older ones number them)
+            local n m w
+            n="$(xfconf-query -c xfwm4 -p /general/workspace_count 2>/dev/null || echo 4)"
+            for m in $MONITORS 0 1; do
+                for w in $(seq 0 $((n - 1))); do
+                    xfset xfce4-desktop "/backdrop/screen0/monitor$m/workspace$w/last-image" string "$WP_FILE"
+                    xfset xfce4-desktop "/backdrop/screen0/monitor$m/workspace$w/image-style" int 5   # zoomed
+                    xfset xfce4-desktop "/backdrop/screen0/monitor$m/workspace$w/color-style" int 0
+                    xfset xfce4-desktop "/backdrop/screen0/monitor$m/workspace$w/rgba1" string "rgba(13,2,33,1)" 2>/dev/null || true
+                done
+                xfset xfce4-desktop "/backdrop/screen0/monitor$m/last-image" string "$WP_FILE"
+                xfset xfce4-desktop "/backdrop/screen0/monitor$m/image-style" int 5
+            done
+            xfset xfce4-desktop /desktop-icons/style int 0                 # no desktop icons
+            xfset xsettings /Net/ThemeName string Adwaita-dark             # dark windows and dialogs
+            xfset xsettings /Net/IconThemeName string Adwaita
+            xfset xsettings /Gtk/ApplicationPreferDarkTheme bool true 2>/dev/null || true
+            xfset xfwm4 /general/theme string Default-hdpi                 # title bars readable at 1440p
+            xfset xfce4-panel /panels/dark-mode bool true
+            xfset xfce4-panel /panels/panel-1/autohide-behavior uint 1     # top bar: hides when a window covers it
+            xfset xfce4-panel /panels/panel-2/autohide-behavior uint 2     # dock: hidden until the pointer touches the edge
+            xfset xfce4-notifyd /do-not-disturb bool true                  # no notification pop-ups
+        }
+        xfce_apply xfce_branding
+    else
+        warn "no XFCE (xfconf-query): set the wallpaper $WP and a dark theme by hand"
+    fi
+    # hide the mouse pointer while idle (touch screen); comes back on the first movement
+    if ! command -v unclutter >/dev/null; then
+        run sudo apt-get install -y unclutter-xfixes || warn "unclutter-xfixes not installed: the pointer stays visible"
+    fi
+    run mkdir -p "$HOME/.config/autostart"
+    if [ "$DRY" = 1 ]; then
+        echo "  [dry-run] write ~/.config/autostart/emco-unclutter.desktop"
+    else
+        printf '[Desktop Entry]\nType=Application\nName=Hide idle mouse pointer\nExec=unclutter --timeout 3 --jitter 2\nX-GNOME-Autostart-enabled=true\n' \
+            > "$HOME/.config/autostart/emco-unclutter.desktop"
+        pgrep -u "$USER" -x unclutter >/dev/null || (DISPLAY="${DISPLAY:-:0}" setsid unclutter --timeout 3 --jitter 2 >/dev/null 2>&1 &) || true
+    fi
+
+    # system-wide part: login screen, boot splash, GRUB
+    if ask "Also brand the login screen, the boot splash and hide the GRUB menu (needs sudo)?"; then
+        SYS_WP=/usr/share/backgrounds/emco-pc-turn50/wallpaper.png
+        run sudo install -D -m 644 "$WP" "$SYS_WP"
+        if [ -d /etc/lightdm ]; then
+            run sudo mkdir -p /etc/lightdm/lightdm-gtk-greeter.conf.d
+            if [ "$DRY" = 1 ]; then
+                echo "  [dry-run] write /etc/lightdm/lightdm-gtk-greeter.conf.d/50-emco.conf"
+            else
+                printf '[greeter]\nbackground=%s\ntheme-name=Adwaita-dark\nicon-theme-name=Adwaita\nuser-background=false\n' "$SYS_WP" \
+                    | sudo tee /etc/lightdm/lightdm-gtk-greeter.conf.d/50-emco.conf >/dev/null
+            fi
+        fi
+        if [ -x /usr/sbin/plymouth-set-default-theme ] || command -v plymouth-set-default-theme >/dev/null; then
+            TH=/usr/share/plymouth/themes/emco-pc-turn50
+            run sudo install -d "$TH"
+            run sudo install -m 644 "$BR"/plymouth/emco-pc-turn50/* "$TH/"
+            # 1920x1080 keeps the initramfs small; the splash scales it to the screen
+            run sudo install -m 644 "$BR/wallpaper_1920x1080.png" "$TH/background.png"
+            echo "rebuilding the initramfs with the new splash (takes a minute)"
+            run sudo /usr/sbin/plymouth-set-default-theme -R emco-pc-turn50
+        else
+            warn "plymouth not installed: no boot splash (sudo apt-get install plymouth, then rerun)"
+        fi
+        if [ -f /etc/default/grub ]; then
+            run sudo mkdir -p /etc/default/grub.d
+            if [ "$DRY" = 1 ]; then
+                echo "  [dry-run] write /etc/default/grub.d/50-emco.cfg; update-grub"
+            else
+                printf '%s\n' '# setup.sh --branding: no boot menu (Esc during boot shows it), splash instead of kernel text' \
+                    'GRUB_TIMEOUT=0' 'GRUB_TIMEOUT_STYLE=hidden' \
+                    'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT splash loglevel=3"' \
+                    | sudo tee /etc/default/grub.d/50-emco.cfg >/dev/null
+                run sudo /usr/sbin/update-grub
+            fi
+        fi
+    fi
+else
+    [ "$ONLY_BRANDING" = 1 ] || echo "(look of the PC unchanged; ./setup.sh --only-branding applies it)"
 fi
 
 say "done"
+[ "$ONLY_BRANDING" = 1 ] && { echo "Reboot to see the boot splash and the login screen."; exit 0; }
 cat <<EOF
 Next:
   1. latency test (10 min, while using the PC):  latency-histogram --nobase --sbinterval 25000

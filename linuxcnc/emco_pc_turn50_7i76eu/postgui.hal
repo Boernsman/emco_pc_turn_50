@@ -34,3 +34,13 @@ net turret-sync       => bitcrush_lathe.turret-sync
 # spindle drive status (rpm and at-speed come from the motion spindle pins)
 net drive-ni    => bitcrush_lathe.drive-ni
 net drive-ia-md => bitcrush_lathe.drive-ia-md
+
+# EMCO machine keyboard softkeys F1..F8 -> screen pages (emco_panel.hal loads the component)
+net panel-f1 emco-panel.key.f1 => bitcrush_lathe.softkey-1
+net panel-f2 emco-panel.key.f2 => bitcrush_lathe.softkey-2
+net panel-f3 emco-panel.key.f3 => bitcrush_lathe.softkey-3
+net panel-f4 emco-panel.key.f4 => bitcrush_lathe.softkey-4
+net panel-f5 emco-panel.key.f5 => bitcrush_lathe.softkey-5
+net panel-f6 emco-panel.key.f6 => bitcrush_lathe.softkey-6
+net panel-f7 emco-panel.key.f7 => bitcrush_lathe.softkey-7
+net panel-f8 emco-panel.key.f8 => bitcrush_lathe.softkey-8

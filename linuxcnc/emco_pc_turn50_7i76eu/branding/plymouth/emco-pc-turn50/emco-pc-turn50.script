@@ -1,0 +1,33 @@
+# Boot splash of the EMCO PC Turn 50 control (installed by setup.sh --branding).
+# background.png is the desktop wallpaper, copied here at install time; it is scaled to cover the
+# screen. A thin orange bar below the horizon shows the boot progress.
+
+Window.SetBackgroundTopColor(0.05, 0.01, 0.13);
+Window.SetBackgroundBottomColor(0.03, 0.00, 0.06);
+
+sw = Window.GetWidth();
+sh = Window.GetHeight();
+
+bg_image = Image("background.png");
+scale = Math.Max(sw / bg_image.GetWidth(), sh / bg_image.GetHeight());
+bg = bg_image.Scale(Math.Int(bg_image.GetWidth() * scale), Math.Int(bg_image.GetHeight() * scale));
+bg_sprite = Sprite(bg);
+bg_sprite.SetPosition(Math.Int((sw - bg.GetWidth()) / 2), Math.Int((sh - bg.GetHeight()) / 2), -100);
+
+bar_w = Math.Int(sw * 0.22);
+bar_h = Math.Max(3, Math.Int(sh * 0.004));
+bar_x = Math.Int((sw - bar_w) / 2);
+bar_y = Math.Int(sh * 0.88);
+
+track = Sprite(Image("progress_track.png").Scale(bar_w, bar_h));
+track.SetPosition(bar_x, bar_y, 1);
+fill_image = Image("progress_fill.png");
+fill = Sprite();
+fill.SetPosition(bar_x, bar_y, 2);
+
+fun progress_callback(duration, progress) {
+    w = Math.Int(bar_w * progress);
+    if (w < 1) w = 1;
+    fill.SetImage(fill_image.Scale(w, bar_h));
+}
+Plymouth.SetBootProgressFunction(progress_callback);

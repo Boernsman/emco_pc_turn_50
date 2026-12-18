@@ -15,7 +15,7 @@ theme with accent `#F5A524`.
 |---|---|
 | `bitcrush_lathe.ui` | Qt Designer layout. It uses stock `qtvcp.widgets` classes only |
 | `bitcrush_lathe.qss` | Stylesheet. Loaded automatically because it has the screen's name |
-| `bitcrush_lathe_handler.py` | Handler: tabs, pills, G96/G97, turret, progress, parts, single block, EMCO machine I/O |
+| `bitcrush_lathe_handler.py` | Handler: tabs, pills, G96/G97, turret, progress, parts, single block, EMCO machine I/O, panel softkeys F1–F8 (pins `softkey-1..8`) |
 | `build/qtvcp/gen_ui.py` (repository root) | Generator for the .ui. Edit the layout there, then run `python3 build/qtvcp/gen_ui.py > linuxcnc/emco_pc_turn50_7i76eu/qtvcp/screens/bitcrush_lathe/bitcrush_lathe.ui` |
 
 ## Install

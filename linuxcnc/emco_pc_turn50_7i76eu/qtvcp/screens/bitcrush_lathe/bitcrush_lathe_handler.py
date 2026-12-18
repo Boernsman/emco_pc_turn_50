@@ -12,6 +12,8 @@
 #   - program progress bar, elapsed run time, completed-part counter
 #   - single block mode for the Cycle Start button
 #   - Fit / Files / MDI send buttons
+#   - softkeys F1-F8 of the EMCO machine keyboard (pins softkey-1..8, netted in emco_panel.hal):
+#     F1-F6 = the six pages (view only, the panel's mode selector sets the mode), F7 = Files, F8 = Fit
 #   - EMCO machine I/O (replaces the AXIS pyVCP panel, nets in postgui.hal):
 #     belt step selector, work light, machine status grid, turret station
 #     from emco-turret
@@ -204,6 +206,13 @@ class HandlerClass:
         for index, button in enumerate(self._tab_buttons):
             button.clicked.connect(lambda checked, i=index: self.select_page(i, change_mode=True))
         self.select_page(PAGE_AUTO, change_mode=False)
+
+        # softkeys F1..F8 of the EMCO machine keyboard; polled fast enough to catch a short tap
+        self.h_softkeys = [self.hal.newpin('softkey-%d' % n, hal.HAL_BIT, hal.HAL_IN) for n in range(1, 9)]
+        self._softkey_state = [False] * 8
+        self._softkey_timer = QtCore.QTimer()
+        self._softkey_timer.timeout.connect(self._poll_softkeys)
+        self._softkey_timer.start(20)
 
         # preview header
         self.w.btn_view_fit.clicked.connect(self._view_fit)
@@ -407,6 +416,25 @@ class HandlerClass:
             ACTION.SET_MDI_MODE()
         elif index == PAGE_AUTO:
             ACTION.SET_AUTO_MODE()
+
+    def _poll_softkeys(self):
+        for i, pin in enumerate(self.h_softkeys):
+            down = bool(pin.get())
+            if down == self._softkey_state[i]:
+                continue
+            self._softkey_state[i] = down
+            if not down:
+                continue
+            if i < len(self._tab_buttons):            # F1..F6: page only, the mode selector sets the mode
+                self.select_page(i, change_mode=False)
+            elif i == 6:                              # F7: file browser on the Auto page
+                if self.w.stack_pages.currentIndex() != PAGE_AUTO:
+                    self.select_page(PAGE_AUTO, change_mode=False)
+                    self.w.btn_files.setChecked(True)
+                else:
+                    self.w.btn_files.toggle()
+            elif i == 7:                              # F8: fit the preview to the program
+                self._view_fit()
 
     def _view_fit(self):
         # re-apply the current view; this re-zooms to the program extents
