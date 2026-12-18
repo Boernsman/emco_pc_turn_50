@@ -80,3 +80,114 @@ The codes follow the matrix: row offset `08`, block 4 continues at `A8`; unused 
 
 The mapping assumes the keys were pressed row by row across all four blocks, which is the only order that
 fits the counts (11, 11, 8, 11, 8 keys per row). Spot-check a few keys before relying on it.
+
+# EMCO X9A000: the serial predecessor (open)
+
+The X9A000 is the RS-232 / RS-485 version of the same machine keyboard. Its telegram protocol is known from
+EMCO's PC software (below), but the keyboard has not answered yet on either interface; this section records
+what was found and tested (2026-12-18), so nobody has to repeat it. Earlier attempts by others
+(groups.io Emco-CNC-Users, LinuxCNC forum "Emco control panel X9A000 retrofit", 2019–2022) stalled at the
+same point: the panel only talks after WinNC's start sequence, which was never published. The one setting
+reported from a WinNC capture there is **9600 baud, 7 data bits, even parity**.
+
+Hardware (from those threads): 80C196 controller, LT1080 (RS-232) and LTC485 (RS-485) line drivers, keys as
+a diode matrix on 26-pin ribbon cables (upper PCB 9 × 11), override and mode knobs are potentiometers.
+
+| Tested | Result |
+|---|---|
+| Power | supplied, LED on |
+| RS-232 (FTDI FT232R and Prolific PL2303 adapters, both verified by loopback), crossed and with handshake (DTR/RTS on) | silent. **No transmit voltage on pin 3** with the panel on: the LT1080 was in shutdown (see "Board") |
+| RS-485 (CH340 adapter, auto direction), both A/B polarities | silent. With one polarity every send is followed by a lone `00` byte (line artifact, also without meaningful commands); with the other polarity nothing at all |
+| Listening at 110 … 115200 baud, 8N1 / 7E1 / 8E1 / 7O1, while keys are pressed and knobs turned | no byte |
+| Start frame of the USB panel `01 00 00 01`, raw and with `FD`/`FE`/`FF` markers, STX/ETX framing, single control characters, at all those settings | no answer |
+
+## Protocol of the serial keyboard (from EMCO's own PC software)
+
+Worked out from WinNC's keyboard driver (`NCKeyb.dll`, classes `CXSerialKeyboardIf`, `CXRS485KeyboardIf`,
+`CXUsbKeyboardIf`) and EMCO's DOS diagnostic tool for the keyboard on a COM port (`_mtdiag.exe` with its
+key table `_mttest$.dat`, "Diagnostics for EMCO control keyboard", 1994–1998). No EMCO code or data is
+included here, only the behaviour needed for interoperability.
+
+- **Line:** 9600 baud, 8 data bits, no parity, 1 stop bit (both programs).
+- **WinNC setting:** `[Keyboard] ExternalKeyboard = COM1…COM4 | RS485 | USB`. WinConfig's hint: the selected
+  interface type must also be activated on the keyboard. "RS485" means the keyboard as a participant on the
+  machine's RS-485 bus (PC-COM card, AC88); COM is the direct RS-232 link. The manuals add: on RS-232 the
+  keyboard must be switched on *after* the PC.
+- **Telegram:** `[len] [20] [FA] [cmd] [data …] [ck]`; `len` counts all bytes including `ck`,
+  `ck` = sum of all previous bytes mod 256. `20`/`FA` look like receiver/sender addresses. The receiver reads a
+  5-byte header first, then the rest.
+- **PC → keyboard:**
+  - `06 20 FA 49 FA 63`: init (`'I'`)
+  - `[6+4n+1] 20 FA 4B [n] [00 | 45] [n × (code, flag, type, index)] [ck]`: key table (`'K'`), at most 23
+    entries per telegram, `45` (`'E'`) marks the last one. WinNC sends it right after the init.
+  - `06 20 FA 44 FA 5E`: `'D'`, sent by the diagnostic tool.
+- **Key table** (192 entries in EMCO's file): type `FF` index `01…39` = machine keys with the same codes as
+  the USB panel (`3A` M, `39` ▲, `7F` F1 … `80` SKIP …), type `FF` index `81…E3` = the alphanumeric keypad
+  (99 keys), type `FE` index `01…17` = feed override positions (23), type `FE` index `20…2B` = mode selector
+  positions (12).
+- **Keyboard → PC:** same frame; bytes 3–4 as a 16-bit type: `0214` key code, `0205` error, `0207` version,
+  `07D1` alive.
+
+### RS-485 bus (from WinNC's AC driver `Ncac.dll` and the old WinNC for the AC88)
+
+- On the original PC of a PC Turn 50 the keyboard ran on RS-485: `[Keyboard] ControlKeyboard=RS485`,
+  `[Installation] Machine=AC88`. The bus is driven by an ISA **PC-COM** card with its own processor and ROM; the
+  AC88 axis controller, the PLC and the keyboard are participants on it. WinNC lists them as "RS485 PC BOARD",
+  "AXIS CONTROLLER 88AC/96AC", "SPS OPERATING SYSTEM" and "EXTERNAL KEYBOARD" and expects keyboard version
+  **≥ 1.02** (the version printed on the EPROM).
+- WinNC does not drive the bus itself; it passes telegrams to the PC-COM card. The bus line settings (baud rate,
+  9-bit address mode) live in the card's ROM and are not known.
+- WinNC's RS-485 trace shows the telegram layout: `L` (length), `Z` (*Ziel*, destination), `Q` (*Quelle*, source),
+  then either a one-character `Code` (commands such as `I`, `K`, `D`) or a 16-bit `FCode`. That is the RS-232
+  telegram above, so the keyboard speaks the same protocol on both interfaces. FCodes 500–527 are named in WinNC,
+  among them `0x0205` "485-Slave Error" and `0x0207` "SW-Version".
+- Later WinNC versions (`BIN/extkeyb.dll`) only know the keyboard types `Keyboard232`, `Keyboard232II` and
+  `KeyboardUSBII`; a manual adds that from WinNC 13 the keyboard can only be connected via RS-232.
+
+### Board
+
+N80C196KB16 (ROM-less), firmware EPROM D202 "Y4A023000 1.02", GAL D206 "Y4A023000 D206/V00", LT1080 (RS-232)
+and LTC485 (RS-485) next to the two 9-pin connectors (left RS-485, right RS-232).
+
+| Right connector (RS-232) | LT1080 | Function |
+|---|---|---|
+| 2 | 14 (receiver 1 in) | keyboard receives |
+| 3 | 15 (transmitter 1 out) | keyboard transmits |
+| 5 | 16 (GND) | ground |
+
+So the keyboard is wired like a PC and needs a crossed (null-modem) cable: keyboard 3 → PC 2, keyboard 2 ← PC 3,
+5 – 5. Where transmitter 2 (pin 8) and receiver 2 (pin 9) go is not checked yet.
+
+Jumpers: **J200 / J201** (two 3-pin headers at the board edge between the large capacitor and the chip next to
+the EPROM, marked with tiny print) and **S300 / S301** (next to the 74HCT245 key-matrix buffers). Their functions
+are not documented in any EMCO manual found; moving J200, J201 or both did not switch the RS-232 transmitter on.
+
+The LT1080 is switched by the firmware: once it was measured fully on (pin 17 VCC 5.06 V, pin 18 ON/OFF 4.95 V,
+charge pump about 9 V / −8 V, both transmitter outputs about 8 V), later pin 18 stayed at 0 V (shutdown) over
+several power cycles. When and why the firmware enables RS-232 is the main open question.
+
+### Tests (2026-12-18)
+
+| Test | Result |
+|---|---|
+| RS-232, WinNC start sequence (init, key table, diag) at 9600 8N1, both crossings, keyboard power-cycled after the PC port was open (`tools/emco_x9a_start.py`) | no byte, no line change |
+| RS-232, init telegram every 0.2 s while the keyboard is power-cycled | no byte (LT1080 in shutdown at the time) |
+| RS-485 (CH340 module, auto direction), init and diag at 16 baud rates (4800 … 250000, including 80C196 divisors of 16 MHz) in 8N1, 9th bit on the first byte, separate address byte, mark and space (`tools/emco_x9a_rs485.py`), both A/B polarities | no telegram. One polarity: a lone `00` after every send (line falls to "0" when the adapter releases it); the parity-switching variants add glitch bytes `00`/`F8`/`FE`/`FF` |
+
+The lone `00` suggests the RS-485 line is not biased: cheap auto-direction modules drive only the "0" bits and
+rely on bias resistors for "1" and idle, which the PC-COM card provided. Every RS-485 test so far may have
+failed for that reason alone.
+
+### Next steps
+
+1. LTC485 (pin 5 GND): pin 2 /RE (0 V = keyboard listens on RS-485), pin 3 DE.
+2. RS-485 with proper bias (about 680 Ω from A to +5 V and from B to GND, no 120 Ω termination on a short cable)
+   or an adapter that drives both states (e.g. FTDI USB-RS485), then `tools/emco_x9a_rs485.py` again.
+3. Read EPROM D202 (e.g. XGecu T48): shows the bus line settings, how the interface is selected and when the
+   LT1080 is enabled. This is the definitive route.
+
+Earlier search (before the protocol was known): `tools/emco_x9a_probe.py`, an unattended search over RS-485 (same
+approach that found the USB panel's start command): per line setting likely ASCII/control commands, every single
+byte, every byte pair, and every three-byte command at 9600 7E1, about 2.5 days in all. It stops and logs at the
+first answer. The 9600 7E1 part (all single bytes and pairs, 1.8 % of the three-byte commands) found nothing; one
+hit was line noise from unplugging. Stopped once the protocol was found in EMCO's software.
