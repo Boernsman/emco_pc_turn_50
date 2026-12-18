@@ -21,7 +21,8 @@
 #      Settings: ~/.config/emco-pc-turn50/*.env (created once, never overwritten).
 #      --autologin also logs the current user into the desktop automatically (LightDM), so LinuxCNC
 #      comes up after power-on without a login, and (after asking) turns off the screen saver, screen
-#      lock and blanking (XFCE) and masks the sleep targets, so the control PC never locks or sleeps.
+#      lock, blanking and the XFCE power manager and masks the sleep targets, so the control PC never
+#      locks or sleeps.
 #   7. --branding: makes the PC look like a machine control instead of a Debian desktop (branding/):
 #      wallpaper (bitcrush logo over a neon horizon, picked to match the screen), dark theme, no desktop
 #      icons, no notification pop-ups, auto-hiding panels, mouse pointer hidden while idle (unclutter);
@@ -290,6 +291,17 @@ if [ "$SKIP_SERVICES" = 0 ]; then
                     xfset xfce4-session /shutdown/LockScreen bool false
                 }
                 xfce_apply xfce_no_lock   # screen saver/lock off, DPMS/blank/suspend off
+                # xfce4-power-manager is not needed with all of that off, and it pops up "AccessDenied"
+                # notifications (over the E-STOP button) for the sleep functions masked above: not started
+                # at login any more. The power button is then handled by systemd-logind (clean shutdown).
+                run mkdir -p "$HOME/.config/autostart"
+                if [ "$DRY" = 1 ]; then
+                    echo "  [dry-run] write ~/.config/autostart/xfce4-power-manager.desktop (Hidden=true)"
+                else
+                    printf '[Desktop Entry]\nType=Application\nName=Power Manager\nExec=xfce4-power-manager\nHidden=true\n' \
+                        > "$HOME/.config/autostart/xfce4-power-manager.desktop"
+                    pkill -u "$USER" -f "^xfce4-power-manager" || true
+                fi
             else
                 warn "no XFCE (xfconf-query): turn off the screen lock and blanking in your desktop by hand"
             fi

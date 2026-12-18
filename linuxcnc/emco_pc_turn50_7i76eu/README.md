@@ -85,7 +85,7 @@ screen, the belt selector, the job status page and `T`/`M6` tool changes before 
 
 ## Screen
 
-The GUI is the QtVCP screen `bitcrush_lathe` (`DISPLAY = qtvcp bitcrush_lathe`), built for a 1280×800 touch
+The GUI is the QtVCP screen `bitcrush_lathe` (`DISPLAY = qtvcp -f bitcrush_lathe`, fullscreen), built for a 1280×800 touch
 display. Belt selector: spindle card. Light: bottom bar. E-stop chain, door, limits, references, turret and
 drive status: **Settings** page. To go back to AXIS with the pyVCP panel, set `DISPLAY = axis`, add
 `PYVCP = panel.xml` and use `POSTGUI_HALFILE = postgui_axis.hal` (comment in `[DISPLAY]`).
@@ -139,8 +139,9 @@ systemctl --user restart emco-job-status         # after editing job-status.env
 For LinuxCNC to come up after power-on without anyone logging in, the desktop needs automatic login:
 `./setup.sh --autologin` sets it up for LightDM (the LinuxCNC ISO's display manager) after asking. Anybody at the
 PC then gets this user's desktop without a password. It also offers to make the PC a kiosk that never locks or
-sleeps: screen saver, screen lock and blanking off (XFCE, for this user) and `sleep`/`suspend`/`hibernate`
-targets masked (`sudo systemctl unmask ...` undoes it).
+sleeps: screen saver, screen lock and blanking off (XFCE, for this user), the XFCE power manager not
+started (`~/.config/autostart/xfce4-power-manager.desktop`, `Hidden=true`; the power button then shuts down
+cleanly via systemd-logind) and `sleep`/`suspend`/`hibernate` targets masked (`sudo systemctl unmask ...` undoes it).
 
 Without the 7I76EU on its port (no link, so no 10.10.10.100), LinuxCNC stops at start-up with
 `hm2_eth: ERROR: can't connect: Network is unreachable`. Connect and power the card, or

@@ -32,7 +32,7 @@ The EMCO INIs already set these. General reference (the EMCO config starts in ra
 
 ```ini
 [DISPLAY]
-DISPLAY = qtvcp bitcrush_lathe
+DISPLAY = qtvcp -f bitcrush_lathe       # -f fullscreen, -m maximised
 # add -d for debug output:  DISPLAY = qtvcp -d bitcrush_lathe
 LATHE = 1                      # required: XZ preview (views 'y'/'y2'), lathe tool table columns
 PREFERENCE_FILE_PATH = WORKINGFOLDER/bitcrush_lathe.pref
