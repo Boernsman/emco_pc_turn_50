@@ -60,5 +60,16 @@ ordering. Requirements in the last column are the binding part.
 
 ## Wiring sundries
 
-Wire 0.5 mm² (signals) and 0.75 mm² (24 V), wire ferrules, labels, DIN rail, a few spare feed-through terminals,
-16- and 14-way ribbon cable with IDC sockets if the original ribbons do not reach the breakouts.
+| Qty | Part | Use / note |
+|---|---|---|
+| 10–20 m | wire H05V-K (or LiFY) **0.5 mm²**, fine-stranded, **violet** | signals: new runs to -X104/-X107, -R10…-R21, -A11, extensions of field wires. Matches EMCO's violet control wiring (≈ 2.1–2.5 mm insulation OD; size estimated from photos – measure a wire from the removed -A3 to confirm) |
+| 5 m | wire H05V-K **0.75 mm²**, blue | 24 V DC: -G10 → -F1/-F3 → 7I76EU TB1 VFIELD / TB3 logic power, -A11 supply |
+| 3 m | wire H05V-K **1.0 mm²**, black + light blue | 230 VAC: -F10 → -G10 input (L/N) |
+| as needed | wire H05V-K **1.5 mm²**, black + light blue + green-yellow | coolant pump circuit -F11 → -K10 → X1:7/8, PE:6 (size to the pump current and -F11 setting) |
+| 1 set | insulated ferrules 0.5 / 0.75 / 1.0 / 1.5 mm² + crimper | all screw and spring terminals, incl. the 7I76EU plug-in terminals |
+
+Most of the existing violet wires that end on the -A2/-A3 plugs can be moved to the 7I76EU or the breakouts
+(see `CABLES.md`); extend short ones on a feed-through terminal instead of replacing the whole run.
+
+Also: labels, DIN rail, a few spare feed-through terminals, 16- and 14-way ribbon cable with IDC sockets if the
+original ribbons do not reach the breakouts.

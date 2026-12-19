@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1060" width="1600" height="1060"
+     font-family="Helvetica, Arial, sans-serif">
+  <title>EMCO PC Turn 50 – control cabinet: parts to remove and Mesa 7I76EU placement</title>
+  <defs>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="12" height="12" fill="#fde2e2"/>
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#e05252" stroke-width="3"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1b7f3b"/>
+    </marker>
+    <style>
+      .keep  { fill: #e6e8eb; stroke: #6b7280; stroke-width: 1.5; }
+      .keepd { fill: #cfd3d8; stroke: #6b7280; stroke-width: 1.2; }
+      .duct  { fill: #c9ccd1; stroke: #8b9097; stroke-width: 1.2; }
+      .rem   { fill: url(#hatch); stroke: #c62828; stroke-width: 3; }
+      .new   { fill: #e3f5e8; fill-opacity: .92; stroke: #1b7f3b; stroke-width: 2.5; stroke-dasharray: 9 5; }
+      .newp  { fill: #ffffff; stroke: #1b7f3b; stroke-width: 1.5; }
+      .t     { font-size: 13px; fill: #1f2937; }
+      .ts    { font-size: 11px; fill: #374151; }
+      .tb    { font-size: 13px; font-weight: bold; fill: #1f2937; }
+      .tr    { font-size: 13px; font-weight: bold; fill: #b71c1c; }
+      .tg    { font-size: 13px; font-weight: bold; fill: #1b7f3b; }
+      .tgs   { font-size: 11px; fill: #1b5e20; }
+      .h1    { font-size: 26px; font-weight: bold; fill: #111827; }
+      .h2    { font-size: 16px; font-weight: bold; fill: #111827; }
+      .sub   { font-size: 14px; fill: #4b5563; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1060" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="40" y="44" class="h1">EMCO PC Turn 50 – control cabinet, front view (door open)</text>
+  <text x="40" y="70" class="sub">Mesa 7I76EU retrofit: what comes out, what stays, where the new parts go. Schematic, not to scale – positions from photos IMG_1399–1403 and folio 1 (V2).</text>
+
+  <!-- Cabinet -->
+  <rect x="30" y="92" width="1540" height="640" rx="6" fill="#d32f2f"/>
+  <rect x="48" y="108" width="1504" height="608" fill="#f3a03a"/>
+  <text x="58" y="128" font-size="11" fill="#7f1d1d">cabinet (red) / mounting plate (orange)</text>
+
+  <!-- ===================== LEFT: power section (stays) ===================== -->
+  <!-- key switch / cable entry on side wall -->
+  <rect x="62" y="170" width="58" height="80" rx="6" class="keepd"/>
+  <text x="91" y="200" text-anchor="middle" class="ts">-S2</text>
+  <text x="91" y="214" text-anchor="middle" class="ts">key</text>
+  <text x="91" y="228" text-anchor="middle" class="ts">switch</text>
+
+  <!-- top duct + side duct of left frame -->
+  <rect x="132" y="146" width="320" height="22" class="duct"/>
+  <rect x="132" y="146" width="22" height="440" class="duct"/>
+
+  <!-- contactors -->
+  <rect x="162" y="182" width="84" height="110" class="keep"/>
+  <rect x="252" y="182" width="84" height="110" class="keep"/>
+  <text x="204" y="232" text-anchor="middle" class="tb">-K1</text>
+  <text x="204" y="248" text-anchor="middle" class="ts">BC6-30-01</text>
+  <text x="294" y="232" text-anchor="middle" class="tb">-K2</text>
+  <text x="294" y="248" text-anchor="middle" class="ts">BC6-30-01</text>
+
+  <!-- capacitor + rectifier -->
+  <circle cx="385" cy="215" r="34" class="keep"/>
+  <text x="385" y="219" text-anchor="middle" class="tb">-C1</text>
+  <rect x="365" y="262" width="40" height="34" class="keepd"/>
+  <text x="385" y="284" text-anchor="middle" class="ts">-A2</text>
+  <text x="385" y="312" text-anchor="middle" font-size="10" fill="#374151">=C1-A2 rectifier</text><text x="385" y="324" text-anchor="middle" font-size="10" fill="#374151">(stays)</text>
+
+  <!-- transformer -->
+  <rect x="452" y="118" width="186" height="210" class="keepd"/>
+  <rect x="460" y="150" width="34" height="140" fill="#f57c00" stroke="#9a4a00"/>
+  <text x="566" y="210" text-anchor="middle" class="tb">-T1</text>
+  <text x="566" y="228" text-anchor="middle" class="ts">transformer</text>
+  <text x="566" y="243" text-anchor="middle" class="ts">EI 120/73</text>
+
+  <!-- 24 V supply group: stays -->
+  <rect x="346" y="114" width="296" height="218" rx="6" fill="none" stroke="#1b7f3b" stroke-width="2.5"/>
+  <rect x="352" y="96" width="284" height="20" rx="3" fill="#1b7f3b"/>
+  <text x="494" y="111" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">KEEP – 24 V supply (T1 + rectifier + C1)</text>
+
+  <!-- middle duct -->
+  <rect x="154" y="330" width="484" height="22" class="duct"/>
+
+  <!-- fuses -->
+  <g>
+    <rect x="164" y="372" width="18" height="120" fill="#222"/>
+    <rect x="184" y="372" width="18" height="120" fill="#222"/>
+    <rect x="204" y="372" width="18" height="120" fill="#222"/>
+    <rect x="224" y="372" width="18" height="120" fill="#222"/>
+    <text x="203" y="510" text-anchor="middle" class="tb">-F1…-F4</text>
+    <text x="203" y="525" text-anchor="middle" class="ts">fuses</text>
+  </g>
+  <!-- X1 230 V terminals -->
+  <g>
+    <rect x="254" y="388" width="45" height="90" fill="#efe6cf" stroke="#8b7d5a"/>
+    <rect x="299" y="388" width="45" height="90" fill="#64a6e8" stroke="#2f6aa8"/>
+    <text x="299" y="510" text-anchor="middle" class="tb">=C1-X1</text>
+    <text x="299" y="525" text-anchor="middle" class="ts">230 V terminals</text>
+  </g>
+  <!-- X2 24 V terminals -->
+  <g>
+    <rect x="352" y="380" width="170" height="100" fill="#efe6cf" stroke="#8b7d5a"/>
+    <path d="M364,380 v100 M376,380 v100 M388,380 v100 M400,380 v100 M412,380 v100 M424,380 v100 M436,380 v100 M448,380 v100 M460,380 v100 M472,380 v100 M484,380 v100 M496,380 v100 M508,380 v100" stroke="#b3a67f" stroke-width="1"/>
+    <text x="437" y="510" text-anchor="middle" class="tb">-X2</text>
+    <text x="437" y="525" text-anchor="middle" class="ts">24 V terminals (1–14)</text>
+  </g>
+  <!-- turret board -->
+  <rect x="530" y="366" width="104" height="124" fill="#5aa469" stroke="#2e6b3a" stroke-width="1.5"/>
+  <text x="582" y="420" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">=1DD1.U1</text>
+  <text x="582" y="436" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">-A1</text>
+  <text x="582" y="510" text-anchor="middle" class="tb">turret board</text>
+  <text x="582" y="525" text-anchor="middle" class="ts">(stays)</text>
+
+  <!-- bottom duct of left frame -->
+  <rect x="154" y="548" width="400" height="22" class="duct"/>
+
+  <!-- NEW: 230 V DIN rail in free space below the left frame -->
+  <rect x="160" y="596" width="470" height="100" rx="4" class="new"/>
+  <text x="176" y="618" class="tg">NEW  C  – DIN rail, 230 V parts (free space below the left frame)</text>
+  <rect x="176" y="630" width="44" height="50" class="newp"/><text x="198" y="660" text-anchor="middle" class="tgs">-F10</text>
+  <rect x="228" y="630" width="60" height="50" class="newp"/><text x="258" y="660" text-anchor="middle" class="tgs">-F11</text>
+  <rect x="296" y="630" width="50" height="50" class="newp"/><text x="321" y="660" text-anchor="middle" class="tgs">-K10</text>
+  <rect x="354" y="630" width="44" height="50" class="newp"/><text x="376" y="652" text-anchor="middle" class="tgs">X1</text><text x="376" y="666" text-anchor="middle" class="tgs">:7/:8</text>
+  <text x="410" y="648" class="tgs">1 AT fuse for -G10 · pump</text>
+  <text x="410" y="663" class="tgs">protection · pump relay ·</text>
+  <text x="410" y="678" class="tgs">pump terminals (L/N, PE:6)</text>
+
+  <!-- ===================== vertical duct between sections ===================== -->
+  <rect x="650" y="118" width="34" height="590" class="duct"/>
+
+  <!-- ===================== RIGHT: card rack ===================== -->
+  <rect x="694" y="118" width="850" height="540" fill="#f3a03a" stroke="#9a4a00" stroke-width="1.5"/>
+  
+
+  <!-- slot 1: main drive (keep) -->
+  <rect x="700" y="130" width="117" height="500" class="keep"/>
+  <text x="758" y="160" text-anchor="middle" class="tb">=1DB1.U1</text>
+  <text x="758" y="176" text-anchor="middle" class="tb">-A1</text>
+  <text x="758" y="196" text-anchor="middle" class="ts">main drive</text>
+  <text x="758" y="210" text-anchor="middle" class="ts">(FRC)</text>
+  <text x="758" y="300" text-anchor="middle" class="ts">X4 E-OFF</text>
+  <text x="758" y="330" text-anchor="middle" class="ts">X1 control</text>
+  <text x="758" y="344" text-anchor="middle" class="ts">interface</text>
+  <text x="758" y="500" text-anchor="middle" class="ts">X3 power</text>
+  <text x="758" y="530" text-anchor="middle" class="ts">X2 motor</text>
+  <rect x="712" y="590" width="93" height="26" rx="3" fill="#1b7f3b"/>
+  <text x="758" y="608" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">KEEP</text>
+
+  <!-- slot 2: stepper board (keep) -->
+  <rect x="821" y="130" width="154" height="500" class="keep"/>
+  <text x="898" y="160" text-anchor="middle" class="tb">=1DC0.M1 -A1</text>
+  <text x="898" y="178" text-anchor="middle" class="ts">stepper motor board</text>
+  <text x="898" y="192" text-anchor="middle" class="ts">Y4A 018 000</text>
+  <text x="898" y="290" text-anchor="middle" class="ts">X-axis</text>
+  <text x="898" y="380" text-anchor="middle" class="ts">Z-axis</text>
+  <text x="898" y="500" text-anchor="middle" class="ts">X201 control</text>
+  <text x="898" y="514" text-anchor="middle" class="ts">interface</text>
+  <rect x="852" y="590" width="93" height="26" rx="3" fill="#1b7f3b"/>
+  <text x="898" y="608" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">KEEP</text>
+
+  <!-- slot 3: axis controller A2 (remove) -->
+  <rect x="979" y="130" width="168" height="500" class="rem"/>
+  <!-- slot 4: SPS 2000 A3 (remove) -->
+  <rect x="1151" y="130" width="216" height="500" class="rem"/>
+  <!-- slot 5: blank front / A5 DC/DC (remove) -->
+  <rect x="1371" y="130" width="167" height="500" class="rem"/>
+
+  <!-- red X's -->
+  <g stroke="#c62828" stroke-width="2" opacity=".55">
+    <path d="M979,130 L1147,630 M1147,130 L979,630"/>
+    <path d="M1151,130 L1367,630 M1367,130 L1151,630"/>
+    <path d="M1371,130 L1538,630 M1538,130 L1371,630"/>
+  </g>
+
+  <!-- remove labels (top of each slot) -->
+  <g>
+    <rect x="987" y="140" width="152" height="68" rx="4" fill="#fff" stroke="#c62828" stroke-width="1.5"/>
+    <text x="1063" y="158" text-anchor="middle" class="tr">① REMOVE =M1-A2</text>
+    <text x="1063" y="174" text-anchor="middle" class="ts">axis controller</text>
+    <text x="1063" y="188" text-anchor="middle" class="ts">Y4A 012 000</text>
+    <text x="1063" y="202" text-anchor="middle" font-size="10" fill="#6b7280">RS485, X107…X118</text>
+
+    <rect x="1159" y="140" width="200" height="68" rx="4" fill="#fff" stroke="#c62828" stroke-width="1.5"/>
+    <text x="1259" y="158" text-anchor="middle" class="tr">② REMOVE =M1-A3</text>
+    <text x="1259" y="174" text-anchor="middle" class="ts">SPS 2000 PLC</text>
+    <text x="1259" y="188" text-anchor="middle" class="ts">Y4A 016 000</text>
+    <text x="1259" y="202" text-anchor="middle" font-size="10" fill="#6b7280">X210…X260 I/O, X280/X281, X10</text>
+
+    <rect x="1379" y="140" width="151" height="68" rx="4" fill="#fff" stroke="#c62828" stroke-width="1.5"/>
+    <text x="1454" y="158" text-anchor="middle" class="tr">③ REMOVE =M1-A5</text>
+    <text x="1454" y="174" text-anchor="middle" class="ts">DC/DC converter</text>
+    <text x="1454" y="188" text-anchor="middle" class="ts">Y4A 014 000</text>
+    <text x="1454" y="202" text-anchor="middle" font-size="10" fill="#6b7280">makes 5 V, ±12 V · VERIFY</text>
+  </g>
+
+  <!-- NEW A: Mesa 7I76EU on printed plate across slots 3+4 -->
+  <g>
+    <rect x="990" y="250" width="366" height="190" rx="6" class="new"/>
+    <!-- PCB -->
+    <rect x="1018" y="262" width="300" height="166" rx="3" fill="#1e6b3a" stroke="#0f3d20"/>
+    <!-- RJ45 -->
+    <rect x="1018" y="276" width="30" height="30" fill="#c0c4c8" stroke="#555"/>
+    <text x="1033" y="320" text-anchor="middle" font-size="9" fill="#e8f5e9">RJ45</text>
+    <!-- terminal columns (TB2 / TB3 / TB1+TB4 per cad/gen_batches.py) and field I/O edges -->
+    <rect x="1140" y="270" width="16" height="150" fill="#ff9800" stroke="#8a4b00"/>
+    <rect x="1182" y="270" width="16" height="150" fill="#ff9800" stroke="#8a4b00"/>
+    <rect x="1224" y="270" width="16" height="150" fill="#ff9800" stroke="#8a4b00"/>
+    <rect x="1290" y="270" width="16" height="150" fill="#ff9800" stroke="#8a4b00"/>
+    <text x="1092" y="360" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">7I76EU</text>
+    <text x="1092" y="378" text-anchor="middle" font-size="11" fill="#e8f5e9">=1DA0.M1 -A10</text>
+    <rect x="996" y="444" width="354" height="56" rx="4" fill="#fff" stroke="#1b7f3b"/>
+    <text x="1173" y="460" text-anchor="middle" class="tg">NEW  A  – Mesa 7I76EU on printed plate</text>
+    <text x="1173" y="476" text-anchor="middle" class="tgs">plate 217 × 112 mm (cad/mesa_7i76eu_plate.stl), cover +22 mm</text>
+    <text x="1173" y="491" text-anchor="middle" class="tgs">on an aluminium blank panel across slots ①+②, 4 × M5</text>
+  </g>
+
+  <!-- Ethernet out -->
+  <path d="M1018,291 L1000,291 L1000,576 L1010,576 L1010,668" fill="none" stroke="#1b7f3b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="1018" y="560" width="150" height="22" rx="3" fill="#fff" stroke="#1b7f3b"/>
+  <text x="1093" y="575" text-anchor="middle" class="tgs">-W1 CAT5e → PC (duct)</text>
+
+  <!-- NEW B: DIN-rail column in slot 5 -->
+  <g>
+    <rect x="1380" y="226" width="150" height="390" rx="6" class="new"/>
+    <text x="1455" y="246" text-anchor="middle" class="tg">NEW  B  – DIN rail</text>
+    <rect x="1394" y="258" width="122" height="78" class="newp"/>
+    <text x="1455" y="288" text-anchor="middle" class="tb" fill="#1b5e20">-G10</text>
+    <text x="1455" y="304" text-anchor="middle" class="tgs">24 V regulated</text>
+    <text x="1455" y="318" text-anchor="middle" class="tgs">HDR-60-24</text>
+    <rect x="1394" y="346" width="122" height="52" class="newp"/>
+    <text x="1455" y="368" text-anchor="middle" class="tb" fill="#1b5e20">-A11</text>
+    <text x="1455" y="384" text-anchor="middle" class="tgs">opto 5 V → 24 V</text>
+    <rect x="1394" y="408" width="122" height="52" class="newp"/>
+    <text x="1455" y="428" text-anchor="middle" class="tgs">-R10…-R16 (2k2)</text>
+    <text x="1455" y="444" text-anchor="middle" class="tgs">-R20, -R21 (2k2 ½ W)</text>
+    <rect x="1394" y="470" width="58" height="60" class="newp"/>
+    <text x="1423" y="496" text-anchor="middle" class="tb" fill="#1b5e20">-X104</text>
+    <text x="1423" y="512" text-anchor="middle" class="tgs">IDC16</text>
+    <rect x="1458" y="470" width="58" height="60" class="newp"/>
+    <text x="1487" y="496" text-anchor="middle" class="tb" fill="#1b5e20">-X107</text>
+    <text x="1487" y="512" text-anchor="middle" class="tgs">IDC14</text>
+    <text x="1455" y="552" text-anchor="middle" class="tgs">K1040 ← stepper X201</text>
+    <text x="1455" y="567" text-anchor="middle" class="tgs">K1030 ← main drive X1</text>
+    <text x="1455" y="596" text-anchor="middle" class="tgs">needs ~125 mm DIN rail</text>
+  </g>
+
+  <!-- bottom duct of rack -->
+  <rect x="694" y="664" width="850" height="34" class="duct"/>
+  <text x="1119" y="686" text-anchor="middle" class="ts">card rack above · bottom cable duct – all field wiring arrives here</text>
+
+  <!-- ===================== Legend + steps ===================== -->
+  <g transform="translate(40,760)">
+    <text x="0" y="0" class="h2">Legend</text>
+    <rect x="0" y="14" width="34" height="22" class="keep"/>
+    <text x="44" y="30" class="t">stays as it is</text>
+    <rect x="0" y="46" width="34" height="22" class="rem"/>
+    <text x="44" y="62" class="t">remove (card + its plugs)</text>
+    <rect x="0" y="78" width="34" height="22" class="new"/>
+    <text x="44" y="94" class="t">new part / mounting position</text>
+
+    <text x="0" y="122" class="ts">The 24 V supply (-T1, =C1-A2, -C1) stays: it makes the unregulated</text>
+    <text x="0" y="136" class="ts">24 V bus -X2 for the stepper board, turret motor, K1/K2 and E-stop chain.</text>
+    <text x="0" y="170" class="h2">Outside the cabinet</text>
+    <text x="0" y="192" class="t">Remove the RS485 slot card +1DP1 -A1 (Y4A 013 000) from the old PC.</text>
+    <text x="0" y="210" class="t">RS485 cables K1000/K1010/K1020 are replaced by -W1 (CAT5e).</text>
+  </g>
+
+  <g transform="translate(560,760)">
+    <text x="0" y="0" class="h2">Order of work</text>
+    <text x="0" y="24" class="t">1. Main switch off, mains plug out, wait for -C1 (15 000 µF) to discharge – measure the 24 V bus.</text>
+    <text x="0" y="44" class="t">2. Photograph and label every plug on -A2 and -A3 with its old terminal (X1xx / X2xx) before pulling it.</text>
+    <text x="18" y="64" class="t">Don't cut the field wires: docs/CABLES.md gives each one its new 7I76EU / breakout terminal.</text>
+    <text x="0" y="84" class="t">3. Pull cards ① -A2, ② -A3 and ③ -A5 from the rack. -A5 only fed -A2/-A3 (signal map) –</text>
+    <text x="18" y="104" class="t">check with the cards out that -A1 main drive and the stepper board still get their supply.</text>
+    <text x="0" y="124" class="t">4. Close slots ①+② with an aluminium blank panel, fit the printed plate and the 7I76EU on it (A).</text>
+    <text x="0" y="144" class="t">5. DIN rail in slot ③ for -G10, -A11, pull-ups, -X104/-X107 (B); 230 V parts on a rail below the left frame (C).</text>
+    <text x="0" y="164" class="t">6. Ribbons K1040 (stepper X201) and K1030 (main drive X1) go to -X104 / -X107 instead of the old -A2.</text>
+    <text x="0" y="184" class="t">7. Every PRÜFEN / VERIFY item on folio 1 (V2) and in the LinuxCNC README before power-on.</text>
+
+    <text x="0" y="226" class="ts">Rack sizes are not measured: check the free width of slots ①+② (≥ 220 mm for the plate landscape, else mount it portrait,</text>
+    <text x="0" y="242" class="ts">112 mm wide) and ≥ 50 mm free depth in front of the backplane for plate, board, cover and wires.</text>
+  </g>
+
+  <!-- footer -->
+  <text x="40" y="1044" font-size="11" fill="#9ca3af">Designations as in EMCO_PC_Turn_50_V2_Mesa7I76EU.qet (folio 1) and build/MESA_7I76EU_SIGNALMAP.md · docs/BOM.md</text>
+</svg>
