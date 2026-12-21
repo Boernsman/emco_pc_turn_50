@@ -145,9 +145,12 @@ sleeps: screen saver, screen lock and blanking off (XFCE, for this user), the XF
 started (`~/.config/autostart/xfce4-power-manager.desktop`, `Hidden=true`; the power button then shuts down
 cleanly via systemd-logind) and `sleep`/`suspend`/`hibernate` targets masked (`sudo systemctl unmask ...` undoes it).
 
-Without the 7I76EU on its port (no link, so no 10.10.10.100), LinuxCNC stops at start-up with
-`hm2_eth: ERROR: can't connect: Network is unreachable`. Connect and power the card, or
-`systemctl --user disable emco-linuxcnc` until it is.
+At login the Mesa port can come up a few seconds after the desktop, so the service first runs
+`bin/emco-wait-card`: it waits up to 60 s until the card (`[HOSTMOT2]IPADDR`) answers a ping, then starts
+LinuxCNC either way (no wait for `sim.ini`). If the card is still missing (no link, so no 10.10.10.100),
+LinuxCNC stops at start-up with `hm2_eth: ERROR: can't connect: Network is unreachable`. Connect and power
+the card, or `systemctl --user disable emco-linuxcnc` until it is. If the card is found but HAL stops at
+`7i76.0.0.output_source not found`, the card's field I/O has no power: 24 V on TB1 VFIELD (`-G10`, `-F1`).
 
 ## EMCO machine keyboard (USB)
 
@@ -201,6 +204,50 @@ hold the CLK pulses per spindle revolution for each step (placeholders, measure 
 
 New NC end-of-travel switches, both ends of an axis in series: X on INPUT12, Z on INPUT13 (high = OK). LinuxCNC
 stops the axis when the chain opens; a broken wire looks like a tripped switch.
+
+## Self check (Selbsttest)
+
+`bin/emco-selfcheck` walks the operator through the machine, German and English on every line. Run it on the PC
+while LinuxCNC runs:
+
+```sh
+~/linuxcnc/configs/emco_pc_turn50_7i76eu/bin/emco-selfcheck              # everything, in order
+~/linuxcnc/configs/emco_pc_turn50_7i76eu/bin/emco-selfcheck --list       # check names
+~/linuxcnc/configs/emco_pc_turn50_7i76eu/bin/emco-selfcheck --only estop,door,machine,spindle
+```
+
+1. **Network** (automatic): Mesa port in the card's /24, link, NetworkManager connection `mesa-7i76eu`, interrupt
+   coalescing off, card loaded in HAL with its field I/O, watchdog not bitten. While LinuxCNC runs, `hm2_eth`
+   blocks all other traffic to the card, so the card is only pinged when LinuxCNC is not running. A failure here
+   ends the run.
+2. **Inputs** (operator acts, the script watches the input):
+
+   | Check | Input | Expected |
+   |---|---|---|
+   | `estop` | INPUT4 chain, INPUT7 -S1 aux | HIGH released and reset, both LOW while -S1 is pressed |
+   | `door` / `gearcover` | INPUT5 / INPUT6 | HIGH closed, LOW open |
+   | `xref` / `zref` | INPUT0 / INPUT2 | LOW free, HIGH actuated |
+   | `xbero` / `zbero` | INPUT1 / INPUT3 | changes with steel in front and back (NPN polarity not asserted) |
+   | `xlimit` / `zlimit` | INPUT12 / INPUT13 | HIGH both free, LOW while either is actuated |
+   | `encoder` | encoder 00 | counts and index change when the chuck is turned by hand |
+   | `drive` | INPUT10 / INPUT11 | levels recorded only (meaning not verified) |
+
+3. **Actuators**: each one only after the operator answers yes, and only if `estop` and `door` **passed in the
+   same run** (otherwise BLOCKED). While one runs, an open door, an open E-stop chain or any key stops everything
+   (spindle off, pump off, motion aborted).
+
+   | Check | Does | Confirmed by |
+   |---|---|---|
+   | `light` | OUTPUT10 on, then off. The screen's Light button drives `work-light`, so the output is unlinked for the test and always linked back | operator |
+   | `machine` | E-STOP reset + machine ON in LinuxCNC (skipped if already on) | task state |
+   | `pump` | M8 (flood on) → OUTPUT8 → -K10, then M9 | OUTPUT8 level + operator |
+   | `jogx` / `jogz` | joint jog 2 mm at 2 mm/s, direction chosen by the operator (+ / −), limit chain must be closed | step generator feedback + operator |
+   | `spindle` | 300 rpm forward for 3 s, then off | speed from the spindle encoder (warning outside 50–150 %) + operator |
+
+   If the script switched the machine on, it switches it off again at the end, also after `q`, Ctrl+C or an error.
+
+Keys: `j`/`y` yes, `n` no, `s` skip, `q` quit. Operator actions fail after `--timeout` seconds (default 60).
+Summary on screen and in `~/emco-selfcheck-<date>-<time>.log`; exit code 1 if any step failed.
 
 ## Signal summary (7I76EU → machine)
 

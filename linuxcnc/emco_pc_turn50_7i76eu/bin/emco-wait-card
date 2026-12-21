@@ -1,0 +1,25 @@
+#!/bin/sh
+# Waits until the 7I76EU answers before LinuxCNC starts (ExecStartPre of emco-linuxcnc.service).
+#   emco-wait-card <ini file> [seconds, default 60]
+#
+# At desktop login the service can start before NetworkManager has brought up the Mesa port
+# ("mesa-7i76eu", 10.10.10.100/24); hm2_eth then fails with "can't connect: Network is unreachable".
+# The card address is [HOSTMOT2]IPADDR of the INI. An INI without it (sim.ini) does not wait.
+# Always exits 0: if the card stays silent LinuxCNC still starts and shows its own error.
+
+ini="${1:?usage: emco-wait-card <ini file> [seconds]}"
+secs="${2:-60}"
+ip="$(sed -n 's/^IPADDR *= *"\{0,1\}\([0-9.]*\)"\{0,1\}.*/\1/p' "$ini" | head -n 1)"
+[ -n "$ip" ] || exit 0
+
+i=0
+while [ "$i" -lt "$secs" ]; do
+    if ping -c 1 -W 1 "$ip" >/dev/null 2>&1; then
+        [ "$i" -eq 0 ] || echo "7I76EU at $ip answers after ${i} s"
+        exit 0
+    fi
+    i=$((i + 1))
+    sleep 1
+done
+echo "7I76EU at $ip does not answer after ${secs} s: check the Mesa port (nmcli con up mesa-7i76eu), the cable and the card's power" >&2
+exit 0

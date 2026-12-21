@@ -1,0 +1,762 @@
+#!/usr/bin/env python3
+"""EMCO PC Turn 50 / Mesa 7I76EU - Selbsttest / self check (Deutsch + English).
+
+Run on the LinuxCNC PC while LinuxCNC is running:
+
+    ~/linuxcnc/configs/emco_pc_turn50_7i76eu/bin/emco-selfcheck [--ini FILE] [--only NAME,...] [--timeout S]
+
+1. Network: Mesa port configured, card answers, card and its field I/O loaded in HAL (no operator action).
+2. Inputs: tells the operator what to do (open the door, press E-stop, ...) and watches the 7I76EU input.
+3. Actuators: light, coolant pump, short jog of X and Z, spindle briefly on. Each one ONLY after the operator
+   said yes, and ONLY if the E-stop and door checks passed in the same run. While an actuator test runs, an
+   open door, a broken E-stop chain or any key press stops everything (spindle off, pump off, motion aborted).
+   At the end of the actuator part the machine is switched off again (E-STOP stays released).
+
+Keys: j/y = yes, n = no, s = skip step, q = quit. Ctrl+C stops safely too.
+Summary on screen and in ~/emco-selfcheck-<date>-<time>.log; exit code 1 if any step failed.
+Pin map: build/MESA_7I76EU_SIGNALMAP.md; nets: emco_pc_turn50_7i76eu.hal.
+"""
+
+import argparse
+import datetime
+import os
+import re
+import select
+import subprocess
+import sys
+import termios
+import time
+import tty
+
+DEFAULT_INI = os.path.expanduser(
+    "~/linuxcnc/configs/emco_pc_turn50_7i76eu/emco_pc_turn50_7i76eu.ini")
+
+# actuator test settings (small and slow on purpose)
+JOG_DIST = 2.0      # mm per jog
+JOG_VEL = 2.0       # mm/s
+SPINDLE_RPM = 300   # MIN_FORWARD_VELOCITY is 130
+SPINDLE_SECS = 3.0
+LIGHT_SIGNAL = "work-light"   # net to OUTPUT10, driven by the screen's Light button
+
+
+# ---------------------------------------------------------------- HAL access
+def _halcmd_get(name):
+    out = subprocess.run(["halcmd", "-s", "getp", name], capture_output=True, text=True)
+    if out.returncode != 0:
+        raise KeyError(name)
+    v = out.stdout.strip()
+    if v in ("TRUE", "FALSE"):
+        return v == "TRUE"
+    return float(v)
+
+
+hal_get = _halcmd_get
+_comp = None
+
+
+def hal_connect():
+    """hal.get_value needs a component of our own: a pin-less one, so it changes nothing in HAL."""
+    global hal_get, _comp
+    try:
+        import hal
+        _comp = hal.component(f"emco-selfcheck-{os.getpid()}")
+        _comp.ready()
+        hal_get = hal.get_value
+    except Exception:
+        hal_get = _halcmd_get
+
+
+def halcmd(*args):
+    return subprocess.run(["halcmd", *args], capture_output=True, text=True)
+
+
+def sh(cmd):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=10).stdout
+    except Exception:
+        return ""
+
+
+def ini_value(path, section, key):
+    sec = None
+    with open(path) as f:
+        for line in f:
+            line = line.strip()
+            m = re.match(r"^\[(.+)\]$", line)
+            if m:
+                sec = m.group(1)
+            elif sec == section and re.match(rf"^{key}\s*=", line):
+                return line.split("=", 1)[1].split("#")[0].strip().strip('"')
+    return None
+
+
+# ---------------------------------------------------------------- terminal output
+TTY = sys.stdout.isatty()
+GREEN, RED, YELLOW, BOLD, DIM = "32;1", "31;1", "33;1", "1", "2"
+
+
+def col(text, code):
+    return f"\033[{code}m{text}\033[0m" if TTY else text
+
+
+def clear_line():
+    if TTY:
+        print("\r\033[K", end="")
+
+
+def say(mark, de, en, code=BOLD):
+    """German line, English line below it (dimmed)."""
+    print(f"  {col(mark, code)} {de}")
+    print(f"    {col(en, DIM)}")
+
+
+def lvl(v):
+    return col("HIGH", GREEN) if v else col("LOW ", DIM)
+
+
+KEYS_STEP = "[s] überspringen/skip  [q] Ende/quit"
+KEYS_YN = "[j/y] ja/yes  [n] nein/no  [s] überspringen/skip  [q] Ende/quit"
+
+
+class Keys:
+    """Single key presses without Enter, restored on exit."""
+
+    def __enter__(self):
+        self.fd = sys.stdin.fileno()
+        self.old = termios.tcgetattr(self.fd) if sys.stdin.isatty() else None
+        if self.old:
+            tty.setcbreak(self.fd)
+        return self
+
+    def __exit__(self, *a):
+        if self.old:
+            termios.tcsetattr(self.fd, termios.TCSADRAIN, self.old)
+
+    def get(self, wait):
+        r, _, _ = select.select([sys.stdin], [], [], wait)
+        return sys.stdin.read(1).lower() if r else None
+
+
+class Skip(Exception):
+    pass
+
+
+class Quit(Exception):
+    pass
+
+
+class Fail(Exception):
+    pass
+
+
+class Blocked(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- checks
+# Input steps are lists of actions; text is always (Deutsch, English):
+#   ("say", text)                    instruction, wait for Enter
+#   ("wait", text, pin, value)       wait until pin == value
+#   ("change", text, pin)            wait until pin differs from its value now
+#   ("restore", text, pin)           wait until pin is back at its value before the last "change"
+#   ("count", text, pin, min_delta)  wait until a counter moved by at least min_delta
+#   ("show", text, [pins])           print levels only
+# Pins: "in:04" -> <board>.7i76.0.0.input-04, "enc:x" -> <board>.x
+# Network and actuator checks are methods of Checker (kind "func").
+
+def checks():
+    return [
+        # name, (titel, title), kind, body, needs (checks that must have PASSED in this run)
+        ("network", ("Netzwerk und Karte", "Network and card"), "func", "check_network", ()),
+        ("estop", ("NOT-AUS-Kette (INPUT4) und Hilfskontakt NOT-AUS -S1 (INPUT7)",
+                   "E-stop chain (INPUT4) and E-stop -S1 auxiliary contact (INPUT7)"), "actions", [
+            ("say", ("Maschine einschalten (Schlüsselschalter -S2), alle NOT-AUS entriegeln, Tür und Getriebedeckel "
+                     "schließen, NOT-AUS-Kette wie gewohnt quittieren.",
+                     "Switch the machine on (key switch -S2), release all E-stop buttons, close the door and the "
+                     "gear cover, reset the E-stop chain as usual.")),
+            ("wait", ("Warte auf: NOT-AUS-Kette OK (INPUT4 HIGH)", "Waiting for: E-stop chain OK (INPUT4 HIGH)"),
+             "in:04", True),
+            ("wait", ("Warte auf: Hilfskontakt -S1 geschlossen (INPUT7 HIGH)",
+                      "Waiting for: -S1 aux contact closed (INPUT7 HIGH)"), "in:07", True),
+            ("wait", ("NOT-AUS-Taster -S1 jetzt DRÜCKEN", "PRESS the E-stop button -S1 now"), "in:04", False),
+            ("wait", ("  ... Hilfskontakt -S1 öffnet (INPUT7 LOW)", "  ... -S1 aux contact opens (INPUT7 LOW)"),
+             "in:07", False),
+            ("wait", ("NOT-AUS ENTRIEGELN und Kette quittieren", "RELEASE the E-stop and reset the chain"),
+             "in:04", True),
+            ("wait", ("  ... Hilfskontakt -S1 schließt wieder (INPUT7 HIGH)",
+                      "  ... -S1 aux contact closes again (INPUT7 HIGH)"), "in:07", True),
+        ], ()),
+        ("door", ("Türschalter -S3 (INPUT5)", "Door switch -S3 (INPUT5)"), "actions", [
+            ("wait", ("Tür schließen", "Close the door"), "in:05", True),
+            ("wait", ("Tür ÖFFNEN", "OPEN the door"), "in:05", False),
+            ("wait", ("Tür wieder SCHLIESSEN", "CLOSE the door again"), "in:05", True),
+        ], ()),
+        ("gearcover", ("Getriebedeckel (INPUT6)", "Gear cover (INPUT6)"), "actions", [
+            ("wait", ("Getriebedeckel schließen", "Close the gear cover"), "in:06", True),
+            ("wait", ("Getriebedeckel ÖFFNEN", "OPEN the gear cover"), "in:06", False),
+            ("wait", ("Getriebedeckel wieder SCHLIESSEN", "CLOSE the gear cover again"), "in:06", True),
+        ], ()),
+        ("xref", ("Referenzschalter X -S1 (INPUT0, Schließer)", "X reference switch -S1 (INPUT0, make contact)"),
+         "actions", [
+            ("wait", ("Referenzschalter X muss frei sein", "X reference switch must be free"), "in:00", False),
+            ("wait", ("Referenzschalter X BETÄTIGEN (von Hand)", "ACTUATE the X reference switch (by hand)"),
+             "in:00", True),
+            ("wait", ("LOSLASSEN", "RELEASE it"), "in:00", False),
+        ], ()),
+        ("zref", ("Referenzschalter Z (INPUT2, Schließer)", "Z reference switch (INPUT2, make contact)"), "actions", [
+            ("wait", ("Referenzschalter Z muss frei sein", "Z reference switch must be free"), "in:02", False),
+            ("wait", ("Referenzschalter Z BETÄTIGEN (von Hand)", "ACTUATE the Z reference switch (by hand)"),
+             "in:02", True),
+            ("wait", ("LOSLASSEN", "RELEASE it"), "in:02", False),
+        ], ()),
+        ("xbero", ("Synchron-Bero X -B1 (INPUT1, NPN + Pull-up -R20)", "X sync Bero -B1 (INPUT1, NPN + pull-up -R20)"),
+         "actions", [
+            ("change", ("STAHL vor den Synchron-Bero X halten", "Hold STEEL in front of the X sync Bero"), "in:01"),
+            ("restore", ("Stahl wieder wegnehmen", "Take the steel away again"), "in:01"),
+        ], ()),
+        ("zbero", ("Synchron-Bero Z (INPUT3, NPN + Pull-up -R21)", "Z sync Bero (INPUT3, NPN + pull-up -R21)"),
+         "actions", [
+            ("change", ("STAHL vor den Synchron-Bero Z halten", "Hold STEEL in front of the Z sync Bero"), "in:03"),
+            ("restore", ("Stahl wieder wegnehmen", "Take the steel away again"), "in:03"),
+        ], ()),
+        ("xlimit", ("Endschalter X -S10 / -S11 (INPUT12, Öffner in Reihe)",
+                    "X end-of-travel switches -S10 / -S11 (INPUT12, NC in series)"), "actions", [
+            ("wait", ("Beide Endschalter X frei: Kette geschlossen (INPUT12 HIGH). LOW = Schalter fehlt/nicht "
+                      "gebrückt, Draht unterbrochen oder kein 24VDC-F",
+                      "Both X limit switches free: chain closed (INPUT12 HIGH). LOW = switch not fitted/bridged, "
+                      "broken wire or no 24VDC-F"), "in:12", True),
+            ("wait", ("Endschalter X -S10 (X-) BETÄTIGEN", "ACTUATE X limit switch -S10 (X-)"), "in:12", False),
+            ("wait", ("LOSLASSEN", "RELEASE it"), "in:12", True),
+            ("wait", ("Endschalter X -S11 (X+) BETÄTIGEN", "ACTUATE X limit switch -S11 (X+)"), "in:12", False),
+            ("wait", ("LOSLASSEN", "RELEASE it"), "in:12", True),
+        ], ()),
+        ("zlimit", ("Endschalter Z -S12 / -S13 (INPUT13, Öffner in Reihe)",
+                    "Z end-of-travel switches -S12 / -S13 (INPUT13, NC in series)"), "actions", [
+            ("wait", ("Beide Endschalter Z frei: Kette geschlossen (INPUT13 HIGH)",
+                      "Both Z limit switches free: chain closed (INPUT13 HIGH)"), "in:13", True),
+            ("wait", ("Endschalter Z -S12 (Z-) BETÄTIGEN", "ACTUATE Z limit switch -S12 (Z-)"), "in:13", False),
+            ("wait", ("LOSLASSEN", "RELEASE it"), "in:13", True),
+            ("wait", ("Endschalter Z -S13 (Z+) BETÄTIGEN", "ACTUATE Z limit switch -S13 (Z+)"), "in:13", False),
+            ("wait", ("LOSLASSEN", "RELEASE it"), "in:13", True),
+        ], ()),
+        ("encoder", ("Spindelgeber (TB3: STROBE -> ENCA, SYNC -> IDX)", "Spindle encoder (TB3: STROBE -> ENCA, SYNC -> IDX)"),
+         "actions", [
+            ("say", ("Hauptantrieb AUS (NOT-AUS gedrückt ist OK). Das Futter wird VON HAND gedreht.",
+                     "Main drive OFF (E-stop pressed is fine). You will turn the chuck BY HAND.")),
+            ("count", ("Futter langsam von Hand drehen, mindestens eine volle Umdrehung",
+                       "Turn the chuck slowly by hand, at least one full turn"), "enc:encoder.00.rawcounts", 1),
+            ("change", ("Weiterdrehen, bis der Indeximpuls (SYNC) wechselt",
+                        "Keep turning until the index (SYNC) pulse changes"), "enc:encoder.00.input-index"),
+        ], ()),
+        ("drive", ("Hauptantrieb NI / IA MD (INPUT10 / INPUT11) - Bedeutung noch nicht geprüft",
+                   "Main drive NI / IA MD (INPUT10 / INPUT11) - meaning not verified yet"), "actions", [
+            ("show", ("Aktueller Pegel (nur Protokoll):", "Current levels (record only):"), ["in:10", "in:11"]),
+        ], ()),
+        # ---- actuators: only after E-stop and door passed in this run
+        ("light", ("Innenbeleuchtung -E1 (OUTPUT10)", "Interior light -E1 (OUTPUT10)"), "func", "check_light",
+         ("estop", "door")),
+        ("machine", ("Maschine EIN (LinuxCNC)", "Machine ON (LinuxCNC)"), "func", "check_machine_on",
+         ("estop", "door")),
+        ("pump", ("Kühlmittelpumpe -M3 über -K10 (OUTPUT8, M8/M9)", "Coolant pump -M3 via -K10 (OUTPUT8, M8/M9)"),
+         "func", "check_pump", ("estop", "door", "machine")),
+        ("jogx", ("X-Achse kurz verfahren", "Jog X axis briefly"), "func", "check_jog_x", ("estop", "door", "machine")),
+        ("jogz", ("Z-Achse kurz verfahren", "Jog Z axis briefly"), "func", "check_jog_z", ("estop", "door", "machine")),
+        ("spindle", ("Spindel kurz einschalten", "Spindle on briefly"), "func", "check_spindle",
+         ("estop", "door", "machine")),
+    ]
+
+
+# ---------------------------------------------------------------- runner
+class Checker:
+    def __init__(self, ini, board, keys, timeout):
+        self.ini, self.board, self.keys, self.timeout = ini, board, keys, timeout
+        self.before = {}
+        self.cnc = None          # linuxcnc module, loaded for the actuator part
+        self.cmd = self.stat = None
+        self.light_pin = f"{board}.7i76.0.0.output-10"
+        self.light_unlinked = False
+        self.machine_switched_on = False
+
+    # --- pins
+    def pin(self, short):
+        kind, rest = short.split(":", 1)
+        if kind == "in":
+            return f"{self.board}.7i76.0.0.input-{rest}"
+        if kind == "enc":
+            return f"{self.board}.{rest}"
+        return rest  # "hal:<full name>"
+
+    def read(self, short):
+        return hal_get(self.pin(short))
+
+    # --- operator interaction
+    def ask(self, de, en):
+        """Yes/no question. Returns True/False, raises Skip/Quit."""
+        say("?", de, en, YELLOW)
+        print(f"    {col(KEYS_YN, DIM)}")
+        while True:
+            k = self.keys.get(None)
+            if k in ("j", "y"):
+                return True
+            if k == "n":
+                return False
+            if k == "s":
+                raise Skip()
+            if k in ("q", ""):
+                raise Quit()
+
+    def enter(self, de, en):
+        say("!", de, en, YELLOW)
+        print(f"    {col('[Enter] weiter/continue  ' + KEYS_STEP, DIM)}")
+        while True:
+            k = self.keys.get(None)
+            if k in ("\n", "\r"):
+                return
+            if k == "s":
+                raise Skip()
+            if k in ("q", ""):
+                raise Quit()
+
+    def poll(self, de, en, done, show, timeout=None, guard=None, any_key_stops=False):
+        """Polls until done(). s = skip, q = quit, timeout = Fail. guard() raises Fail to stop at once."""
+        timeout = timeout or self.timeout
+        say(">", de, en)
+        print(f"    {col('[jede Taste/any key] STOP' if any_key_stops else KEYS_STEP, DIM)}")
+        t0 = time.time()
+        while True:
+            if guard:
+                guard()
+            if done():
+                clear_line()
+                return time.time() - t0
+            left = timeout - (time.time() - t0)
+            if left <= 0:
+                clear_line()
+                raise Fail(f"Zeit abgelaufen / timeout: {en}")
+            if TTY:
+                print(f"\r\033[K    jetzt/now: {show()}   ({left:4.0f} s)", end="", flush=True)
+            k = self.keys.get(0.1)
+            if k and any_key_stops:
+                clear_line()
+                raise Fail("vom Bediener gestoppt / stopped by operator")
+            if k == "s":
+                clear_line()
+                raise Skip()
+            if k == "q":
+                clear_line()
+                raise Quit()
+
+    # --- input actions
+    def run_action(self, a):
+        kind = a[0]
+        if kind == "say":
+            self.enter(*a[1])
+            return None
+        if kind == "wait":
+            _, (de, en), p, want = a
+            self.poll(de, en, lambda: bool(self.read(p)) == want, lambda: lvl(self.read(p)))
+            return f"{p} -> {'HIGH' if want else 'LOW'}"
+        if kind == "change":
+            _, (de, en), p = a
+            start = self.read(p)
+            self.before[p] = start
+            self.poll(de, en, lambda: self.read(p) != start, lambda: lvl(self.read(p)))
+            return f"{p}: {'HIGH' if start else 'LOW'} -> {'HIGH' if self.read(p) else 'LOW'}"
+        if kind == "restore":
+            _, (de, en), p = a
+            start = self.before.get(p)
+            self.poll(de, en, lambda: self.read(p) == start, lambda: lvl(self.read(p)))
+            return f"{p} -> {'HIGH' if start else 'LOW'}"
+        if kind == "count":
+            _, (de, en), p, delta = a
+            start = self.read(p)
+            self.poll(de, en, lambda: abs(self.read(p) - start) >= delta,
+                      lambda: f"{int(self.read(p) - start):+d} counts")
+            return f"{p} {int(self.read(p) - start):+d}"
+        if kind == "show":
+            _, (de, en), pins = a
+            vals = ", ".join(f"{p}={'HIGH' if self.read(p) else 'LOW'}" for p in pins)
+            say("i", f"{de} {vals}", en)
+            return vals
+        raise ValueError(kind)
+
+    # --- 1. network and card (no operator action)
+    def check_network(self, notes):
+        ip = ini_value(self.ini, "HOSTMOT2", "IPADDR")
+        net = ip.rsplit(".", 1)[0] + "."
+        bad = []
+
+        def item(ok, de, en, detail=""):
+            mark = col("ok", GREEN) if ok else col("FEHLER/FAIL", RED)
+            print(f"    {mark} {de} / {col(en, DIM)}{(': ' + detail) if detail else ''}")
+            notes.append(f"{'ok  ' if ok else 'FAIL'} {en}{(': ' + detail) if detail else ''}")
+            if not ok:
+                bad.append(en)
+            return ok
+
+        addrs = []  # (iface, addr/prefix)
+        for line in sh(["ip", "-o", "-4", "addr", "show"]).splitlines():
+            f = line.split()
+            if len(f) >= 4:
+                addrs.append((f[1], f[3]))
+        mesa = [(i, a) for i, a in addrs if a.startswith(net)]
+        iface = mesa[0][0] if mesa else None
+        item(len(mesa) == 1, f"Mesa-Port im Netz {net}0/24", f"Mesa port in subnet {net}0/24",
+             ", ".join(f"{i} {a}" for i, a in mesa) or "keine Adresse / no address")
+        if iface:
+            others = [f"{i} {a}" for i, a in addrs if i != iface and not i.startswith("lo")]
+            item(True, "Weitere Ports (Firmennetz)", "Other ports (shop network)", ", ".join(others) or "-")
+            carrier = sh(["cat", f"/sys/class/net/{iface}/carrier"]).strip() == "1"
+            speed = sh(["cat", f"/sys/class/net/{iface}/speed"]).strip()
+            item(carrier, "Link am Mesa-Port", "Link on the Mesa port", f"{speed} Mbit/s" if carrier else "kein Link / no link")
+            con = [l for l in sh(["nmcli", "-t", "-f", "NAME,DEVICE", "con", "show", "--active"]).splitlines()
+                   if l.endswith(":" + iface)]
+            item(any(l.startswith("mesa-7i76eu:") for l in con), "NetworkManager-Verbindung mesa-7i76eu aktiv",
+                 "NetworkManager connection mesa-7i76eu active", ", ".join(con) or "-")
+            rx = re.search(r"rx-usecs:\s*(\S+)", sh(["/usr/sbin/ethtool", "-c", iface]))
+            item(rx is not None and rx.group(1) in ("0", "n/a"), "Interrupt-Coalescing aus (rx-usecs 0)",
+                 "Interrupt coalescing off (rx-usecs 0)", rx.group(1) if rx else "ethtool?")
+        loaded = True
+        try:
+            wd = hal_get(f"{self.board}.watchdog.has_bit")
+        except Exception:
+            loaded = False
+        if loaded:
+            # hm2_eth blocks all other traffic to the card while LinuxCNC runs (iptables), so no ping here
+            item(True, f"LinuxCNC läuft, Karte {ip} in HAL ({self.board})",
+                 f"LinuxCNC running, card {ip} in HAL ({self.board})")
+        else:
+            ping = subprocess.run(["ping", "-c", "3", "-W", "1", "-q", ip], capture_output=True, text=True)
+            rtt = re.search(r"= [\d.]+/([\d.]+)/", ping.stdout)
+            item(ping.returncode == 0, f"Karte antwortet auf {ip}", f"Card answers at {ip}",
+                 f"{rtt.group(1)} ms" if rtt else "keine Antwort / no answer")
+            item(False, "LinuxCNC läuft nicht - bitte starten (systemctl --user start emco-linuxcnc)",
+                 "LinuxCNC is not running - start it (systemctl --user start emco-linuxcnc)")
+        if loaded:
+            item(not wd, "Watchdog nicht ausgelöst", "Watchdog has not bitten")
+            try:
+                hal_get(f"{self.board}.7i76.0.0.input-00")
+                fio = True
+            except Exception:
+                fio = False
+            item(fio, "Feld-I/O 7i76.0.0 gefunden (Feldspannung TB1 VFIELD)",
+                 "Field I/O 7i76.0.0 found (field power TB1 VFIELD)")
+        if bad:
+            raise Fail("; ".join(bad))
+
+    # --- 3. actuators
+    def guard(self):
+        """Stops everything if the door opens or the E-stop chain drops."""
+        if not self.read("in:05"):
+            self.safe_stop()
+            raise Fail("Tür offen - alles gestoppt / door open - everything stopped")
+        if not self.read("in:04"):
+            self.safe_stop()
+            raise Fail("NOT-AUS-Kette offen - alles gestoppt / E-stop chain open - everything stopped")
+
+    def load_linuxcnc(self):
+        if self.cnc is None:
+            import linuxcnc
+            self.cnc = linuxcnc
+            self.cmd = linuxcnc.command()
+            self.stat = linuxcnc.stat()
+        self.stat.poll()
+        return self.stat
+
+    def safe_stop(self):
+        """Spindle off, pump off, motion aborted, light back to the screen. Never raises."""
+        if self.cmd is not None:
+            for f in (lambda: self.cmd.spindle(self.cnc.SPINDLE_OFF, 0),
+                      lambda: self.cmd.flood(self.cnc.FLOOD_OFF),
+                      lambda: self.cmd.abort()):
+                try:
+                    f()
+                except Exception:
+                    pass
+        self.light_restore()
+
+    def finish(self):
+        """End of the run: everything off; machine OFF if this script switched it on."""
+        self.safe_stop()
+        if self.machine_switched_on and self.cmd is not None:
+            try:
+                self.cmd.state(self.cnc.STATE_OFF)
+                say("i", "Maschine wieder AUS (LinuxCNC).", "Machine switched OFF again (LinuxCNC).")
+            except Exception:
+                pass
+
+    def light_restore(self):
+        if self.light_unlinked:
+            halcmd("setp", self.light_pin, "0")
+            r = halcmd("net", LIGHT_SIGNAL, self.light_pin)
+            if r.returncode == 0:
+                self.light_unlinked = False
+            else:
+                print(col(f"    Licht-Ausgang nicht wieder verbunden / light output not relinked: {r.stderr.strip()} "
+                          f"-> halcmd net {LIGHT_SIGNAL} {self.light_pin}", RED))
+
+    def confirm(self, de, en):
+        if not self.ask(de, en):
+            raise Fail(f"Bediener: nein / operator: no ({en})")
+
+    def check_light(self, notes):
+        self.guard()
+        if not self.ask("Innenbeleuchtung jetzt EINSCHALTEN?", "Switch the interior light ON now?"):
+            raise Skip()
+        sig = halcmd("-s", "show", "pin", self.light_pin).stdout
+        if LIGHT_SIGNAL not in sig:
+            raise Fail(f"{self.light_pin} ist nicht mit {LIGHT_SIGNAL} verbunden / not linked to {LIGHT_SIGNAL}")
+        # the screen's Light button drives the net, so the output is taken off it for the test
+        if halcmd("unlinkp", self.light_pin).returncode != 0:
+            raise Fail("unlinkp failed")
+        self.light_unlinked = True
+        try:
+            halcmd("setp", self.light_pin, "1")
+            time.sleep(0.3)
+            self.confirm("Leuchtet die Innenbeleuchtung?", "Is the interior light ON?")
+            notes.append("light on: confirmed")
+            halcmd("setp", self.light_pin, "0")
+            time.sleep(0.3)
+            self.confirm("Ist die Innenbeleuchtung jetzt AUS?", "Is the interior light OFF now?")
+            notes.append("light off: confirmed")
+        finally:
+            self.light_restore()
+
+    def check_machine_on(self, notes):
+        self.guard()
+        st = self.load_linuxcnc()
+        if st.interp_state != self.cnc.INTERP_IDLE:
+            raise Fail("Programm läuft / a program is running")
+        if st.task_state == self.cnc.STATE_ON:
+            notes.append("machine was already on")
+            say("i", "Maschine ist bereits EIN.", "Machine is already ON.")
+            return
+        if not self.ask("Maschine in LinuxCNC EINSCHALTEN (NOT-AUS zurücksetzen, Maschine ein)?",
+                        "Switch the machine ON in LinuxCNC (reset E-STOP, machine on)?"):
+            raise Skip()
+        self.cmd.state(self.cnc.STATE_ESTOP_RESET)
+        self.cmd.wait_complete(2)
+        self.cmd.state(self.cnc.STATE_ON)
+        self.cmd.wait_complete(2)
+        self.poll("Warte auf Maschine EIN", "Waiting for machine ON",
+                  lambda: self.load_linuxcnc().task_state == self.cnc.STATE_ON, lambda: "", timeout=5,
+                  guard=self.guard)
+        self.machine_switched_on = True
+        notes.append("machine on")
+
+    def manual_mode(self):
+        st = self.load_linuxcnc()
+        if st.task_state != self.cnc.STATE_ON:
+            raise Fail("Maschine nicht EIN / machine not ON")
+        if st.interp_state != self.cnc.INTERP_IDLE:
+            raise Fail("Programm läuft / a program is running")
+        if st.task_mode != self.cnc.MODE_MANUAL:
+            self.cmd.mode(self.cnc.MODE_MANUAL)
+            self.cmd.wait_complete(2)
+
+    def check_pump(self, notes):
+        self.guard()
+        self.manual_mode()
+        if not self.ask("Kühlmittelpumpe jetzt EINSCHALTEN (M8)? Tür bleibt zu.",
+                        "Switch the coolant pump ON now (M8)? Keep the door closed."):
+            raise Skip()
+        out = f"{self.board}.7i76.0.0.output-08"
+        try:
+            self.cmd.flood(self.cnc.FLOOD_ON)
+            self.poll("Warte auf OUTPUT8 HIGH", "Waiting for OUTPUT8 HIGH", lambda: bool(hal_get(out)),
+                      lambda: lvl(hal_get(out)), timeout=3, guard=self.guard, any_key_stops=True)
+            self.confirm("Läuft die Pumpe (Relais -K10 hat angezogen)?", "Is the pump running (relay -K10 picked up)?")
+            notes.append("pump on: confirmed")
+        finally:
+            self.cmd.flood(self.cnc.FLOOD_OFF)
+        time.sleep(0.5)
+        if hal_get(out):
+            raise Fail("OUTPUT8 bleibt HIGH / stays HIGH")
+        self.confirm("Ist die Pumpe wieder AUS?", "Is the pump OFF again?")
+        notes.append("pump off: confirmed")
+
+    def jog(self, notes, joint, axis):
+        self.guard()
+        if not self.read(f"in:{12 + joint}"):
+            raise Fail(f"Endschalterkette {axis} offen (INPUT{12 + joint} LOW) / {axis} limit chain open")
+        say("?", f"{axis}-Achse {JOG_DIST:g} mm mit {JOG_VEL:g} mm/s verfahren (nicht referenziert). "
+                 f"Richtung wählen - nur wenn in dieser Richtung Platz ist!",
+            f"Jog the {axis} axis {JOG_DIST:g} mm at {JOG_VEL:g} mm/s (not homed). "
+            f"Choose a direction - only if there is room that way!", YELLOW)
+        print(f"    {col('[+] plus  [-] minus  [n] nein/no  [s] überspringen/skip  [q] Ende/quit', DIM)}")
+        while True:
+            k = self.keys.get(None)
+            if k in ("+", "-"):
+                break
+            if k in ("n", "s"):
+                raise Skip()
+            if k in ("q", ""):
+                raise Quit()
+        sign = 1 if k == "+" else -1
+        self.manual_mode()
+        self.cmd.teleop_enable(0)  # joint jog (works homed and unhomed)
+        self.cmd.wait_complete(2)
+        fb = f"hal:joint.{joint}.pos-fb"
+        start = self.read(fb)
+        target = sign * JOG_DIST
+        try:
+            # incremental jog: direction from the sign of the velocity, increment positive
+            self.cmd.jog(self.cnc.JOG_INCREMENT, True, joint, sign * JOG_VEL, JOG_DIST)
+            self.poll(f"{axis} fährt {target:+g} mm", f"{axis} moving {target:+g} mm",
+                      lambda: abs(self.read(fb) - start - target) < 0.01,
+                      lambda: f"{self.read(fb) - start:+.3f} mm",
+                      timeout=JOG_DIST / JOG_VEL + 3, guard=self.guard, any_key_stops=True)
+        except Exception:
+            self.safe_stop()
+            raise
+        moved = self.read(fb) - start
+        notes.append(f"{axis} step generator {moved:+.3f} mm")
+        self.confirm(f"Hat sich die {axis}-Achse sichtbar um ca. {target:+g} mm bewegt?",
+                     f"Did the {axis} axis visibly move about {target:+g} mm?")
+        notes.append(f"{axis} motion: confirmed")
+
+    def check_jog_x(self, notes):
+        self.jog(notes, 0, "X")
+
+    def check_jog_z(self, notes):
+        self.jog(notes, 1, "Z")
+
+    def check_spindle(self, notes):
+        self.guard()
+        if not self.ask(f"Spindel {SPINDLE_RPM} U/min rechts für {SPINDLE_SECS:g} s einschalten? Futter gespannt "
+                        f"bzw. leer, Schlüssel abgezogen, Tür zu?",
+                        f"Run the spindle {SPINDLE_RPM} rpm forward for {SPINDLE_SECS:g} s? Chuck clamped or "
+                        f"empty, chuck key removed, door closed?"):
+            raise Skip()
+        self.manual_mode()
+        cnt = f"{self.board}.encoder.00.rawcounts"
+        try:
+            self.cmd.spindle(self.cnc.SPINDLE_FORWARD, SPINDLE_RPM, 0)
+            time.sleep(1.0)  # ramp up
+            self.guard()
+            c0, t0 = hal_get(cnt), time.time()
+            self.poll(f"Spindel läuft ({SPINDLE_SECS:g} s)", f"Spindle running ({SPINDLE_SECS:g} s)",
+                      lambda: time.time() - t0 >= SPINDLE_SECS,
+                      lambda: f"{(hal_get(cnt) - c0) / max(time.time() - t0, 0.1) * 60:6.0f} U/min/rpm",
+                      timeout=SPINDLE_SECS + 2, guard=self.guard, any_key_stops=True)
+            rpm = (hal_get(cnt) - c0) / (time.time() - t0) * 60  # ENCODER_SCALE 1: one count per revolution
+        finally:
+            self.cmd.spindle(self.cnc.SPINDLE_OFF, 0)
+        notes.append(f"spindle encoder {rpm:.0f} rpm (command {SPINDLE_RPM})")
+        say("i", f"Gemessen am Spindelgeber: {rpm:.0f} U/min (Soll {SPINDLE_RPM})",
+            f"Measured at the spindle encoder: {rpm:.0f} rpm (command {SPINDLE_RPM})")
+        if abs(rpm) < 0.5 * SPINDLE_RPM or abs(rpm) > 1.5 * SPINDLE_RPM:
+            say("!", "Drehzahl weicht stark ab: Riemenstufe auf dem Bildschirm / BELTn_SCALE prüfen.",
+                "Speed far off: check the belt step on the screen / BELTn_SCALE.", YELLOW)
+            notes.append("speed outside 50..150 % of command")
+        self.confirm("Hat sich die Spindel RECHTS herum gedreht und steht sie jetzt?",
+                     "Did the spindle turn FORWARD and has it stopped now?")
+        notes.append("spindle: confirmed")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Selbsttest / self check, EMCO PC Turn 50 / 7I76EU.")
+    ap.add_argument("--ini", default=DEFAULT_INI, help="machine INI (default: %(default)s)")
+    ap.add_argument("--only", help="comma separated check names, e.g. estop,door,spindle")
+    ap.add_argument("--timeout", type=float, default=60, help="seconds per operator action before FAIL (default 60)")
+    ap.add_argument("--list", action="store_true", help="list the checks and exit")
+    args = ap.parse_args()
+
+    all_checks = checks()
+    if args.list:
+        for name, (de, en), _, _, needs in all_checks:
+            req = f"  [needs: {', '.join(needs)}]" if needs else ""
+            print(f"{name:10s} {de}\n{'':10s} {en}{req}")
+        return 0
+    if args.only:
+        want = [s.strip() for s in args.only.split(",")]
+        unknown = set(want) - {c[0] for c in all_checks}
+        if unknown:
+            print(f"unbekannt / unknown: {', '.join(sorted(unknown))}  (--list)")
+            return 2
+        all_checks = [c for c in all_checks if c[0] in want]
+
+    board = ini_value(args.ini, "HOSTMOT2", "BOARD") if os.path.exists(args.ini) else None
+    if not board:
+        print(f"kein / no [HOSTMOT2]BOARD in {args.ini}: nur für die echte Maschine / real machine config only")
+        return 2
+    hal_connect()
+
+    print(col("EMCO PC Turn 50 - 7I76EU Selbsttest / self check", BOLD))
+    print("Eingänge werden nur gelesen. Schalten und Verfahren nur nach Rückfrage und nach bestandenem NOT-AUS- und "
+          "Türtest.")
+    print(col("Inputs are only read. Switching and moving only after asking, and only after the E-stop and door "
+              "checks passed.", DIM))
+    print()
+
+    results, passed = [], set()
+    with Keys() as keys:
+        ck = Checker(args.ini, board, keys, args.timeout)
+        try:
+            for name, (de, en), kind, body, needs in all_checks:
+                print(col(f"[{name}] {de}", BOLD))
+                print(f"  {col(en, DIM)}")
+                notes, status = [], "PASS"
+                try:
+                    missing = [n for n in needs if n not in passed]
+                    if missing:
+                        raise Blocked(f"erst / first: {', '.join(missing)} (--only {','.join(missing + [name])})")
+                    if kind == "func":
+                        getattr(ck, body)(notes)
+                    else:
+                        for a in body:
+                            r = ck.run_action(a)
+                            if r and a[0] != "show":
+                                print(f"    {col('ok', GREEN)} {r}")
+                            if r:
+                                notes.append(r)
+                        if len(body) == 1 and body[0][0] == "show":
+                            status = "INFO"
+                except Skip:
+                    status = "SKIP"
+                except Blocked as e:
+                    status = "BLOCKED"
+                    notes.append(str(e))
+                except Fail as e:
+                    status = "FAIL"
+                    notes.append(str(e))
+                except (KeyError, RuntimeError) as e:
+                    status = "FAIL"
+                    notes.append(f"HAL: {e}")
+                if status in ("PASS",):
+                    passed.add(name)
+                c = {"PASS": GREEN, "FAIL": RED}.get(status, YELLOW)
+                why = f"  ({notes[-1]})" if status in ("FAIL", "BLOCKED") else ""
+                print(f"  => {col(status, c)}{why}\n")
+                results.append((name, en, status, notes))
+                if name == "network" and status == "FAIL":
+                    print(col("Ohne Netzwerk/Karte kein weiterer Test. / No further checks without network/card.\n", RED))
+                    break
+        except Quit:
+            print(col("\nabgebrochen / stopped by operator\n", YELLOW))
+        except KeyboardInterrupt:
+            print(col("\nCtrl+C - gestoppt / stopped\n", YELLOW))
+        finally:
+            ck.finish()
+
+    stamp = datetime.datetime.now()
+    lines = [f"EMCO PC Turn 50 self check {stamp:%Y-%m-%d %H:%M:%S}, board {board}"]
+    for name, en, status, notes in results:
+        lines.append(f"{status:7s} {name:10s} {en}")
+        lines += [f"                   {n}" for n in notes]
+    print(col("Ergebnis / summary", BOLD))
+    for name, en, status, _ in results:
+        c = {"PASS": GREEN, "FAIL": RED}.get(status, YELLOW)
+        print(f"  {col(f'{status:7s}', c)} {name:10s} {en}")
+    log = os.path.expanduser(f"~/emco-selfcheck-{stamp:%Y%m%d-%H%M%S}.log")
+    try:
+        with open(log, "w") as f:
+            f.write("\n".join(lines) + "\n")
+        print(f"\nProtokoll / log: {log}")
+    except OSError as e:
+        print(f"\nProtokoll nicht geschrieben / log not written: {e}")
+    return 1 if any(r[2] in ("FAIL",) for r in results) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

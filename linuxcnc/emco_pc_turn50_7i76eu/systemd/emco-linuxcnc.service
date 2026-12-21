@@ -17,6 +17,9 @@ Type=simple
 Environment=LINUXCNC_INI=%h/linuxcnc/configs/emco_pc_turn50_7i76eu/emco_pc_turn50_7i76eu.ini
 EnvironmentFile=-%h/.config/emco-pc-turn50/linuxcnc.env
 WorkingDirectory=%h/linuxcnc/configs/emco_pc_turn50_7i76eu
+# at login the Mesa port may not be up yet: wait up to 60 s for the 7I76EU ([HOSTMOT2]IPADDR; sim.ini: no wait)
+ExecStartPre=%h/linuxcnc/configs/emco_pc_turn50_7i76eu/bin/emco-wait-card ${LINUXCNC_INI} 60
+TimeoutStartSec=90
 ExecStart=/usr/bin/linuxcnc ${LINUXCNC_INI}
 Restart=no
 # SIGTERM only to the linuxcnc script: it shuts HAL and realtime down in order; leftovers are killed after the timeout
