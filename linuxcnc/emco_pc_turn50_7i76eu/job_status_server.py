@@ -6,6 +6,8 @@
 Serves these URLs and nothing else:
     GET  /             status page (refreshes itself once per second)
     GET  /api/status   the same data as JSON
+    GET  /camera.mjpg  live picture of a USB camera (MJPEG stream), 404 without camera (--camera)
+    GET  /camera.jpg   one picture of it
     POST /api/estop    only with --allow-estop: puts LinuxCNC into E-STOP
 
 Status is only READ: linuxcnc.stat() and a few HAL pin values. The error channel is never
@@ -27,9 +29,12 @@ made-up values without LinuxCNC (for trying the page).
 There is no login: only bind it to a network you trust (--host 127.0.0.1 = this PC only).
 """
 import argparse
+import glob
 import json
 import math
 import os
+import re
+import subprocess
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -51,6 +56,164 @@ HAL_PINS = {
     'turret_station': 'emco-turret.0.station',
 }
 
+CAMERA_MAX_CLIENTS = 4
+CAMERA_IDLE_STOP = 10.0      # s without viewers before ffmpeg is stopped
+
+
+class Camera:
+    """USB camera as MJPEG, shared by all viewers. ffmpeg runs only while somebody watches.
+
+    setting: 'auto' (first USB camera, re-checked every few seconds, so plugging one in later works),
+    'off', or a device path. Cameras that deliver MJPEG are passed through without re-encoding; others
+    are encoded to MJPEG by ffmpeg. ffmpeg runs at nice 19, the realtime threads of LinuxCNC are not
+    affected by it.
+    """
+
+    def __init__(self, setting, size, fps):
+        self.setting, self.size, self.fps = setting, size, fps
+        self._dev, self._dev_checked = None, 0.0
+        self._cond = threading.Condition()
+        self._frame, self._seq = None, 0
+        self._clients, self._last_client = 0, 0.0
+        self._thread = None
+        self.error = ''
+
+    # -- device
+    def device(self):
+        if self.setting == 'off':
+            return None
+        now = time.time()
+        if now - self._dev_checked < 3.0:
+            return self._dev
+        self._dev_checked = now
+        if self.setting != 'auto':
+            self._dev = self.setting if os.path.exists(self.setting) else None
+            return self._dev
+        dev = None
+        by_id = sorted(glob.glob('/dev/v4l/by-id/*-video-index0'))
+        if by_id:
+            dev = by_id[0]
+        else:
+            for d in sorted(glob.glob('/dev/video*'), key=lambda p: int(re.sub(r'\D', '', p) or 0)):
+                try:
+                    caps = subprocess.run(['v4l2-ctl', '-d', d, '-D'], capture_output=True, text=True,
+                                          timeout=3).stdout
+                except Exception:
+                    continue
+                # "Device Caps" lists what this node does; metadata nodes lack "Video Capture"
+                if 'Video Capture' in caps.split('Device Caps', 1)[-1]:
+                    dev = d
+                    break
+        self._dev = dev
+        return dev
+
+    def available(self):
+        return self.device() is not None
+
+    # -- capture
+    def _cmd(self, dev, passthrough):
+        cmd = ['nice', '-n', '19', 'ffmpeg', '-hide_banner', '-loglevel', 'error', '-nostdin', '-f', 'v4l2']
+        if passthrough:
+            cmd += ['-input_format', 'mjpeg', '-video_size', self.size, '-framerate', str(self.fps),
+                    '-i', dev, '-c:v', 'copy']
+        else:
+            w = self.size.split('x')[0]
+            cmd += ['-i', dev, '-vf', "scale='min(%s,iw)':-2" % w, '-r', str(self.fps),
+                    '-c:v', 'mjpeg', '-q:v', '8']
+        return cmd + ['-f', 'mjpeg', 'pipe:1']
+
+    def _run(self):
+        passthrough = True
+        while True:
+            with self._cond:
+                idle = self._clients == 0 and time.time() - self._last_client > CAMERA_IDLE_STOP
+                if idle:
+                    self._thread, self._frame = None, None
+                    return
+            dev = self.device()
+            if dev is None:
+                self.error = 'no camera'
+                time.sleep(2.0)
+                continue
+            got = 0
+            try:
+                proc = subprocess.Popen(self._cmd(dev, passthrough), stdout=subprocess.PIPE,
+                                        stderr=subprocess.PIPE)
+            except OSError as e:
+                self.error = 'ffmpeg: %s' % e
+                time.sleep(5.0)
+                continue
+            buf = b''
+            try:
+                while True:
+                    chunk = proc.stdout.read1(65536)
+                    if not chunk:
+                        break
+                    buf += chunk
+                    while True:       # split the stream into JPEGs: FFD8 ... FFD9
+                        s = buf.find(b'\xff\xd8')
+                        if s < 0:
+                            buf = b''
+                            break
+                        e = buf.find(b'\xff\xd9', s + 2)
+                        if e < 0:
+                            buf = buf[s:]
+                            break
+                        with self._cond:
+                            self._frame = buf[s:e + 2]
+                            self._seq += 1
+                            self._cond.notify_all()
+                        got += 1
+                        buf = buf[e + 2:]
+                    if len(buf) > 8 << 20:   # garbage, start over
+                        buf = b''
+                    with self._cond:
+                        if self._clients == 0 and time.time() - self._last_client > CAMERA_IDLE_STOP:
+                            break
+            finally:
+                proc.kill()
+                err = proc.stderr.read().decode(errors='replace').strip()
+                proc.wait()
+            if got:
+                self.error = ''
+            else:
+                self.error = err.splitlines()[-1] if err else 'no picture from %s' % dev
+                if passthrough:
+                    _log('camera %s: no MJPEG (%s), encoding with ffmpeg instead' % (dev, self.error))
+                    passthrough = False
+                    continue
+                self._dev_checked = 0.0     # look for the device again
+                time.sleep(3.0)
+
+    def _ensure(self):
+        if self._thread is None:
+            self._thread = threading.Thread(target=self._run, daemon=True)
+            self._thread.start()
+
+    def frames(self, single=False):
+        """Yields JPEG frames for one viewer. Raises RuntimeError when full or without camera."""
+        with self._cond:
+            if self._clients >= CAMERA_MAX_CLIENTS:
+                raise RuntimeError('too many viewers')
+            self._clients += 1
+            self._ensure()
+        try:
+            seq = -1 if single else self._seq
+            while True:
+                with self._cond:
+                    if not self._cond.wait_for(lambda: self._frame is not None and self._seq != seq, timeout=10.0):
+                        return
+                    frame, seq = self._frame, self._seq
+                yield frame
+                if single:
+                    return
+        finally:
+            with self._cond:
+                self._clients -= 1
+                self._last_client = time.time()
+
+
+_camera = None
 _snapshot = {'online': False, 'message': 'starting'}
 _lock = threading.Lock()
 _estop_lock = threading.Lock()
@@ -142,6 +305,27 @@ class _RunTimer:
 
 # ------------------------------------------------------------------ LinuxCNC poller
 def _poll_linuxcnc(interval):
+    """Never ends. Any error (LinuxCNC not running, stopping or restarting: linuxcnc.error, or the
+    SystemError stat.poll() raises when the status buffer goes away under it) marks the page offline and
+    starts again with a fresh linuxcnc.stat(), so the page follows LinuxCNC restarts."""
+    last_msg = None
+    while True:
+        try:
+            _poll_linuxcnc_session(interval)
+        except Exception as e:
+            msg = 'LinuxCNC not running (%s)' % (e or type(e).__name__)
+            if msg != last_msg:
+                _log(msg)
+                last_msg = msg
+            with _lock:
+                _snapshot.clear()
+                _snapshot.update({'online': False, 'message': msg, 'time': time.time()})
+            time.sleep(max(interval, 2.0))
+        else:
+            last_msg = None
+
+
+def _poll_linuxcnc_session(interval):
     stat = linuxcnc.stat()
     lines = _LineCounter()
     timer = _RunTimer()
@@ -151,16 +335,7 @@ def _poll_linuxcnc(interval):
     interp = {linuxcnc.INTERP_IDLE: 'IDLE', linuxcnc.INTERP_READING: 'RUNNING',
               linuxcnc.INTERP_PAUSED: 'PAUSED', linuxcnc.INTERP_WAITING: 'RUNNING'}
     while True:
-        try:
-            stat.poll()
-        except linuxcnc.error as e:
-            with _lock:
-                _snapshot.clear()
-                _snapshot.update({'online': False, 'message': 'LinuxCNC not running (%s)' % e,
-                                  'time': time.time()})
-            timer.update(False)
-            time.sleep(max(interval, 2.0))
-            continue
+        stat.poll()     # errors go to _poll_linuxcnc, which starts a new session
 
         in_auto = stat.task_mode == linuxcnc.MODE_AUTO
         running = in_auto and stat.interp_state != linuxcnc.INTERP_IDLE
@@ -279,6 +454,8 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;font-family:"JetBrains Mono",
 #stop:active{background:#B62324}#stop:disabled{opacity:.5;cursor:default}
 #stopnote{flex:1;min-width:220px}#stopmsg{font-weight:600;margin-top:6px}
 #offline{display:none}.off #offline{display:block}.off .live{opacity:.35}
+#camcard{display:none}.cam #camcard{display:block}
+#cam{display:block;width:100%;border-radius:8px;background:#000;aspect-ratio:16/9;object-fit:contain}
 </style></head><body>
 <header><h1>PC Turn 50 · job status</h1>
 <span id="p-state" class="pill">–</span><span id="p-machine" class="pill">–</span><span id="p-homed" class="pill">–</span></header>
@@ -293,6 +470,7 @@ coolant off. Not a safety E-stop: in an emergency use the red E-stop button on t
 <div class="bar"><div id="bar"></div></div>
 <div class="muted"><span id="pct">–</span> · line <span id="line">–</span> · run <span id="runtime">–</span> · parts <span id="parts">–</span></div>
 </section>
+<section id="camcard" class="card wide"><h2>CAMERA</h2><img id="cam" alt="camera"><div id="cammsg" class="muted"></div></section>
 <section class="card live"><h2>POSITION</h2><dl>
 <dt>X <span id="xmode"></span></dt><dd id="x">–</dd><dt>Z</dt><dd id="z">–</dd><dt>Velocity</dt><dd id="vel">–</dd></dl></section>
 <section class="card live"><h2>SPINDLE</h2><dl>
@@ -308,12 +486,29 @@ const num=(v,d=3)=>v==null?'–':Number(v).toFixed(d);
 const pct=v=>v==null?'–':Math.round(v*100)+' %';
 const yn=v=>v==null?'–':(v?'yes':'no');
 const hms=s=>{if(s==null)return'–';s=Math.floor(s);return[s/3600|0,(s/60|0)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':')};
+// camera: stream only while the camera exists and the page is visible; retry after errors
+let camOn=false,camRetry=null;
+function camera(avail){
+  const want=avail&&!document.hidden;
+  document.body.classList.toggle('cam',avail);
+  if(want===camOn)return;
+  camOn=want;const img=$('cam');
+  if(want){img.src='camera.mjpg?'+Date.now();$('cammsg').textContent=''}
+  else{img.removeAttribute('src')}
+}
+$('cam').addEventListener('error',()=>{
+  if(!camOn)return;$('cammsg').textContent='no picture – retrying';camOn=false;
+  clearTimeout(camRetry);camRetry=setTimeout(()=>camera(document.body.classList.contains('cam')),3000);
+});
+$('cam').addEventListener('load',()=>{$('cammsg').textContent=''});
+document.addEventListener('visibilitychange',()=>camera(document.body.classList.contains('cam')));
 function pill(el,text,cls){el.textContent=text;el.className='pill '+(cls||'')}
 async function tick(){
   let d;
   try{d=await (await fetch('api/status',{cache:'no-store'})).json()}catch(e){d={online:false,message:'web server not reachable'}}
   document.body.classList.toggle('off',!d.online);
   document.body.classList.toggle('estop',!!d.estop_enabled);
+  camera(!!d.camera);
   if(!d.online){$('msg').textContent=d.message||'';pill($('p-state'),'OFFLINE','err');pill($('p-machine'),'–');pill($('p-homed'),'–');return}
   pill($('p-state'),d.state+(d.demo?' (demo)':''),{RUNNING:'ok',PAUSED:'warn'}[d.state]||'');
   pill($('p-machine'),'MACHINE '+d.machine,{ON:'ok','E-STOP':'err'}[d.machine]||'');
@@ -366,12 +561,54 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, PAGE, 'text/html; charset=utf-8')
         elif path == '/api/status':
             with _lock:
-                body = json.dumps(_snapshot)
-            self._send(200, body, 'application/json')
+                data = dict(_snapshot)
+            data['camera'] = bool(_camera and _camera.available())
+            self._send(200, json.dumps(data), 'application/json')
+        elif path in ('/camera.mjpg', '/camera.jpg'):
+            self._camera(single=path.endswith('.jpg'))
         else:
             self._send(404, 'not found\n', 'text/plain; charset=utf-8')
 
     do_HEAD = do_GET
+
+    def _camera(self, single):
+        if not (_camera and _camera.available()):
+            return self._send(404, 'no camera\n', 'text/plain; charset=utf-8')
+        if self.command == 'HEAD':
+            return self._send(200, '', 'image/jpeg' if single else 'multipart/x-mixed-replace; boundary=frame')
+        try:
+            frames = _camera.frames(single)
+            first = next(frames, None)
+        except RuntimeError as e:
+            return self._send(503, '%s\n' % e, 'text/plain; charset=utf-8')
+        if first is None:
+            return self._send(503, 'no picture: %s\n' % (_camera.error or 'camera not ready'),
+                              'text/plain; charset=utf-8')
+        try:
+            if single:
+                self.send_response(200)
+                self.send_header('Content-Type', 'image/jpeg')
+                self.send_header('Content-Length', str(len(first)))
+                self.send_header('Cache-Control', 'no-store')
+                self.end_headers()
+                self.wfile.write(first)
+                return
+            self.send_response(200)
+            self.send_header('Content-Type', 'multipart/x-mixed-replace; boundary=frame')
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('X-Content-Type-Options', 'nosniff')
+            self.end_headers()
+            frame = first
+            while frame is not None:
+                self.wfile.write(b'--frame\r\nContent-Type: image/jpeg\r\nContent-Length: %d\r\n\r\n' % len(frame))
+                self.wfile.write(frame)
+                self.wfile.write(b'\r\n')
+                self.wfile.flush()
+                frame = next(frames, None)
+        except (BrokenPipeError, ConnectionResetError, TimeoutError):
+            pass                       # viewer closed the page
+        finally:
+            frames.close()
 
     def _same_origin(self):
         """Browsers send Origin on POST; it must name this server. Non-browser clients may omit it."""
@@ -417,10 +654,15 @@ def main():
     ap.add_argument('--allow-estop', action='store_true',
                     help='show the STOP button and accept POST /api/estop (software stop, not a safety E-stop)')
     ap.add_argument('--demo', action='store_true', help='serve made-up values, no LinuxCNC needed')
+    ap.add_argument('--camera', default='auto',
+                    help='USB camera: auto (default, first camera, also when plugged in later), off, or a device path')
+    ap.add_argument('--camera-size', default='1280x720', help='camera picture size (default 1280x720)')
+    ap.add_argument('--camera-fps', type=int, default=10, help='camera frames per second (default 10)')
     args = ap.parse_args()
-    global _estop_enabled, _demo
+    global _estop_enabled, _demo, _camera
     _estop_enabled = args.allow_estop
     _demo = args.demo
+    _camera = Camera(args.camera, args.camera_size, args.camera_fps)
 
     if args.demo:
         target = _poll_demo

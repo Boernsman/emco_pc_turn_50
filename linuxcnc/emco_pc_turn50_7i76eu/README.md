@@ -109,7 +109,14 @@ check), so a foreign web page opened on the shop network cannot trigger it. With
 is hidden and the server is read-only (every method except GET/HEAD → 405). The options are set in
 `~/.config/emco-pc-turn50/job-status.env`.
 
-There is no login: anyone who can reach port 8080 can see the status and press STOP. Only serve it on a trusted
+**Camera:** with a USB camera on the PC, the page shows a CAMERA card with its live picture (`/camera.mjpg`, one
+picture: `/camera.jpg`). The camera is found automatically (`/dev/v4l/by-id`, then the first `/dev/video*` that can
+capture), also when it is plugged in while the server runs; without a camera the card is hidden. `ffmpeg` runs only
+while somebody watches (stopped 10 s after the last viewer, at most 4 viewers) and at nice 19. Cameras that deliver
+MJPEG are passed through without re-encoding, about 1 MB/s at 1280x720 and 10 fps; others are encoded by ffmpeg.
+Options in `job-status.env`: `--camera auto|off|/dev/videoN`, `--camera-size 1280x720`, `--camera-fps 10`.
+
+There is no login: anyone who can reach port 8080 can see the status, the camera picture and press STOP. Only serve it on a trusted
 shop network (the 7I76EU port has no gateway, so the page is served on the PC's normal network). `--host
 127.0.0.1` limits it to the PC itself, and `systemctl --user disable --now emco-job-status` turns it off. To try
 the page without LinuxCNC: `./job_status_server.py --demo --allow-estop`.
