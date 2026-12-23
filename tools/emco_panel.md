@@ -146,8 +146,8 @@ included here, only the behaviour needed for interoperability.
 
 ### Board
 
-N80C196KB16 (ROM-less), firmware EPROM D202 "Y4A023000 1.02", GAL D206 "Y4A023000 D206/V00", LT1080 (RS-232)
-and LTC485 (RS-485) next to the two 9-pin connectors (left RS-485, right RS-232).
+N80C196KB16 controller, LT1080 (RS-232) and LTC485 (RS-485) next to the two 9-pin connectors (left RS-485,
+right RS-232).
 
 | Right connector (RS-232) | LT1080 | Function |
 |---|---|---|
@@ -183,8 +183,6 @@ failed for that reason alone.
 1. LTC485 (pin 5 GND): pin 2 /RE (0 V = keyboard listens on RS-485), pin 3 DE.
 2. RS-485 with proper bias (about 680 Ω from A to +5 V and from B to GND, no 120 Ω termination on a short cable)
    or an adapter that drives both states (e.g. FTDI USB-RS485), then `tools/emco_x9a_rs485.py` again.
-3. Read EPROM D202 (e.g. XGecu T48): shows the bus line settings, how the interface is selected and when the
-   LT1080 is enabled. This is the definitive route.
 
 Earlier search (before the protocol was known): `tools/emco_x9a_probe.py`, an unattended search over RS-485 (same
 approach that found the USB panel's start command): per line setting likely ASCII/control commands, every single
