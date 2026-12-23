@@ -105,9 +105,9 @@ if ! printf '%s\n%s\n' "2.9.1" "$base" | sort -V -C; then
 fi
 
 # ---------------------------------------------------------------- 2. packages
-say "2/7 packages: mesaflash, linuxcnc-uspace-dev, screen fonts"
+say "2/7 packages: mesaflash, linuxcnc-uspace-dev, python3-serial (X9A000 keyboard), screen fonts"
 missing=()
-for p in mesaflash linuxcnc-uspace-dev ethtool; do
+for p in mesaflash linuxcnc-uspace-dev ethtool python3-serial; do
     dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q "install ok installed" || missing+=("$p")
 done
 if [ ${#missing[@]} -gt 0 ]; then

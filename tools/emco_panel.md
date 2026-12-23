@@ -81,11 +81,12 @@ The codes follow the matrix: row offset `08`, block 4 continues at `A8`; unused 
 The mapping assumes the keys were pressed row by row across all four blocks, which is the only order that
 fits the counts (11, 11, 8, 11, 8 keys per row). Spot-check a few keys before relying on it.
 
-# EMCO X9A000: the serial predecessor (open)
+# EMCO X9A000: the serial predecessor (works on RS-485)
 
 The X9A000 is the RS-232 / RS-485 version of the same machine keyboard. Its telegram protocol is known from
-EMCO's PC software (below), but the keyboard has not answered yet on either interface; this section records
-what was found and tested (2026-12-18), so nobody has to repeat it. Earlier attempts by others
+EMCO's PC software (below). **On RS-485 it works** (2026-12-23, section "RS-485 bus as observed"; driver:
+`emco_panel.py` with `[EMCO_PANEL]PANEL = rs485`); RS-232 has not answered yet. The tests below record what
+was tried before, so nobody has to repeat it. Earlier attempts by others
 (groups.io Emco-CNC-Users, LinuxCNC forum "Emco control panel X9A000 retrofit", 2019–2022) stalled at the
 same point: the panel only talks after WinNC's start sequence, which was never published. The one setting
 reported from a WinNC capture there is **9600 baud, 7 data bits, even parity**.
@@ -178,11 +179,60 @@ The lone `00` suggests the RS-485 line is not biased: cheap auto-direction modul
 rely on bias resistors for "1" and idle, which the PC-COM card provided. Every RS-485 test so far may have
 failed for that reason alone.
 
+### RS-485 bus as observed (2026-12-23)
+
+Found with the PC as bus master through a CH340 USB-RS-485 module (A/B as labelled on the module swapped; with
+the other polarity only the `00` artifacts above). The 2026-12-18 tests failed because the keyboard only talks
+when polled and the telegram length byte was counted differently.
+
+- **Line:** 250 000 baud, 8 data bits + 9th bit, 1 stop bit. The keyboard is a slave at **address `20`**: the
+  address byte has the 9th bit set, every other byte has it clear (on Linux mark/space parity; where that is
+  missing, even/odd parity chosen per byte gives the same bits). Its answers have the 9th bit clear and follow
+  about 10 µs after the last byte.
+- **Frames from the PC** (`20*` = address byte with 9th bit):
+
+  | Frame | Meaning | Answer |
+  |---|---|---|
+  | `20* FF` | sync | `20` |
+  | `20* 02` | poll | `20` when nothing is queued, else `FA` + one telegram |
+  | `20* N data… ck` | telegram to the keyboard | none (errors come with the next poll) |
+
+  A telegram to the keyboard is the RS-232 telegram without its `20` byte: N counts the bytes from N to ck,
+  ck = (`20` + N + data) mod 256. Init: `20* 05 FA 49 FA 5A`. Key table: `FA 4B n last` + n entries of 4 bytes
+  (key number, `00`, code high, code low), `last` = `45` on the final telegram. A telegram that takes longer
+  than about 80 ms after its address byte is refused with error `0E`; keep table telegrams short where the
+  9th bit is made by switching parity.
+- **Start:** init, then the complete key table. Only then are keys reported; the last table telegram is
+  answered with the version telegram `07 02 | 02 01 00 00` (2.1) and the current knob positions. A diagnostic
+  telegram `D` sent afterwards stops the key reports.
+- **Telegrams from the keyboard:** `[len] 20 [type lo] [type hi] data [ck]`; types `0214` key/knob code (2 bytes),
+  `0207` version, `0205` error (1 byte: `0E` timeout, `0F` checksum, `14` unknown command). The checksum
+  includes the leading `FA` for queued telegrams (keys, knobs, version) and excludes it for error telegrams.
+- **Codes:** a key reports the code from the key table on key-down; for codes `FF nn` key-up reports
+  `FF nn+80`, so table indices stay below `80`. **The key numbers are the codes of the USB panel** (table
+  "Key codes" above; SKIP 80, RESET 90, CYCLE START A1 …). The X9A000 has five softkeys `3B 78 3F 7A 33` plus
+  `3A` (^) and `3C` (>). The knobs are entries with key number `FE` (mode selector, code `FE 20`…`FE 2B`) and
+  `FD` (feed override, `FE 01`…`FE 17`; the knob never sends 02, 04, 06).
+- **NC keypad** (the X9A000's second field), key numbers by position (pins `key.nc-*` in `emco_panel.py`):
+
+  | Row | Keys (key number) |
+  |---|---|
+  | 1 | % 22 · / 68 · N 6E · G 67 · shift 5F |
+  | 2 | 7/X 60 · 8/Y 59 · 9/Z 65 · Q 61 · ÷/@ 62 |
+  | 3 | 4/I 5A · 5/J 1D · 6/K 1A · U 5E · \*/A 21 |
+  | 4 | 1/F 2B · 2/D 2C · 3/L 19 · P 6F · −/R 29 |
+  | 5 | ±/M 09 · 0/S 10 · ./T 0A · =/H 0C · +/LF 0E |
+  | edit | // 56 · delete (crossed box) 14 · alter (box, arrow) 50 · input (yellow) 13 |
+  | cursor | ← 53 · → 15 · ↑ 6C · ↓ 6B · page back 03 · page forward 05 |
+  | function | 1…n 37 · blank 6A · ⊖ 25 · arrow to bar 36 · eye 41 · diamond with bar 0B |
+
+- **Supply:** the keyboard dropped off the bus several times when its supply connector was moved; keys only
+  register with a stable supply.
+
 ### Next steps
 
-1. LTC485 (pin 5 GND): pin 2 /RE (0 V = keyboard listens on RS-485), pin 3 DE.
-2. RS-485 with proper bias (about 680 Ω from A to +5 V and from B to GND, no 120 Ω termination on a short cable)
-   or an adapter that drives both states (e.g. FTDI USB-RS485), then `tools/emco_x9a_rs485.py` again.
+1. RS-232: still silent; RS-485 is the working interface for LinuxCNC.
+2. One key (icon block, top left) did not register in the mapping run: check it.
 
 Earlier search (before the protocol was known): `tools/emco_x9a_probe.py`, an unattended search over RS-485 (same
 approach that found the USB panel's start command): per line setting likely ASCII/control commands, every single

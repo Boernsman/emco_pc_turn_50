@@ -1,4 +1,5 @@
-# EMCO X9B000 machine keyboard (Sinumerik 840D/810D style) on USB: keys, mode selector, feed override, LEDs.
+# EMCO machine keyboard (Sinumerik 840D/810D style): X9B000 on USB or X9A000 on RS-485 ([EMCO_PANEL]PANEL):
+# keys, mode selector, feed override, LEDs (USB only).
 # Component: emco_panel.py (pin list in its header), protocol: tools/emco_panel.md in the repository.
 # Loaded as a [HAL]HALFILE after halui (real and sim config). Without the panel everything stays idle
 # (emco-panel.connected = 0); plugging it in later is picked up within a second.
