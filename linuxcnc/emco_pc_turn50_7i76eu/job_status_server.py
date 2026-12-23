@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Job status web page (plus an optional software stop) for the EMCO PC Turn 50 LinuxCNC config.
 
-    ./job_status_server.py [--host 0.0.0.0] [--port 8080] [--interval 0.5] [--allow-estop] [--demo]
+    ./job_status_server.py [--host 0.0.0.0] [--port 8080] [--interval 0.5] [--allow-estop] [--allow-upload] [--demo]
 
 Serves these URLs and nothing else:
     GET  /             status page (refreshes itself once per second)
@@ -9,6 +9,10 @@ Serves these URLs and nothing else:
     GET  /camera.mjpg  live picture of a USB camera (MJPEG stream), 404 without camera (--camera)
     GET  /camera.jpg   one picture of it
     POST /api/estop    only with --allow-estop: puts LinuxCNC into E-STOP
+    GET  /api/files    only with --allow-upload: the G-code files in --nc-dir, newest first
+    POST /api/upload?name=<file>[&overwrite=1]   only with --allow-upload: stores the request body as <file> in
+                       --nc-dir (.ngc .nc .tap .gcode, max 20 MB, no paths, existing files only with
+                       overwrite=1). Never loads or starts a program; every upload is logged.
 
 Status is only READ: linuxcnc.stat() and a few HAL pin values. The error channel is never
 opened (reading it would take messages away from the GUI).
@@ -36,6 +40,7 @@ import os
 import re
 import subprocess
 import threading
+import urllib.parse
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -219,6 +224,36 @@ _lock = threading.Lock()
 _estop_lock = threading.Lock()
 _estop_enabled = False
 _demo = False
+_upload_dir = None           # --allow-upload: G-code files may be sent to this directory (nc_files)
+UPLOAD_EXT = ('.ngc', '.nc', '.tap', '.gcode')
+UPLOAD_MAX = 20 * 1024 * 1024
+_upload_lock = threading.Lock()
+
+
+def _safe_name(name):
+    """file name for an upload, or None: no directories, no hidden files, G-code extensions only"""
+    name = (name or '').strip()
+    if not name or '/' in name or '\\' in name or name.startswith('.') or len(name) > 100:
+        return None
+    if not re.fullmatch(r'[A-Za-z0-9._ ()+-]+', name):
+        return None
+    if not name.lower().endswith(UPLOAD_EXT):
+        return None
+    return name
+
+
+def _list_jobs(limit=50):
+    out = []
+    try:
+        with os.scandir(_upload_dir) as it:
+            for e in it:
+                if e.is_file() and not e.name.startswith('.') and e.name.lower().endswith(UPLOAD_EXT):
+                    st = e.stat()
+                    out.append({'name': e.name, 'size': st.st_size, 'mtime': st.st_mtime})
+    except OSError:
+        pass
+    out.sort(key=lambda f: f['mtime'], reverse=True)
+    return out[:limit]
 
 
 def _log(msg):
@@ -455,6 +490,13 @@ dt{color:var(--muted)}dd{margin:0;text-align:right;font-family:"JetBrains Mono",
 #stopnote{flex:1;min-width:220px}#stopmsg{font-weight:600;margin-top:6px}
 #offline{display:none}.off #offline{display:block}.off .live{opacity:.35}
 #camcard{display:none}.cam #camcard{display:block}
+#jobcard{display:none}.upload #jobcard{display:block}
+#drop{border:2px dashed var(--border);border-radius:10px;padding:18px;text-align:center;color:var(--muted);cursor:pointer}
+#drop.over{border-color:var(--accent);color:var(--text)}
+#jobmsg{font-weight:600;margin:8px 0 4px;min-height:1.2em}
+#jobs{list-style:none;margin:6px 0 0;padding:0;max-height:220px;overflow:auto}
+#jobs li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid var(--border);font-size:13px}
+#jobs li span:last-child{color:var(--muted);white-space:nowrap}
 #cam{display:block;width:100%;border-radius:8px;background:#000;aspect-ratio:16/9;object-fit:contain}
 </style></head><body>
 <header><h1>PC Turn 50 · job status</h1>
@@ -470,6 +512,11 @@ coolant off. Not a safety E-stop: in an emergency use the red E-stop button on t
 <div class="bar"><div id="bar"></div></div>
 <div class="muted"><span id="pct">–</span> · line <span id="line">–</span> · run <span id="runtime">–</span> · parts <span id="parts">–</span></div>
 </section>
+<section id="jobcard" class="card wide"><h2>SEND JOB</h2>
+<div id="drop">Drop a G-code file here or <u>choose one</u> (.ngc .nc .tap .gcode)<input id="file" type="file" accept=".ngc,.nc,.tap,.gcode" hidden multiple></div>
+<div id="jobmsg"></div>
+<div class="muted">The file is stored in nc_files on the lathe PC; open it at the machine (Files). Nothing is loaded or started from here.</div>
+<ul id="jobs"></ul></section>
 <section id="camcard" class="card wide"><h2>CAMERA</h2><img id="cam" alt="camera"><div id="cammsg" class="muted"></div></section>
 <section class="card live"><h2>POSITION</h2><dl>
 <dt>X <span id="xmode"></span></dt><dd id="x">–</dd><dt>Z</dt><dd id="z">–</dd><dt>Velocity</dt><dd id="vel">–</dd></dl></section>
@@ -509,6 +556,8 @@ async function tick(){
   document.body.classList.toggle('off',!d.online);
   document.body.classList.toggle('estop',!!d.estop_enabled);
   camera(!!d.camera);
+  if(!!d.upload_enabled!==document.body.classList.contains('upload')){
+    document.body.classList.toggle('upload',!!d.upload_enabled);if(d.upload_enabled)jobs();}
   if(!d.online){$('msg').textContent=d.message||'';pill($('p-state'),'OFFLINE','err');pill($('p-machine'),'–');pill($('p-homed'),'–');return}
   pill($('p-state'),d.state+(d.demo?' (demo)':''),{RUNNING:'ok',PAUSED:'warn'}[d.state]||'');
   pill($('p-machine'),'MACHINE '+d.machine,{ON:'ok','E-STOP':'err'}[d.machine]||'');
@@ -536,6 +585,35 @@ $('stop').addEventListener('click',async()=>{
   }catch(e){$('stopmsg').textContent='✘ not sent: web server not reachable – use the E-stop on the machine'}
   b.disabled=false;tick();
 });
+// ---- job upload (only with --allow-upload)
+const fmtSize=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' kB':(n/1048576).toFixed(1)+' MB';
+async function jobs(){
+  try{const d=await (await fetch('api/files',{cache:'no-store'})).json();
+    $('jobs').innerHTML='';
+    for(const f of d.files){const li=document.createElement('li');const a=document.createElement('span');a.textContent=f.name;
+      const b=document.createElement('span');b.textContent=fmtSize(f.size)+' \u00b7 '+new Date(f.mtime*1000).toLocaleString();
+      li.append(a,b);$('jobs').append(li);}
+  }catch(e){}
+}
+async function send(file,overwrite){
+  const r=await fetch('api/upload?name='+encodeURIComponent(file.name)+(overwrite?'&overwrite=1':''),
+    {method:'POST',headers:{'Content-Type':'application/octet-stream','X-Requested-With':'emco-job-status'},body:file,cache:'no-store'});
+  const d=await r.json();
+  if(r.status===409&&!overwrite){
+    if(confirm(file.name+' already exists on the lathe. Replace it?'))return send(file,true);
+    return '\u2718 '+file.name+' not sent (exists)';}
+  return (r.ok?'\u2714 ':'\u2718 ')+d.message;
+}
+async function upload(files){
+  for(const f of files){$('jobmsg').textContent='sending '+f.name+' \u2026';
+    try{$('jobmsg').textContent=await send(f,false)}catch(e){$('jobmsg').textContent='\u2718 not sent: web server not reachable'}}
+  jobs();
+}
+$('drop').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',e=>{upload([...e.target.files]);e.target.value=''});
+for(const ev of ['dragenter','dragover'])$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('over')});
+for(const ev of ['dragleave','drop'])$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('over')});
+$('drop').addEventListener('drop',e=>upload([...e.dataTransfer.files]));
 tick();setInterval(tick,1000);
 </script></body></html>
 """
@@ -563,7 +641,10 @@ class Handler(BaseHTTPRequestHandler):
             with _lock:
                 data = dict(_snapshot)
             data['camera'] = bool(_camera and _camera.available())
+            data['upload_enabled'] = _upload_dir is not None
             self._send(200, json.dumps(data), 'application/json')
+        elif path == '/api/files' and _upload_dir is not None:
+            self._send(200, json.dumps({'dir': _upload_dir, 'files': _list_jobs()}), 'application/json')
         elif path in ('/camera.mjpg', '/camera.jpg'):
             self._camera(single=path.endswith('.jpg'))
         else:
@@ -620,6 +701,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = self.path.split('?', 1)[0]
+        if path == '/api/upload' and _upload_dir is not None:
+            return self._upload()
         if path != '/api/estop' or not _estop_enabled:
             return self._not_allowed()
         client = self.client_address[0]
@@ -634,9 +717,58 @@ class Handler(BaseHTTPRequestHandler):
         _log('E-STOP requested from %s: %s' % (client, msg))
         self._send(200 if ok else 500, json.dumps({'ok': ok, 'message': msg}), 'application/json')
 
+    def _upload(self):
+        """POST /api/upload?name=<file>[&overwrite=1], body = the file. Only stores it in nc_files:
+        nothing is loaded or started; the operator opens the program at the machine."""
+        client = self.client_address[0]
+        reply = lambda code, ok, msg, **kw: self._send(code, json.dumps(dict(ok=ok, message=msg, **kw)), 'application/json')
+        # a custom header cannot be sent cross-site without a CORS preflight, which this server never grants
+        if self.headers.get('X-Requested-With') != 'emco-job-status' or not self._same_origin():
+            _log('upload from %s refused (cross-site)' % client)
+            return reply(403, False, 'refused')
+        query = urllib.parse.parse_qs(self.path.split('?', 1)[1] if '?' in self.path else '')
+        name = _safe_name(query.get('name', [''])[0])
+        if name is None:
+            return reply(400, False, 'file name not allowed (letters, digits, . _ - ( ) + and space; %s)'
+                         % ' '.join(UPLOAD_EXT))
+        try:
+            length = int(self.headers.get('Content-Length') or -1)
+        except ValueError:
+            length = -1
+        if length < 0:
+            return reply(411, False, 'length missing')
+        if length > UPLOAD_MAX:
+            return reply(413, False, 'file larger than %d MB' % (UPLOAD_MAX // 1048576))
+        overwrite = query.get('overwrite', ['0'])[0] == '1'
+        target = os.path.join(_upload_dir, name)
+        with _upload_lock:
+            if os.path.exists(target) and not overwrite:
+                self.rfile.read(length)
+                return reply(409, False, '%s exists' % name, exists=True)
+            tmp = os.path.join(_upload_dir, '.upload-%d.tmp' % threading.get_ident())
+            try:
+                with open(tmp, 'wb') as f:
+                    left = length
+                    while left > 0:
+                        chunk = self.rfile.read(min(left, 65536))
+                        if not chunk:
+                            raise OSError('connection closed')
+                        f.write(chunk)
+                        left -= len(chunk)
+                os.replace(tmp, target)
+            except OSError as e:
+                try:
+                    os.remove(tmp)
+                except OSError:
+                    pass
+                _log('upload of %s from %s failed: %s' % (name, client, e))
+                return reply(500, False, 'not stored: %s' % e)
+        _log('job %s (%d bytes) uploaded from %s%s' % (name, length, client, ', replaced' if overwrite else ''))
+        return reply(200, True, '%s stored in %s' % (name, _upload_dir))
+
     def _not_allowed(self):
         self.send_response(405)
-        self.send_header('Allow', 'GET, HEAD, POST' if _estop_enabled else 'GET, HEAD')
+        self.send_header('Allow', 'GET, HEAD, POST' if (_estop_enabled or _upload_dir) else 'GET, HEAD')
         self.send_header('Content-Length', '0')
         self.end_headers()
 
@@ -654,13 +786,20 @@ def main():
     ap.add_argument('--allow-estop', action='store_true',
                     help='show the STOP button and accept POST /api/estop (software stop, not a safety E-stop)')
     ap.add_argument('--demo', action='store_true', help='serve made-up values, no LinuxCNC needed')
+    ap.add_argument('--allow-upload', action='store_true',
+                    help='accept G-code uploads into --nc-dir (only stored, never loaded or started)')
+    ap.add_argument('--nc-dir', default=os.path.expanduser('~/linuxcnc/nc_files'),
+                    help='directory for uploaded jobs (default ~/linuxcnc/nc_files = [DISPLAY]PROGRAM_PREFIX)')
     ap.add_argument('--camera', default='auto',
                     help='USB camera: auto (default, first camera, also when plugged in later), off, or a device path')
     ap.add_argument('--camera-size', default='1280x720', help='camera picture size (default 1280x720)')
     ap.add_argument('--camera-fps', type=int, default=10, help='camera frames per second (default 10)')
     args = ap.parse_args()
-    global _estop_enabled, _demo, _camera
+    global _estop_enabled, _demo, _camera, _upload_dir
     _estop_enabled = args.allow_estop
+    if args.allow_upload:
+        os.makedirs(args.nc_dir, exist_ok=True)
+        _upload_dir = os.path.abspath(args.nc_dir)
     _demo = args.demo
     _camera = Camera(args.camera, args.camera_size, args.camera_fps)
 
@@ -674,8 +813,9 @@ def main():
 
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     server.daemon_threads = True
-    _log('http://%s:%d/ (%s)' % (args.host, args.port,
-         'status + software stop' if _estop_enabled else 'read-only'))
+    _log('http://%s:%d/ (%s%s)' % (args.host, args.port,
+         'status + software stop' if _estop_enabled else 'read-only',
+         ', job upload to %s' % _upload_dir if _upload_dir else ''))
     try:
         server.serve_forever()
     except KeyboardInterrupt:

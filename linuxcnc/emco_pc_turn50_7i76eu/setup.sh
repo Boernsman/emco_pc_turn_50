@@ -2,8 +2,10 @@
 # Sets up a LinuxCNC PC for the EMCO PC Turn 50 / Mesa 7I76EU configuration.
 #
 #   ./setup.sh --iface <network interface for the 7I76EU> [--dry-run] [--skip-net] [--skip-install]
-#              [--skip-services] [--no-autostart] [--autologin] [--branding] [--host-ip a.b.c.d/24]
+#              [--skip-services] [--no-autostart] [--autologin] [--branding] [--samba] [--host-ip a.b.c.d/24]
 #   ./setup.sh --only-branding        # just step 7 (look of the PC), no --iface needed
+#   ./setup.sh --only-samba           # just the network share for nc_files, no --iface needed
+#   ./setup.sh --only-harden [--allow-net a.b.c.d/nn]   # just the hardening below
 #
 # Run it on the LinuxCNC PC (LinuxCNC 2.9.x ISO, Debian 13 Trixie or 12 Bookworm) as a normal user; it asks for sudo where needed.
 # Steps:
@@ -28,6 +30,13 @@
 #      icons, no notification pop-ups, auto-hiding panels, mouse pointer hidden while idle (unclutter);
 #      with sudo (asked): same picture on the login screen (LightDM), boot splash (Plymouth theme
 #      emco-pc-turn50) and a hidden GRUB menu (Esc during boot still shows it).
+#   --samba: network share "nc_files" (= ~/linuxcnc/nc_files, where LinuxCNC opens programs) for CAM output:
+#      Samba with a password for this user (asked once, smbpasswd), no guest access, NetBIOS off (no
+#      broadcasts on the Mesa port). Finder: smb://<PC>/nc_files, Windows: \\<PC>\nc_files.
+#   --harden: SSH keys only and no root login (only if ~/.ssh/authorized_keys has a key; checked with
+#      sshd -t), a firewall for incoming traffic (service emco-firewall, own nftables table): SSH, the job
+#      status page (8080) and Samba (445) only from the shop network (detected, or --allow-net a.b.c.d/nn),
+#      the Mesa port open, everything else dropped; offers to change this user's password.
 # Nothing is overwritten without asking. --dry-run prints the commands instead of running them.
 
 set -euo pipefail
@@ -40,7 +49,7 @@ BOARD_IP="$(sed -n 's/^IPADDR *= *"\{0,1\}\([0-9.]*\)"\{0,1\}.*/\1/p' "$SRC_DIR/
 HOST_IP=""
 DST_DIR="$HOME/linuxcnc/configs/$CFG_NAME"
 
-IFACE=""; DRY=0; SKIP_NET=0; SKIP_INSTALL=0; SKIP_SERVICES=0; AUTOSTART=1; AUTOLOGIN=0; BRANDING=0; ONLY_BRANDING=0
+IFACE=""; DRY=0; SKIP_NET=0; SKIP_INSTALL=0; SKIP_SERVICES=0; AUTOSTART=1; AUTOLOGIN=0; BRANDING=0; ONLY_BRANDING=0; SAMBA=0; HARDEN=0; ALLOW_NET=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --iface) IFACE="${2:-}"; shift 2 ;;
@@ -52,8 +61,13 @@ while [ $# -gt 0 ]; do
         --autologin) AUTOLOGIN=1; shift ;;
         --branding) BRANDING=1; shift ;;
         --only-branding) BRANDING=1; ONLY_BRANDING=1; shift ;;
+        --samba) SAMBA=1; shift ;;
+        --only-samba) SAMBA=1; ONLY_BRANDING=1; shift ;;    # skips steps 1-6 like --only-branding
+        --harden) HARDEN=1; shift ;;
+        --only-harden) HARDEN=1; ONLY_BRANDING=1; shift ;;
+        --allow-net) ALLOW_NET="${2:-}"; shift 2 ;;
         --host-ip) HOST_IP="${2:-}"; shift 2 ;;
-        -h|--help) sed -n '2,28p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,/^set -euo/p' "$0" | sed '$d'; exit 0 ;;
         *) echo "unknown option: $1" >&2; exit 2 ;;
     esac
 done
@@ -316,6 +330,128 @@ else
 fi
 fi  # ONLY_BRANDING
 
+# ---------------------------------------------------------------- network share for nc_files (--samba)
+if [ "$SAMBA" = 1 ]; then
+    say "network share: nc_files (Samba)"
+    NC_DIR="$HOME/linuxcnc/nc_files"
+    run mkdir -p "$NC_DIR"
+    dpkg-query -W -f='${Status}' samba 2>/dev/null | grep -q "install ok installed" || run sudo apt-get install -y samba
+    CONF=/etc/samba/smb.conf
+    # the share, between markers, so a second run replaces it
+    block="$(printf '%s\n' "# >>> emco-pc-turn50 nc_files (setup.sh --samba)" "[nc_files]" \
+        "   comment = LinuxCNC programs of the EMCO PC Turn 50" "   path = $NC_DIR" "   valid users = $USER" \
+        "   force user = $USER" "   read only = no" "   browseable = yes" "   guest ok = no" \
+        "   create mask = 0644" "   directory mask = 0755" "# <<< emco-pc-turn50 nc_files")"
+    if [ "$DRY" = 1 ]; then
+        printf '  [dry-run] add to %s:\n%s\n' "$CONF" "$block"
+    else
+        sudo cp -n "$CONF" "$CONF.emco-bak" 2>/dev/null || true
+        tmp="$(mktemp)"
+        sudo sed '/^# >>> emco-pc-turn50 nc_files/,/^# <<< emco-pc-turn50 nc_files/d' "$CONF" > "$tmp"
+        # no NetBIOS: nothing is broadcast, also not on the Mesa port; Finder/Windows connect by name or IP
+        grep -q '^[[:space:]]*disable netbios' "$tmp" || sed -i 's/^\[global\]/[global]\n   # emco-pc-turn50 (setup.sh --samba): no NetBIOS broadcasts\n   disable netbios = yes/' "$tmp"
+        printf '\n%s\n' "$block" >> "$tmp"
+        testparm -s "$tmp" >/dev/null 2>&1 || { rm -f "$tmp"; die "the new $CONF does not pass testparm; nothing changed"; }
+        sudo install -m 644 "$tmp" "$CONF"
+        rm -f "$tmp"
+    fi
+    run sudo systemctl disable --now nmbd 2>/dev/null || true
+    run sudo systemctl enable smbd
+    run sudo systemctl restart smbd
+    if [ "$DRY" = 0 ] && sudo pdbedit -L 2>/dev/null | grep -q "^$USER:"; then
+        echo "Samba password for $USER already set (change it with: sudo smbpasswd $USER)"
+    else
+        echo "Set the password for the network share (user $USER):"
+        run sudo smbpasswd -a "$USER"
+    fi
+    ip4="$(hostname -I 2>/dev/null | tr ' ' '\n' | grep -v "^${BOARD_IP%.*}\." | head -n 1 || true)"
+    echo "share ready: Finder smb://${ip4:-<this PC>}/nc_files, Windows \\\\${ip4:-<this PC>}\\nc_files (user $USER)"
+fi
+
+# ---------------------------------------------------------------- hardening (--harden)
+if [ "$HARDEN" = 1 ]; then
+    say "hardening: SSH key-only, firewall"
+
+    # --- SSH: keys only, no root login (only if this user can log in with a key)
+    if [ ! -d /etc/ssh/sshd_config.d ]; then
+        echo "no OpenSSH server: SSH part skipped"
+    elif ! grep -Eq '^(ssh-|ecdsa-|sk-)' "$HOME/.ssh/authorized_keys" 2>/dev/null; then
+        warn "no key in $HOME/.ssh/authorized_keys: password logins stay on (add a key with ssh-copy-id first)"
+    else
+        SSHD_CONF=/etc/ssh/sshd_config.d/50-emco-harden.conf
+        if [ "$DRY" = 1 ]; then
+            echo "  [dry-run] write $SSHD_CONF: PasswordAuthentication no, KbdInteractiveAuthentication no, PermitRootLogin no"
+        else
+            printf '%s\n' "# emco-pc-turn50 (setup.sh --harden): keys only, no root login" \
+                "PasswordAuthentication no" "KbdInteractiveAuthentication no" "PermitRootLogin no" \
+                | sudo tee "$SSHD_CONF" >/dev/null
+            if sudo sshd -t; then
+                sudo systemctl reload ssh 2>/dev/null || sudo systemctl reload sshd
+                echo "SSH: keys only. Keep this session open and test a new login (ssh $USER@<this PC>) first."
+                echo "     Undo: sudo rm $SSHD_CONF && sudo systemctl reload ssh"
+            else
+                sudo rm -f "$SSHD_CONF"
+                warn "sshd rejected the settings, nothing changed"
+            fi
+        fi
+    fi
+
+    # --- firewall: incoming only, own nftables table (the hm2_eth rules are left alone)
+    command -v nft >/dev/null || run sudo apt-get install -y nftables
+    MESA_IF="$(ip -o -4 addr show 2>/dev/null | awk -v n="${BOARD_IP%.*}." 'index($4,n)==1{print $2; exit}' || true)"
+    if [ -z "$ALLOW_NET" ]; then
+        def_if="$(ip -o -4 route show default 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="dev"){print $(i+1); exit}}')"
+        [ -n "$def_if" ] && ALLOW_NET="$(ip -o -4 route show dev "$def_if" scope link 2>/dev/null | awk '$1 ~ /\//{print $1; exit}')"
+    fi
+    if [ -z "$ALLOW_NET" ]; then
+        warn "shop network not found (no default route): firewall skipped; run again with --allow-net a.b.c.d/nn"
+    else
+        echo "firewall: SSH, job status page (8080) and Samba (445) from $ALLOW_NET; Mesa port ${MESA_IF:-(none found)} open"
+        FW=/etc/emco-firewall.nft
+        MESA_RULE=""
+        [ -n "$MESA_IF" ] && MESA_RULE="iifname \"$MESA_IF\" accept    # Mesa 7I76EU link"
+        rules="$(cat <<EOF
+# emco-pc-turn50 (setup.sh --harden): incoming traffic only; regenerate with setup.sh --harden
+table inet emco_harden
+delete table inet emco_harden
+table inet emco_harden {
+    chain input {
+        type filter hook input priority 0; policy drop;
+        iifname "lo" accept
+        ct state established,related accept
+        ct state invalid drop
+        $MESA_RULE
+        ip protocol icmp accept
+        meta l4proto ipv6-icmp accept
+        udp sport 67 udp dport 68 accept    # DHCP replies
+        ip saddr $ALLOW_NET tcp dport { 22, 8080, 445 } accept
+    }
+}
+EOF
+)"
+        if [ "$DRY" = 1 ]; then
+            printf '  [dry-run] write %s:\n%s\n' "$FW" "$rules"
+        else
+            printf '%s\n' "$rules" | sudo tee "$FW" >/dev/null
+            sudo nft -c -f "$FW" || die "firewall rules rejected by nft, nothing activated ($FW)"
+            printf '%s\n' "[Unit]" "Description=EMCO PC Turn 50 firewall (incoming, setup.sh --harden)" \
+                "After=network-pre.target" "Before=network-online.target" "" \
+                "[Service]" "Type=oneshot" "RemainAfterExit=yes" \
+                "ExecStart=/usr/sbin/nft -f $FW" "ExecStop=/usr/sbin/nft delete table inet emco_harden" "" \
+                "[Install]" "WantedBy=multi-user.target" | sudo tee /etc/systemd/system/emco-firewall.service >/dev/null
+            sudo systemctl daemon-reload
+            sudo systemctl enable emco-firewall.service
+            sudo systemctl restart emco-firewall.service
+            echo "firewall active. Undo: sudo systemctl disable --now emco-firewall"
+        fi
+    fi
+
+    # --- password
+    if ask "Change the password of $USER now (used for sudo; give Samba its own: sudo smbpasswd $USER)?"; then
+        run passwd
+    fi
+fi
+
 # ---------------------------------------------------------------- 7. branding
 if [ "$BRANDING" = 1 ]; then
     say "7/7 branding: wallpaper, dark theme, boot splash"
@@ -416,7 +552,10 @@ else
 fi
 
 say "done"
-[ "$ONLY_BRANDING" = 1 ] && { echo "Reboot to see the boot splash and the login screen."; exit 0; }
+if [ "$ONLY_BRANDING" = 1 ]; then
+    [ "$BRANDING" = 1 ] && echo "Reboot to see the boot splash and the login screen."
+    exit 0
+fi
 cat <<EOF
 Next:
   1. latency test (10 min, while using the PC):  latency-histogram --nobase --sbinterval 25000
@@ -424,7 +563,7 @@ Next:
   2. try the simulation (no card needed):         linuxcnc $DST_DIR/sim.ini
   3. bench start, machine NOT connected:          linuxcnc $DST_DIR/$CFG_NAME.ini
      (if LinuxCNC already runs as a service, stop it first: systemctl --user stop emco-linuxcnc)
-  4. job status page (status + software STOP):    http://<this PC>:8080/   (service emco-job-status)
+  4. job status page (status, software STOP, send job): http://<this PC>:8080/   (service emco-job-status)
      settings: ~/.config/emco-pc-turn50/   logs: journalctl --user -u emco-job-status -u emco-linuxcnc
   5. follow the VERIFY list in $DST_DIR/README.md before connecting anything
 EOF

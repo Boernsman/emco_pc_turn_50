@@ -116,10 +116,50 @@ while somebody watches (stopped 10 s after the last viewer, at most 4 viewers) a
 MJPEG are passed through without re-encoding, about 1 MB/s at 1280x720 and 10 fps; others are encoded by ffmpeg.
 Options in `job-status.env`: `--camera auto|off|/dev/videoN`, `--camera-size 1280x720`, `--camera-fps 10`.
 
-There is no login: anyone who can reach port 8080 can see the status, the camera picture and press STOP. Only serve it on a trusted
+**Send job** (`--allow-upload`, on by default in `job-status.env`): drop a G-code file on the page (or choose one)
+and it is stored in `~/linuxcnc/nc_files`; the page lists the files there. Only `.ngc .nc .tap .gcode`, up to
+20 MB, plain file names; an existing file is only replaced after a confirmation. The page **never loads or starts**
+a program: open it at the machine (Files). Uploads from other web sites are refused, every upload is logged.
+
+There is no login: anyone who can reach port 8080 can see the status, the camera picture, send jobs and press STOP. Only serve it on a trusted
 shop network (the 7I76EU port has no gateway, so the page is served on the PC's normal network). `--host
 127.0.0.1` limits it to the PC itself, and `systemctl --user disable --now emco-job-status` turns it off. To try
 the page without LinuxCNC: `./job_status_server.py --demo --allow-estop`.
+
+## Sending jobs to the lathe
+
+LinuxCNC opens programs from `~/linuxcnc/nc_files` (`[DISPLAY]PROGRAM_PREFIX`); the screen's **Files** page starts
+there. Three ways to get a file there from another computer:
+
+- **Job status page:** "Send job" on `http://<lathe PC>:8080/` (drag the file onto it). See above.
+- **Network share** (`./setup.sh --samba`, or `--only-samba` on an installed PC): `nc_files` as a folder in
+  Finder (`smb://<lathe PC>/nc_files`) or Windows Explorer (`\\<lathe PC>\nc_files`), user = the LinuxCNC user,
+  password set during setup (`sudo smbpasswd <user>` changes it). A CAM program can post straight into it. No
+  guest access; NetBIOS is off, so connect by IP or name. Undo: remove the block between the
+  `emco-pc-turn50 nc_files` markers in `/etc/samba/smb.conf` (backup: `smb.conf.emco-bak`).
+- **scp / USB stick:** `scp part.ngc <user>@<lathe PC>:linuxcnc/nc_files/`, or open the file from the stick
+  (`/media/<user>/...`) in the Files page.
+
+Nothing is loaded or started remotely: the operator opens the program at the machine.
+
+## Security
+
+The PC is meant for a trusted shop network, never for the internet (no port forwarding). On that network,
+`./setup.sh --harden` (or `--only-harden` on an installed PC) does three things:
+
+- **SSH keys only**, no root login: `/etc/ssh/sshd_config.d/50-emco-harden.conf`, written only if
+  `~/.ssh/authorized_keys` already holds a key (`ssh-copy-id` from your computer first) and checked with `sshd -t`.
+  Keep the running session open and test a new login before closing it.
+- **Firewall for incoming traffic** (service `emco-firewall`, own nftables table `emco_harden`, rules in
+  `/etc/emco-firewall.nft`): SSH (22), the job status page (8080) and Samba (445) only from the shop network
+  (taken from the default route, or `--allow-net 192.168.1.0/24`), the Mesa port open, everything else dropped.
+  The 7I76EU driver's own rules are not touched. Undo: `sudo systemctl disable --now emco-firewall`.
+- offers to change this user's password (used for sudo; give Samba its own with `sudo smbpasswd <user>`).
+
+The job status page has no login: anyone on the allowed network can see it, press STOP and send jobs. On a shared
+network, remove `--allow-estop` / `--allow-upload` from `~/.config/emco-pc-turn50/job-status.env` or bind it to
+the PC itself (`--host 127.0.0.1`). Install security updates by hand (e.g. monthly), not unattended in the middle
+of a job.
 
 ## Autostart (systemd)
 
