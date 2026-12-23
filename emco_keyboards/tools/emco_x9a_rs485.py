@@ -9,10 +9,10 @@ Line variants per baud rate:
   space    all bytes with 9th bit clear
 Baud rates: standard ones plus 16 MHz 80C196 divisors (XTAL/(64*(B+1))).
 
-    python3 tools/emco_x9a_rs485.py /dev/ttyUSB0
+    python3 emco_keyboards/tools/emco_x9a_rs485.py /dev/ttyUSB0
 
 Parity is switched between writes, which itself puts a glitch byte on the line (00/F8/FE/FF): a "HIT" in the
-9b-first / 9b-addr variants is only real if it looks like a telegram ([L] FA 20 ...). See tools/emco_panel.md."""
+9b-first / 9b-addr variants is only real if it looks like a telegram ([L] FA 20 ...). See emco_keyboards/PROTOCOL.md."""
 import serial, sys, time, termios
 
 port = sys.argv[1] if len(sys.argv) > 1 else "/dev/ttyUSB0"

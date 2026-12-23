@@ -2,8 +2,8 @@
 
 The machine panel of the EMCO WinNC Sinumerik 840D/810D control keyboard (EMCO X9B000, the USB successor of
 the serial X9A000). Nothing about it is published; everything here was found on 2026-12-18 by probing the
-device with `tools/emco_panel_probe.py` and then mapping the answers. Drawing with all key codes:
-`linuxcnc/emco_pc_turn50_7i76eu/branding/emco_panel_codes.svg` (`build/branding/gen_panel_svg.py`).
+device with `emco_keyboards/tools/emco_panel_probe.py` and then mapping the answers. Drawing with all key codes:
+`drawings/emco_x9b000_codes.svg` (`drawings/gen_x9b000_svg.py`); the serial X9A000: `drawings/emco_x9a000.svg`.
 
 The alphanumeric keypad to the right (letters, F1–F8 next to the screen) is **not** part of this device.
 
@@ -171,9 +171,9 @@ several power cycles. When and why the firmware enables RS-232 is the main open 
 
 | Test | Result |
 |---|---|
-| RS-232, WinNC start sequence (init, key table, diag) at 9600 8N1, both crossings, keyboard power-cycled after the PC port was open (`tools/emco_x9a_start.py`) | no byte, no line change |
+| RS-232, WinNC start sequence (init, key table, diag) at 9600 8N1, both crossings, keyboard power-cycled after the PC port was open (`emco_keyboards/tools/emco_x9a_start.py`) | no byte, no line change |
 | RS-232, init telegram every 0.2 s while the keyboard is power-cycled | no byte (LT1080 in shutdown at the time) |
-| RS-485 (CH340 module, auto direction), init and diag at 16 baud rates (4800 … 250000, including 80C196 divisors of 16 MHz) in 8N1, 9th bit on the first byte, separate address byte, mark and space (`tools/emco_x9a_rs485.py`), both A/B polarities | no telegram. One polarity: a lone `00` after every send (line falls to "0" when the adapter releases it); the parity-switching variants add glitch bytes `00`/`F8`/`FE`/`FF` |
+| RS-485 (CH340 module, auto direction), init and diag at 16 baud rates (4800 … 250000, including 80C196 divisors of 16 MHz) in 8N1, 9th bit on the first byte, separate address byte, mark and space (`emco_keyboards/tools/emco_x9a_rs485.py`), both A/B polarities | no telegram. One polarity: a lone `00` after every send (line falls to "0" when the adapter releases it); the parity-switching variants add glitch bytes `00`/`F8`/`FE`/`FF` |
 
 The lone `00` suggests the RS-485 line is not biased: cheap auto-direction modules drive only the "0" bits and
 rely on bias resistors for "1" and idle, which the PC-COM card provided. Every RS-485 test so far may have
@@ -234,7 +234,7 @@ when polled and the telegram length byte was counted differently.
 1. RS-232: still silent; RS-485 is the working interface for LinuxCNC.
 2. One key (icon block, top left) did not register in the mapping run: check it.
 
-Earlier search (before the protocol was known): `tools/emco_x9a_probe.py`, an unattended search over RS-485 (same
+Earlier search (before the protocol was known): `emco_keyboards/tools/emco_x9a_probe.py`, an unattended search over RS-485 (same
 approach that found the USB panel's start command): per line setting likely ASCII/control commands, every single
 byte, every byte pair, and every three-byte command at 9600 7E1, about 2.5 days in all. It stops and logs at the
 first answer. The 9600 7E1 part (all single bytes and pairs, 1.8 % of the three-byte commands) found nothing; one

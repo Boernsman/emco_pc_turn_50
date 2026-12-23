@@ -2,12 +2,12 @@
 """Vector drawing of the EMCO X9B000 machine keyboard (the Sinumerik 840D/810D-style machine panel),
 redrawn from a photo, with the bitcrush logo in place of the Siemens badge.
 
-    python3 build/branding/gen_panel_svg.py            # writes branding/emco_panel.svg and
-                                                       # branding/emco_panel_codes.svg (USB key codes)
+    python3 emco_keyboards/drawings/gen_x9b000_svg.py   # writes emco_x9b000.svg and
+                                                        # emco_x9b000_codes.svg (USB key codes) next to it
 
 Layout traced from the photo (1 unit = 1.6 photo px); the pictograms of the machine-function keys are
 simplified. The codes variant prints each key's code of the USB protocol (report 64 <code> 11/10)
-and the LED position (command 02 <code> <state>), see tools/emco_panel.md.
+and the LED position (command 02 <code> <state>), see emco_keyboards/PROTOCOL.md.
 """
 import math
 import os
@@ -282,8 +282,8 @@ def build(codes=False):
 
 
 def main():
-    for codes, name in ((False, "emco_panel.svg"), (True, "emco_panel_codes.svg")):
-        path = os.path.join(BRANDING, name)
+    for codes, name in ((False, "emco_x9b000.svg"), (True, "emco_x9b000_codes.svg")):
+        path = os.path.join(HERE, name)
         with open(path, "w") as f:
             f.write(build(codes))
         print(path)

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Long-running search for the start sequence of the EMCO X9A000 machine keyboard (serial version).
 
-The X9A000 is the RS-232/RS-485 predecessor of the USB X9B000 (tools/emco_panel.md). Like the USB panel
+The X9A000 is the RS-232/RS-485 predecessor of the USB X9B000 (emco_keyboards/PROTOCOL.md). Like the USB panel
 it sends nothing until the PC has started it, and nothing about its protocol is published. This tool
 sends candidate commands over a serial port (an RS-485 or RS-232 USB adapter) and stops at the first
 answer, logging the commands that came before it - the same approach that found the USB panel's start
-command (tools/emco_panel_probe.py).
+command (emco_keyboards/tools/emco_panel_probe.py).
 
 Search order: line settings by likelihood (9600 7E1 first: the only setting reported from a WinNC
 capture), and for each of them
@@ -18,10 +18,10 @@ deterministically, so the run resumes where it stopped (state in ~/emco_panel_pr
 Before starting: panel powered, knobs away from their left stop, if possible one key taped down, so a
 panel that only reports changes still has something to report once it is started.
 
-    python3 tools/emco_x9a_probe.py --port /dev/ttyUSB0            # start or resume
-    python3 tools/emco_x9a_probe.py --status                       # progress and ETA
-    python3 tools/emco_x9a_probe.py --restart                      # forget the position
-    systemd-run --user --unit=emco-x9a python3 tools/emco_x9a_probe.py --port /dev/ttyUSB0
+    python3 emco_keyboards/tools/emco_x9a_probe.py --port /dev/ttyUSB0            # start or resume
+    python3 emco_keyboards/tools/emco_x9a_probe.py --status                       # progress and ETA
+    python3 emco_keyboards/tools/emco_x9a_probe.py --restart                      # forget the position
+    systemd-run --user --unit=emco-x9a python3 emco_keyboards/tools/emco_x9a_probe.py --port /dev/ttyUSB0
 
 Only bytes on the serial data lines are sent; DTR and RTS are held on (the RS-232 side of the panel
 echoes DTR as DSR). An RS-485 adapter with automatic direction switching is assumed. A lone 00 byte

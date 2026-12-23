@@ -3,10 +3,10 @@
 Phase A: port open with DTR/RTS on, panel is power-cycled by the user (it must start after the PC).
 Phase B: send the sequence, then log everything while keys are pressed.
 
-    python3 tools/emco_x9a_start.py /dev/ttyUSB0 <key table>
+    python3 emco_keyboards/tools/emco_x9a_start.py /dev/ttyUSB0 <key table>
 
 The key table is EMCO's _mttest$.dat from your own WinNC/diagnostics installation (not included here).
-Protocol: tools/emco_panel.md, section "EMCO X9A000"."""
+Protocol: emco_keyboards/PROTOCOL.md, section "EMCO X9A000"."""
 import serial, sys, time
 port = sys.argv[1] if len(sys.argv) > 1 else "/dev/ttyUSB0"
 table = open(sys.argv[2] if len(sys.argv) > 2 else "mttest.dat", "rb").read()

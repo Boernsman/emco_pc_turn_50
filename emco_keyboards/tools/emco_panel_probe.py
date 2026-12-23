@@ -22,9 +22,9 @@ Before starting, put the panel into a state that differs from "all zero": leave 
 knob away from 0 % and, if you can, tape one key down. A panel that only reports changes then
 still answers when it gets enabled, so the run needs nobody at the machine.
 
-    python3 tools/emco_panel_probe.py                 # start or resume (state in ~/emco_panel_probe/)
-    python3 tools/emco_panel_probe.py --status        # progress, rate, ETA, events so far
-    python3 tools/emco_panel_probe.py --restart       # forget the saved position
+    python3 emco_keyboards/tools/emco_panel_probe.py                 # start or resume (state in ~/emco_panel_probe/)
+    python3 emco_keyboards/tools/emco_panel_probe.py --status        # progress, rate, ETA, events so far
+    python3 emco_keyboards/tools/emco_panel_probe.py --restart       # forget the saved position
     systemd-run --user --unit=emco-probe python3 ~/emco_pc_turn_50/tools/emco_panel_probe.py
                                                       # run detached; journalctl --user -u emco-probe
 
