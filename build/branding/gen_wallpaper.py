@@ -2,7 +2,7 @@
 """Desktop wallpaper for the EMCO PC Turn 50 control PC: a retro neon horizon with a
 perspective grid floor and the bitcrush logo glowing above the horizon.
 
-    python3 build/branding/gen_wallpaper.py [--size 1920x1080] [--out linuxcnc/emco_pc_turn50_7i76eu/branding]
+    python3 build/branding/gen_wallpaper.py [--size 1920x1080] [--out linuxcnc/emco_pc_turn50_7i76eu/branding] [--no-subtitle]
 
 Needs PyQt5 (same as build/qtvcp/render_preview.py). Everything is drawn procedurally; the only
 input is branding/bitcrush_logo.svg. Also writes the two progress-bar images of the Plymouth boot
@@ -75,7 +75,7 @@ def logo_image(w_px, color):
     return img
 
 
-def draw(w, h):
+def draw(w, h, subtitle=True):
     s = h / 1080.0                      # scale factor for line widths and sizes
     hy = int(h * 0.62)                  # horizon
     img = QtGui.QImage(w, h, QtGui.QImage.Format_ARGB32_Premultiplied)
@@ -202,6 +202,9 @@ def draw(w, h):
     p.drawImage(QtCore.QRect(lx, hy + int(10 * s), lw, rh), blurred(refl, 4 * s))
 
     # machine name under the logo
+    if not subtitle:
+        p.end()
+        return img.convertToFormat(QtGui.QImage.Format_RGB32)
     p.setCompositionMode(QtGui.QPainter.CompositionMode_SourceOver)
     p.setOpacity(1.0)
     f = QtGui.QFont()
@@ -233,12 +236,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--size", default="1920x1080")
     ap.add_argument("--out", default=BRANDING)
+    ap.add_argument("--no-subtitle", action="store_true", help='leave out "EMCO PC TURN 50" under the logo')
     a = ap.parse_args()
     w, h = (int(v) for v in a.size.lower().split("x"))
     app = QtWidgets.QApplication(sys.argv[:1])  # noqa: F841 (must stay alive)
-    img = draw(w, h)
+    img = draw(w, h, subtitle=not a.no_subtitle)
     os.makedirs(a.out, exist_ok=True)
-    path = os.path.join(a.out, "wallpaper_%dx%d.png" % (w, h))
+    path = os.path.join(a.out, "wallpaper_%dx%d%s.png" % (w, h, "_plain" if a.no_subtitle else ""))
     if not img.save(path):
         sys.exit("could not write " + path)
     print(path)
