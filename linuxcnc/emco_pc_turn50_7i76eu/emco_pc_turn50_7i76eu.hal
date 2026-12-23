@@ -1,5 +1,5 @@
 # EMCO PC Turn 50 – Mesa 7I76EU – main HAL file
-# Pin map: build/MESA_7I76EU_SIGNALMAP.md (single source of truth for wiring).
+# Pin map: schematic/MESA_7I76EU_SIGNALMAP.md (single source of truth for wiring).
 # Pin names checked against a real 7I76EU "halcmd show all hm2" dump (prefix hm2_7i76e.0).
 
 # ------------------------------------------------------------------ realtime

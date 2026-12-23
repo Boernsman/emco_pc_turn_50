@@ -18,6 +18,8 @@ It contains:
    a simulation mode and a PC setup script.
 4. **A parts list and pin-by-pin cable lists** (`docs/`).
 5. **A 3D-printable mounting plate and cover** for the 7I76EU (SolidCraft design, STEP and STL).
+6. **Drivers and protocols for EMCO's machine keyboards** X9B000 (USB) and X9A000 (RS-485), documented for the
+   first time and usable with any LinuxCNC machine: [`emco_keyboards/`](emco_keyboards/README.md).
 
 > **Safety:** this machine contains mains voltage and moving parts. The retrofit is a design that has
 > **not been tested on a machine**. Every item marked **PRÜFEN / VERIFY** on the drawings and in
@@ -39,7 +41,7 @@ QScintilla editor) need a running LinuxCNC. See the [screen's README](linuxcnc/e
 
 ## The drawings
 
-`EMCO_PC_Turn_50_V2_Mesa7I76EU.qet` (and the `.pdf` export) – the complete machine, 20 folios. Folios the
+`schematic/EMCO_PC_Turn_50_V2_Mesa7I76EU.qet` (and the `.pdf` export) – the complete machine, 20 folios. Folios the
 retrofit changes or adds carry revision index **B**, "(V2 Mesa 7I76EU)" in the title and today's revision date;
 the others are unchanged from the original documentation (Edition 93-5) and keep its dates.
 
@@ -71,18 +73,20 @@ Open the `.qet` file with QElectroTech 0.200 or newer; all custom symbols are em
 
 | Path | What |
 |---|---|
-| `EMCO_PC_Turn_50_V2_Mesa7I76EU.qet` / `.pdf` | the complete machine schematic with the retrofit |
-| `build/MESA_7I76EU_SIGNALMAP.md` | the binding pin/signal map |
-| `build/CONVENTIONS.md` | drawing conventions |
-| `build/sheets/pNN/`, `build/sheets_v2/<folio>/` | per-folio generator scripts, `ops.json` (QElectroTech edit operations), `NOTES.md` (uncertain readings of the original); `sheets` = unchanged folios, `sheets_v2` = retrofit folios |
-| `qet_elements/emco_pc_turn_50/` | custom QElectroTech symbols used by the folios |
+| `schematic/` | everything for the machine schematic: |
+| `schematic/EMCO_PC_Turn_50_V2_Mesa7I76EU.qet` / `.pdf` | the complete machine schematic with the retrofit |
+| `schematic/MESA_7I76EU_SIGNALMAP.md` | the binding pin/signal map |
+| `schematic/CONVENTIONS.md` | drawing conventions |
+| `schematic/sheets/pNN/`, `schematic/sheets_v2/<folio>/` | per-folio generator scripts, `ops.json` (QElectroTech edit operations), `NOTES.md` (uncertain readings of the original); `sheets` = unchanged folios, `sheets_v2` = retrofit folios |
+| `schematic/qet_elements/emco_pc_turn_50/` | custom QElectroTech symbols used by the folios |
 | `linuxcnc/emco_pc_turn50_7i76eu/` | LinuxCNC 2.9.1+ config: INI, HAL, turret component, QtVCP touch screen `bitcrush_lathe` (AXIS + pyVCP panel as fallback), job status web page (software STOP), systemd autostart, simulation (`sim.ini`), `setup.sh`, commissioning checklist |
 | `build/qtvcp/` | `gen_ui.py` generates the QtVCP screen layout (`bitcrush_lathe.ui`); `render_preview.py` renders `docs/images/` |
 | `docs/BOM.md` | parts the retrofit adds |
 | `docs/CABLES.md` | pin-by-pin cable and breakout lists |
 | `cad/` | 7I76EU mounting plate and cover: `.sc` (SolidCraft), `.step`, `.stl`, build scripts |
-| `tools/assemble.py` | rebuilds the `.qet` project from the `ops.json` files |
-| `tools/qet` | wrapper around QElectroTech's bundled MCP helper (`qet_mcp.py`) |
+| `emco_keyboards/` | EMCO machine keyboards X9B000 (USB) and X9A000 (RS-485): protocols, LinuxCNC driver `emco_panel.py`, drawings, test tools |
+| `schematic/tools/assemble.py` | rebuilds the `.qet` project from the `ops.json` files |
+| `schematic/tools/qet` | wrapper around QElectroTech's bundled MCP helper (`qet_mcp.py`) |
 
 ## Rebuilding the drawings
 
@@ -95,10 +99,10 @@ scripting support) and Python 3.9 or newer.
 ```sh
 # install the custom symbols into the QElectroTech user collection (once)
 mkdir -p ~/Library/Application\ Support/QElectroTech/QElectroTech/elements/emco_pc_turn_50
-cp qet_elements/emco_pc_turn_50/* ~/Library/Application\ Support/QElectroTech/QElectroTech/elements/emco_pc_turn_50/
+cp schematic/qet_elements/emco_pc_turn_50/* ~/Library/Application\ Support/QElectroTech/QElectroTech/elements/emco_pc_turn_50/
 
-python3 tools/assemble.py              # -> EMCO_PC_Turn_50_V2_Mesa7I76EU.qet (complete, 20 folios)
-python3 tools/assemble.py --retrofit   # only the 11 retrofit folios
+python3 schematic/tools/assemble.py              # -> schematic/EMCO_PC_Turn_50_V2_Mesa7I76EU.qet (complete, 20 folios)
+python3 schematic/tools/assemble.py --retrofit   # only the 11 retrofit folios
 ```
 
 Once the project is edited by hand in QElectroTech, treat the `.qet` as the master – re-running the assembly

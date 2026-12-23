@@ -1,6 +1,6 @@
 # LinuxCNC configuration – EMCO PC Turn 50 with Mesa 7I76EU
 
-Matches the wiring in `EMCO_PC_Turn_50_V2_Mesa7I76EU.qet` and `build/MESA_7I76EU_SIGNALMAP.md`.
+Matches the wiring in `schematic/EMCO_PC_Turn_50_V2_Mesa7I76EU.qet` and `schematic/MESA_7I76EU_SIGNALMAP.md`.
 LinuxCNC **2.9.1 or newer** (first version with 7I76EU support). The card shows up as board
 `7i76e`, so every HAL name starts with `hm2_7i76e.0.` — checked against a real 7I76EU
 `halcmd show all hm2` dump, including the 7I76EU-only parameters `output_source`, `output_sink`, `spinmode`.
@@ -161,17 +161,11 @@ the card, or `systemctl --user disable emco-linuxcnc` until it is. If the card i
 
 ## EMCO machine keyboard (USB or RS-485)
 
-The older **serial X9A000** works too, on RS-485: set `[EMCO_PANEL]PANEL = rs485` and `SERIAL_PORT` to a USB-RS-485
-adapter (prefer its `/dev/serial/by-id/...` name; the user must be in group `dialout`, `python3-serial` installed).
-Wire the keyboard's **left** 9-pin connector (A, B, GND; swap A/B if it does not answer) and give it a stable
-supply. The component polls it as bus master, loads its own key table (no EMCO files needed) and drives the same
-pins as for the USB panel; LEDs are not driven on the X9A000. Bus details: `tools/emco_panel.md`, section
-"RS-485 bus as observed".
-
-The EMCO X9B000 machine keyboard (Sinumerik 840D/810D layout, USB `05bd:1379`) works as a second control
-panel next to the touch screen: `emco_panel.py`, loaded by `emco_panel.hal` in the real and the sim config.
-Its USB protocol is not published; it was worked out for this project, see `tools/emco_panel.md`. Key
-layout with codes: `branding/emco_panel_codes.svg`. Without the panel nothing changes
+Both EMCO machine keyboards work as a second control panel next to the touch screen: the **X9B000** on USB
+(default) and the serial **X9A000** on RS-485 (`[EMCO_PANEL]PANEL = rs485`, `SERIAL_PORT` = a USB-RS-485 adapter,
+user in group `dialout`). Driver, protocols, wiring and drawings of both are in their own folder,
+[`emco_keyboards/`](../../emco_keyboards/README.md); this config loads the driver `emco_panel.py` (a link into that
+folder) with `emco_panel.hal` in the real and the sim config. Without a keyboard nothing changes
 (`emco-panel.connected` stays false); plugging it in is picked up within a second.
 
 | Panel | LinuxCNC |

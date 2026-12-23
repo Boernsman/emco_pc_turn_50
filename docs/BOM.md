@@ -2,7 +2,7 @@
 
 Parts the retrofit **adds** to the EMCO PC Turn 50. Everything else (transformer, rectifier, stepper boards,
 main drive, turret board, motors, sensors, E-stop chain) stays. Designations as in
-`EMCO_PC_Turn_50_V2_Mesa7I76EU.qet` and `build/MESA_7I76EU_SIGNALMAP.md`.
+`schematic/EMCO_PC_Turn_50_V2_Mesa7I76EU.qet` and `schematic/MESA_7I76EU_SIGNALMAP.md`.
 
 Where a part number is given it is an example that meets the requirement; check the current datasheet before
 ordering. Requirements in the last column are the binding part.

@@ -1,13 +1,15 @@
-# --- build by-products (regenerate with tools/assemble.py / each sheet's run.sh) ---
-build/assembly/
-build/final_png/
-build/final_png_v2/
+# --- build by-products (regenerate with schematic/tools/assemble.py / each sheet's run.sh) ---
+schematic/assembly/
+schematic/final_png/
+schematic/final_png_v2/
+schematic/**/png/
+schematic/**/test.qet
+schematic/**/args.json
+schematic/**/out.json
+schematic/**/lc.json
+schematic/**/edit_out.json
+schematic/sheets*/**/*.png
 build/**/png/
-build/**/test.qet
-build/**/args.json
-build/**/out.json
-build/**/lc.json
-build/**/edit_out.json
 build/**/*.png
 __pycache__/
 *.pyc
@@ -22,25 +24,25 @@ reference/mesa/*.pdf
 .idea/
 
 # --- original-documentation folios that the retrofit (V2) replaces: kept locally, not published ---
-build/sheets/*
+schematic/sheets/*
 # unchanged original folios that are part of the complete V2 schematic:
-!build/sheets/p09/
-!build/sheets/p10/
-!build/sheets/p11/
-!build/sheets/p15/
-!build/sheets/p17/
-!build/sheets/p19/
-!build/sheets/p21/
-!build/sheets/p24/
-!build/sheets/p25/
-!build/sheets/p16/
-build/sheets/p16/*
-!build/sheets/p16/src/
-EMCO_PC_Turn_50.qet
-EMCO_PC_Turn_50.pdf
-EMCO_PC_Turn_50_Retrofit_Mesa7I76EU.qet
-EMCO_PC_Turn_50_Retrofit_Mesa7I76EU.pdf
+!schematic/sheets/p09/
+!schematic/sheets/p10/
+!schematic/sheets/p11/
+!schematic/sheets/p15/
+!schematic/sheets/p17/
+!schematic/sheets/p19/
+!schematic/sheets/p21/
+!schematic/sheets/p24/
+!schematic/sheets/p25/
+!schematic/sheets/p16/
+schematic/sheets/p16/*
+!schematic/sheets/p16/src/
+schematic/EMCO_PC_Turn_50.qet
+schematic/EMCO_PC_Turn_50.pdf
+schematic/EMCO_PC_Turn_50_Retrofit_Mesa7I76EU.qet
+schematic/EMCO_PC_Turn_50_Retrofit_Mesa7I76EU.pdf
 # symbols used only by the folios above:
-qet_elements/emco_pc_turn_50/p08_mounting_panel.elmt
-qet_elements/emco_pc_turn_50/p12_hpin.elmt
-qet_elements/emco_pc_turn_50/p13_dot.elmt
+schematic/qet_elements/emco_pc_turn_50/p08_mounting_panel.elmt
+schematic/qet_elements/emco_pc_turn_50/p12_hpin.elmt
+schematic/qet_elements/emco_pc_turn_50/p13_dot.elmt

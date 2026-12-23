@@ -14,7 +14,7 @@ Run on the LinuxCNC PC while LinuxCNC is running:
 
 Keys: j/y = yes, n = no, s = skip step, q = quit. Ctrl+C stops safely too.
 Summary on screen and in ~/emco-selfcheck-<date>-<time>.log; exit code 1 if any step failed.
-Pin map: build/MESA_7I76EU_SIGNALMAP.md; nets: emco_pc_turn50_7i76eu.hal.
+Pin map: schematic/MESA_7I76EU_SIGNALMAP.md; nets: emco_pc_turn50_7i76eu.hal.
 """
 
 import argparse

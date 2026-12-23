@@ -1,7 +1,7 @@
 # Cable and breakout lists – Mesa 7I76EU retrofit
 
 Pin-by-pin wiring between the 7I76EU (`=1DA0.M1 -A10`) and the machine. Source of truth for the signal
-assignment: `build/MESA_7I76EU_SIGNALMAP.md`; drawings: `EMCO_PC_Turn_50_V2_Mesa7I76EU.qet`.
+assignment: `schematic/MESA_7I76EU_SIGNALMAP.md`; drawings: `schematic/EMCO_PC_Turn_50_V2_Mesa7I76EU.qet`.
 Rows marked **VERIFY** must be metered before connecting.
 
 ## K1040 – stepper board X201 ↔ breakout -X104 (IDC16, ribbon 1:1)

@@ -282,5 +282,5 @@
   </g>
 
   <!-- footer -->
-  <text x="40" y="1044" font-size="11" fill="#9ca3af">Designations as in EMCO_PC_Turn_50_V2_Mesa7I76EU.qet (folio 1) and build/MESA_7I76EU_SIGNALMAP.md · docs/BOM.md</text>
+  <text x="40" y="1044" font-size="11" fill="#9ca3af">Designations as in schematic/EMCO_PC_Turn_50_V2_Mesa7I76EU.qet (folio 1) and schematic/MESA_7I76EU_SIGNALMAP.md · docs/BOM.md</text>
 </svg>
